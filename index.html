@@ -10,13 +10,21 @@ header img{width:92px;height:auto}h1{font-size:25px;margin:8px 0 2px;color:#0b4a
 .c{background:#fff;border:1px solid #d6e2dc;border-inline-start:6px solid #15803d;border-radius:16px;padding:18px;margin-bottom:14px}
 .c h2{margin:0;font-size:20px}.c p{margin:2px 0 12px;color:#4a5f55;font-size:15px}
 .r{display:flex;flex-wrap:wrap;gap:10px}.b{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:11px 14px;border-radius:12px;background:#15803d;color:#fff;border:2px solid #15803d}
-.b.o{background:#fff;color:#146c36}.b:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
+button.b{font:inherit;font-weight:700;cursor:pointer}.b.o{background:#fff;color:#146c36}.b:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
 .n{background:#fff8e6;border:1px solid #ecd9a4;border-radius:14px;padding:12px 16px;font-size:15px}.n ul{margin:4px 0;padding-inline-start:20px}
 footer{text-align:center;color:#4a5f55;font-size:14px;margin-top:22px}
 </style></head><body><main>
 <header><img src="logo.webp" alt="شعار ثانوية الشهيدة بنت الهدى للبنات"><h1>منصات المنهج التفاعلية</h1><p>ثانوية الشهيدة بنت الهدى للبنات</p></header>
+<section class="c" id="cx" hidden style="display:none"><h2>الأفضل فتح الموقع في كروم</h2><p>فُتح الرابط الآن في متصفح آخر، وقد لا تعمل المنصة فيه.</p><div class="r"><a class="b" id="cg" href="#">فتح في كروم</a><button class="b o" id="cc" type="button">نسخ الرابط</button></div></section>
 <!-- لإضافة منصة: انسخ القسم الآتي وغيّر الاسم والمجلد والحجم واللون -->
 <section class="c"><h2>الأحياء – الرابع العلمي</h2><p>الحجم نحو ١٨ ميغابايت، تُنزَّل أول مرة فقط، ثم تُفتح سريعًا وبلا إنترنت.</p>
 <div class="r"><a class="b" href="b4/">فتح المنصة</a><a class="b o" href="b4/app.html?direct=1" download="منصة-الأحياء-الرابع-العلمي.html">تنزيل للعمل بلا إنترنت</a></div></section>
 <div class="n"><b>قبل البدء</b><ul><li>لا حاجة إلى اشتراك أو تسجيل دخول؛ يُكتب الاسم داخل المنصة فقط.</li><li>يُحفظ التقدّم في الجهاز والمتصفح نفسيهما، فالأفضل فتح الرابط من المتصفح نفسه كل مرة.</li><li>في الآيفون افتحوا الرابط في سفاري. وإن طالت مدة عدم الاستعمال أسبوعًا أو أكثر فقد يحذف سفاري التقدّم المحفوظ، فصدّروا نسخة من التقدّم من داخل المنصة بين حين وآخر.</li></ul></div>
-<footer>إعداد الأستاذ حسنين</footer></main></body></html>
+<footer>إعداد الأستاذ حسنين</footer></main><script>
+/* أندرويد بمتصفح غير كروم (كما يفتحه الواتساب): زر ينقل الصفحة إلى كروم. بصيغة قديمة لتعمل في كل متصفح */
+(function(){var n=navigator,u=n.userAgent,d=n.userAgentData,b=(d&&d.brands)||[],i,ch=false;for(i=0;i<b.length;i++)if(b[i].brand==='Google Chrome')ch=true;
+if(!/Android/.test(u)||ch)return;var x=document.getElementById('cx');x.hidden=false;x.style.display='block';
+document.getElementById('cg').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
+document.getElementById('cc').onclick=function(){var t=document.createElement('textarea'),b=this;t.value=location.href.split('#')[0];document.body.appendChild(t);t.select();var k=false;try{k=document.execCommand('copy')}catch(e){}document.body.removeChild(t);b.textContent=k?'نُسخ الرابط، الصقه في كروم':t.value}})();
+</script>
+</body></html>
