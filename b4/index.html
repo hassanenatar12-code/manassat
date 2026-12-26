@@ -25,6 +25,8 @@ document.getElementById('cc').onclick=function(){var t=document.createElement('t
 const V='00e14f1942ff',N=10,SIZE=18992114,ID='manassat-b4';const $=s=>document.querySelector(s),dg=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const go=()=>location.replace('app.html'+location.hash),direct=()=>location.replace('app.html?direct=1'+location.hash);
 const show=b=>{const p=Math.min(100,Math.floor(b/SIZE*100));$('#bar i').style.width=p+'%';$('#bar').setAttribute('aria-valuenow',p);$('#pc').textContent='جارٍ تنزيل المنصة: '+dg(p)+'٪'};
+/* نُزّلت ثم لم توجد محفوظة: لا نكرر التنزيل */
+const mark=v=>{try{return v===undefined?sessionStorage.getItem(ID+'-dl'):sessionStorage.setItem(ID+'-dl',v)}catch(e){}};
 const got=[];const sum=()=>got.reduce((a,b)=>a+(b||0),0);
 async function part(c,i){const u='p/'+String(i).padStart(2,'0')+'.txt?v='+V;const h=await c.match(u);if(h){const b=await h.blob();got[i]=b.size;show(sum());return b}
  for(let t=0;;t++){const ac=new AbortController();let tm;const alive=()=>{clearTimeout(tm);tm=setTimeout(()=>ac.abort(),25000)};
@@ -32,13 +34,16 @@ async function part(c,i){const u='p/'+String(i).padStart(2,'0')+'.txt?v='+V;cons
   catch(e){clearTimeout(tm);got[i]=0;if(t>=4)throw e;await new Promise(s=>setTimeout(s,1500*(t+1)))}}}
 async function run(){$('#re').hidden=$('#di').hidden=true;
  if(!('serviceWorker'in navigator)||!window.caches||!window.crypto||!crypto.subtle)return direct();
- try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const A=await caches.open(ID+'-app');
-  const old=await A.match('app.html');if(old&&old.headers.get('x-v')===V)return go();
+ /* متصفح يرفض الحفظ (تصفح خاص أو مساحة ممتلئة): تُفتح المنصة مباشرة بلا انتظار */
+ let A;try{await Promise.race([(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;A=await caches.open(ID+'-app');await A.put('probe',new Response('1'));if(!await A.match('probe'))throw 0;await A.delete('probe')})(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))])}catch(e){console.warn('loader',e);return direct()}
+ try{
+  const old=await A.match('app.html');if(old&&old.headers.get('x-v')===V){mark('');return go()}
+  if(mark()===V){mark('');return direct()}
   const c=await caches.open(ID+'-p-'+V),bs=[];let nx=0;await Promise.all([0,1,2].map(async()=>{while(nx<N){const i=nx++;bs[i]=await part(c,i)}}));
   $('#pc').textContent='جارٍ فتح المنصة…';const all=new Blob(bs);const hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await all.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12);
   if(hx!==V){await caches.delete(ID+'-p-'+V);throw new Error('hash')}
   await A.put('app.html',new Response(all,{headers:{'content-type':'text/html; charset=utf-8','x-v':V}}));
-  for(const k of await caches.keys())if(k.startsWith(ID+'-p-'))await caches.delete(k);go()}
+  for(const k of await caches.keys())if(k.startsWith(ID+'-p-'))await caches.delete(k);mark(V);go()}
  catch(e){console.warn('loader',e);$('#pc').textContent='تعذّر إكمال التنزيل. ما نُزّل محفوظ، فتُكمَل المحاولة من حيث توقفت.';$('#re').hidden=$('#di').hidden=false}}
 $('#re').onclick=run;run();
 </script></body></html>
