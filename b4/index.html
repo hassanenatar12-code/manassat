@@ -1,36 +1,30 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>منصة الأحياء – الرابع العلمي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="author" content="الأستاذ حسنين">
+<title>منصات المنهج التفاعلية – ثانوية الشهيدة بنت الهدى</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:"Segoe UI",Tahoma,"Geeza Pro",sans-serif;background:#f4f7f5;color:#14251d;line-height:1.8}
-main{width:100%;max-width:440px;background:#fff;border:1px solid #d6e2dc;border-radius:18px;padding:24px 20px;text-align:center}
-img{width:84px}h1{font-size:21px;margin:8px 0;color:#0b4a30}p{margin:6px 0;font-size:15px;color:#4a5f55}
-#bar{height:16px;border-radius:9px;background:#dfe9e4;overflow:hidden;margin:16px 0 8px}#bar i{display:block;height:100%;width:0;background:#15803d;transition:width .3s}
-#pc{font-weight:700;color:#14251d}button,a.b{display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;font:700 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer}a.b{background:#fff;color:#146c36}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Geeza Pro",sans-serif;background:#f4f7f5;color:#14251d;line-height:1.8}
+main{max-width:760px;margin:auto;padding:24px 16px 40px}header{text-align:center;margin-bottom:22px}
+header img{width:92px;height:auto}h1{font-size:25px;margin:8px 0 2px;color:#0b4a30}header p{margin:0;color:#4a5f55}
+.c{background:#fff;border:1px solid #d6e2dc;border-inline-start:6px solid #15803d;border-radius:16px;padding:18px;margin-bottom:14px}
+.c h2{margin:0;font-size:20px}.c p{margin:2px 0 12px;color:#4a5f55;font-size:15px}
+.r{display:flex;flex-wrap:wrap;gap:10px}.b{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:11px 14px;border-radius:12px;background:#15803d;color:#fff;border:2px solid #15803d}
+button.b{font:inherit;font-weight:700;cursor:pointer}.b.o{background:#fff;color:#146c36}.b:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
+.n{background:#fff8e6;border:1px solid #ecd9a4;border-radius:14px;padding:12px 16px;font-size:15px}.n ul{margin:4px 0;padding-inline-start:20px}
+footer{text-align:center;color:#4a5f55;font-size:14px;margin-top:22px}
 </style></head><body><main>
-<img src="../logo.webp" alt="شعار ثانوية الشهيدة بنت الهدى للبنات"><h1>منصة الأحياء – الرابع العلمي</h1>
-<div id="bar" role="progressbar" aria-label="تقدّم التحميل" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="pc" aria-live="polite">جارٍ التحضير…</p>
-<p id="nt">التنزيل مرة واحدة فقط، وبعدها تُفتح المنصة سريعًا وبلا إنترنت.</p>
-<button id="re" hidden>إعادة المحاولة</button><a class="b" id="di" href="app.html?direct=1" hidden>فتح مباشر بلا حفظ</a>
-</main><script>
-const V='00e14f1942ff',N=10,SIZE=18992114,ID='manassat-b4';const $=s=>document.querySelector(s),dg=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const go=()=>location.replace('app.html'+location.hash),direct=()=>location.replace('app.html?direct=1'+location.hash);
-const show=b=>{const p=Math.min(100,Math.floor(b/SIZE*100));$('#bar i').style.width=p+'%';$('#bar').setAttribute('aria-valuenow',p);$('#pc').textContent='جارٍ تنزيل المنصة: '+dg(p)+'٪'};
-const got=[];const sum=()=>got.reduce((a,b)=>a+(b||0),0);
-async function part(c,i){const u='p/'+String(i).padStart(2,'0')+'.txt?v='+V;const h=await c.match(u);if(h){const b=await h.blob();got[i]=b.size;show(sum());return b}
- for(let t=0;;t++){const ac=new AbortController();let tm;const alive=()=>{clearTimeout(tm);tm=setTimeout(()=>ac.abort(),25000)};
-  try{alive();const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error(r.status);const rd=r.body.getReader(),a=[];got[i]=0;for(;;){const x=await rd.read();if(x.done)break;alive();a.push(x.value);got[i]+=x.value.length;show(sum())}clearTimeout(tm);const b=new Blob(a);await c.put(u,new Response(b));return b}
-  catch(e){clearTimeout(tm);got[i]=0;if(t>=4)throw e;await new Promise(s=>setTimeout(s,1500*(t+1)))}}}
-async function run(){$('#re').hidden=$('#di').hidden=true;
- if(!('serviceWorker'in navigator)||!window.caches||!window.crypto||!crypto.subtle)return direct();
- try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const A=await caches.open(ID+'-app');
-  const old=await A.match('app.html');if(old&&old.headers.get('x-v')===V)return go();
-  const c=await caches.open(ID+'-p-'+V),bs=[];let nx=0;await Promise.all([0,1,2].map(async()=>{while(nx<N){const i=nx++;bs[i]=await part(c,i)}}));
-  $('#pc').textContent='جارٍ فتح المنصة…';const all=new Blob(bs);const hx=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await all.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12);
-  if(hx!==V){await caches.delete(ID+'-p-'+V);throw new Error('hash')}
-  await A.put('app.html',new Response(all,{headers:{'content-type':'text/html; charset=utf-8','x-v':V}}));
-  for(const k of await caches.keys())if(k.startsWith(ID+'-p-'))await caches.delete(k);go()}
- catch(e){console.warn('loader',e);$('#pc').textContent='تعذّر إكمال التنزيل. ما نُزّل محفوظ، فتُكمَل المحاولة من حيث توقفت.';$('#re').hidden=$('#di').hidden=false}}
-$('#re').onclick=run;run();
-</script></body></html>
+<header><img src="logo.webp" alt="شعار ثانوية الشهيدة بنت الهدى للبنات"><h1>منصات المنهج التفاعلية</h1><p>ثانوية الشهيدة بنت الهدى للبنات</p></header>
+<section class="c" id="cx" hidden style="display:none"><h2>الأفضل فتح الموقع في كروم</h2><p>فُتح الرابط الآن في متصفح آخر، وقد لا تعمل المنصة فيه.</p><div class="r"><a class="b" id="cg" href="#">فتح في كروم</a><button class="b o" id="cc" type="button">نسخ الرابط</button></div></section>
+<!-- لإضافة منصة: انسخ القسم الآتي وغيّر الاسم والمجلد والحجم واللون -->
+<section class="c"><h2>الأحياء – الرابع العلمي</h2><p>الحجم نحو ١٨ ميغابايت، تُنزَّل أول مرة فقط، ثم تُفتح سريعًا وبلا إنترنت.</p>
+<div class="r"><a class="b" href="b4/">فتح المنصة</a><a class="b o" href="b4/app.html?direct=1" download="منصة-الأحياء-الرابع-العلمي.html">تنزيل للعمل بلا إنترنت</a></div></section>
+<div class="n"><b>قبل البدء</b><ul><li>لا حاجة إلى اشتراك أو تسجيل دخول؛ يُكتب الاسم داخل المنصة فقط.</li><li>يُحفظ التقدّم في الجهاز والمتصفح نفسيهما، فالأفضل فتح الرابط من المتصفح نفسه كل مرة.</li><li>في الآيفون افتحوا الرابط في سفاري. وإن طالت مدة عدم الاستعمال أسبوعًا أو أكثر فقد يحذف سفاري التقدّم المحفوظ، فصدّروا نسخة من التقدّم من داخل المنصة بين حين وآخر.</li></ul></div>
+<footer>إعداد الأستاذ حسنين</footer></main><script>
+/* أندرويد بمتصفح غير كروم (كما يفتحه الواتساب): زر ينقل الصفحة إلى كروم. بصيغة قديمة لتعمل في كل متصفح */
+(function(){var n=navigator,u=n.userAgent,d=n.userAgentData,b=(d&&d.brands)||[],i,ch=false;for(i=0;i<b.length;i++)if(b[i].brand==='Google Chrome')ch=true;
+if(!/Android/.test(u)||ch)return;var x=document.getElementById('cx');x.hidden=false;x.style.display='block';
+document.getElementById('cg').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';
+document.getElementById('cc').onclick=function(){var t=document.createElement('textarea'),b=this;t.value=location.href.split('#')[0];document.body.appendChild(t);t.select();var k=false;try{k=document.execCommand('copy')}catch(e){}document.body.removeChild(t);b.textContent=k?'نُسخ الرابط، الصقه في كروم':t.value}})();
+</script>
+</body></html>
