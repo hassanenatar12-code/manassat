@@ -8,4 +8,6 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url),s=new URL(self.
  if(u.pathname===s.pathname||u.pathname===s.pathname+'index.html')return e.respondWith(home());
  if(u.pathname===s.pathname+'app.html')return e.respondWith((async()=>{const a=await(await caches.open(C)).match('app.html');if(!a)return Response.redirect('./',302);
   const m=/const V='([0-9a-f]+)'/.exec(await(await home()).text());return m&&m[1]!==a.headers.get('x-v')?Response.redirect('./',302):a})());
+ if(u.pathname.startsWith(s.pathname)&&u.pathname.endsWith('.pdf'))return e.respondWith(Response.redirect('book.html',302)); // رابط «في الكتاب»
+ if(u.pathname===s.pathname+'book.html')return e.respondWith((async()=>{const c=await caches.open(C);try{const r=await fetch('book.html',{cache:'no-cache'});if(!r.ok)throw 0;await c.put('book.html',r.clone());return r}catch(x){return(await c.match('book.html'))||Response.error()}})());
  if(u.pathname.endsWith('/logo.webp'))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
