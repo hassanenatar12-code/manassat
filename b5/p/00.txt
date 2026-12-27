@@ -1349,6 +1349,7 @@ input[type=range]{accent-color:var(--c,var(--primary2));width:100%}
 .ep-foot{margin-top:18px;border-top:1px solid #ccc;padding-top:8px;display:flex;justify-content:space-between;font-size:13px;color:#444}
 @media (max-width:700px){.ep-mc{grid-template-columns:1fr 1fr}.ep-head{grid-template-columns:1fr}.ep-head>div:last-child{text-align:right}}
 @media print{.ex-bar{position:static}}
+@media (max-width:600px){.ex-bar{flex-wrap:wrap;row-gap:6px}.ex-bar>*{min-width:0}.ex-bar .ex-pace{white-space:normal;max-width:100%}.ex-q .pill{white-space:normal;max-width:100%}}
 /* امتحانات النمط العراقي */
 .ex-part{margin:6px 0 14px;padding:10px 12px;border-radius:14px;background:var(--soft)}
 .ex-pt{font-weight:700;line-height:1.9;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ex-pt>b{color:var(--c);font-size:18px}
@@ -2387,6 +2388,14 @@ html[data-subj]:not([data-subj=arb]) :is(#view,.present) .hv :is(code,i,sub,sup,
 
 /* الهاتف: الجداول العريضة في أوراق المراجعة وعناوين المختبرات لا توسّع الصفحة */
 @media screen and (max-width:620px){html:not([data-subj=arb]) #view .sheet table{display:block;max-width:100%;overflow-x:auto}#view .mlab-h{flex-wrap:wrap;max-width:100%}#view .script{max-width:100%;overflow-x:auto}#view .mrow .mr{flex-wrap:wrap;min-width:0}#view .scrg2>*{min-width:0}html[data-subj=chem] #view :is(mark,.ans,.sheet){overflow-wrap:anywhere}}
+/* نماذج الامتحان A و B و C و D: اسم النموذج في الوسط في أعلى الورقة، ولكل نموذج لون */
+.ep-model{--mc:#b91c1c;width:max-content;margin:0 auto 8px;padding:2px 26px;border:3px solid var(--mc);border-radius:12px;color:var(--mc);font-family:"Kufi",var(--f);font-size:22px;font-weight:800;line-height:1.5;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ep-model b{font-size:32px;font-weight:800;line-height:1;color:var(--mc);font-family:Arial,sans-serif;margin-inline-start:6px}
+.ep-model.mB{--mc:#1d4ed8}.ep-model.mC{--mc:#15803d}.ep-model.mD{--mc:#7e22ce}
+.exam-paper+.exam-paper{margin-top:26px}.ep-rep{margin-top:8px;font-size:13px;font-weight:700;color:var(--primary)}
+@media print{.exam-paper+.exam-paper{margin-top:0;break-before:page;page-break-before:always}.ep-model{font-size:16px;padding:0 20px;margin-bottom:3px;border-width:2.5px}.ep-model b{font-size:25px}}
+/* الطباعة: حواشي شاشة الهاتف لا تتسرّب إلى الورقة، وصور الأسئلة أصغر، ولا ينزل التذييل وحده إلى صفحة جديدة */
+@media print{#view{padding:0!important}.exam-paper li .q-fig{max-height:96px;width:auto;margin:2px 0}.exam-paper.brk .ep-sec{break-inside:auto;page-break-inside:auto}.exam-paper .ep-foot{break-before:avoid;page-break-before:avoid}}
 
 @supports not (aspect-ratio:1/1){.mem .mc{height:126px}}
 
@@ -5218,22 +5227,4 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     return s;
   };
 
-  var D2R = { T: 'A', A: 'U', C: 'G', G: 'C' }, R2A = { A: 'U', U: 'A', C: 'G', G: 'C' }, CMP = { A: 'T', T: 'A', C: 'G', G: 'C' };
-  var dnaSolve = function (st) {
-    var raw = String(st.seq || '').toUpperCase().replace(/[^ACGTU]/g, ''), s = '';
-    if (!raw) return '<div class="gs-note">أدخلي حروفًا من A وT وC وG (وU في mRNA).</div>';
-    var grp = function (x) { return x.match(/.{1,3}/g).join(' '); };
-    var m, tpl;
-    if (st.mode === 'mrna') {
-      if (/T/.test(raw)) return '<div class="gs-note">mRNA لا يحتوي الثايمين T؛ استعملي U.</div>';
-      m = raw; tpl = raw.split('').map(function (b) { return { U: 'A', A: 'T', C: 'G', G: 'C' }[b]; }).join('');
-      s += step(1, 'قالب DNA المتمم', L(grp(tpl)) + '<div class="gs-mut">مع U في mRNA يقابله A في القالب، ومع A يقابله T.</div>');
-    } else {
-      if (/U/.test(raw)) return '<div class="gs-note">DNA لا يحتوي اليوراسيل U؛ استعملي T.</div>';
-      tpl = raw; m = raw.split('').map(function (b) { return D2R[b]; }).join('');
-      s += step(1, 'السلسلة المتممة في DNA', L(grp(raw.split('').map(function (b) { return CMP[b]; }).join(''))) + '<div class="gs-mut">A مع T و C مع G.</div>');
-      s += step(2, 'النسخ: نسخة mRNA', L(grp(m)) + '<div class="gs-mut">متممة للقالب مع وضع U بدل T (القالب A ← U في mRNA).</div>');
-    }
-    var cod = m.match(/.{3}/g) || [], rest = m.length % 3;
-    var stops = { UAA: 1, UAG: 1, UGA: 1 };
-    s += step(3, 'الكودونات والكودونات المض
+  var D2R = { T: 'A', A: 'U', C: 'G', G: 'C' }, R2A = { A:

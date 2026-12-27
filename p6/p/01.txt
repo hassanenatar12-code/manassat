@@ -1,4 +1,16 @@
-�فَاقْ'],
+� نطق مشكول hs. */
+(function () {
+  'use strict';
+  var cfg = {
+    chapter: 'السادس', title: 'الفيزياء الحديثة',
+    lab: 'مختبر-ف6-الفيزياء-الحديثة.html', solver: 'محلل-ف6-الفيزياء-الحديثة.html',
+    labModes: ['الظاهرة الكهروضوئية', 'إشعاع الجسم الأسود'],
+    solverTopics: ['الظاهرة الكهروضوئية', 'الفوتون: الطاقة والزخم', 'الموجات المادية (دي برولي)', 'قانون الإزاحة لفين', 'النظرية النسبية الخاصة'],
+    quotes: [
+      ['كل وعاء يضيق بما جُعل فيه إلا وعاء العلم فإنه يتسع', 'الإمام علي (ع)، نهج البلاغة', 'كُلُّ وِعَاءٍ يَضِيقُ بِمَا جُعِلَ فِيهِ إِلَّا وِعَاءَ الْعِلْمِ فَإِنَّهُ يَتَّسِعْ'],
+      ['الناس أعداء ما جهلوا', 'الإمام علي (ع)، نهج البلاغة', 'النَّاسُ أَعْدَاءُ مَا جَهِلُوا'],
+      ['العلم مخزون عند أهله', 'الإمام علي (ع)، غرر الحكم', 'الْعِلْمُ مَخْزُونٌ عِنْدَ أَهْلِهْ'],
+      ['الحكمة ضالّة المؤمن، فخذ الحكمة ولو من أهل النفاق', 'الإمام علي (ع)، نهج البلاغة', 'الْحِكْمَةُ ضَالَّةُ الْمُؤْمِنِ، فَخُذِ الْحِكْمَةَ وَلَوْ مِنْ أَهْلِ النِّفَاقْ'],
       ['اللهم وفّقني لما تحب وترضى', 'من أدعية أهل البيت (ع)', 'اللَّهُمَّ وَفِّقْنِي لِمَا تُحِبُّ وَتَرْضَى'],
       ['لا يُدرك العلم براحة الجسم', 'الإمام علي (ع)، غرر الحكم', 'لَا يُدْرَكُ الْعِلْمُ بِرَاحَةِ الْجِسْمْ'],
       ['ومتّعني بهدى صالح لا أستبدل به', 'الإمام زين العابدين (ع)، الصحيفة السجادية', 'وَمَتِّعْنِي بِهُدًى صَالِحٍ لَا أَسْتَبْدِلُ بِهْ']
@@ -711,7 +723,7 @@ var __objRest = (source, exclude) => {
   const LET = ["أ", "ب", "ج", "د", "هـ", "و"];
   const ORD = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة"];
   const ORDM = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
-  const md = (s) => {
+  const mdB = (s) => {
     if (s == null) return "";
     let t = esc(s);
     t = t.replace(/==(.+?)==/g, "$1");
@@ -789,6 +801,11 @@ var __objRest = (source, exclude) => {
     if (lt) o += "</".concat(lt, ">");
     return o.replace(/<br>$/, "");
   };
+  const md = document.documentElement.getAttribute("data-g") === "c4" ? (s) => {
+    if (s == null) return mdB(s);
+    const O = [];
+    return mdB(String(s).replace(/⟦([^⟧]*)⟧/g, (m, a) => window.ORGC ? String.fromCharCode(57600 + O.push(ORGC.html(a)) - 1) : m).replace(/%/g, "ₜ")).replace(/\u209c/g, "%").replace(/[\uE100-\uE1FF]/g, (c) => O[c.charCodeAt(0) - 57600]);
+  } : mdB;
   const dTb = (x) => {
     if (!x || !x.tb) return "";
     const T = x.tb, A = T.r.some((r) => r[0]);
@@ -1440,7 +1457,7 @@ var __objRest = (source, exclude) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   addEventListener("hashchange", render);
-  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || document.documentElement.getAttribute("data-g") === "c6" ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
+  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || ["c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
   function shell() {
     document.body.insertAdjacentHTML("afterbegin", '<div class="app"><aside class="side" id="side"><div class="brand">'.concat(LOGO("sb"), "<div><b>منصة ").concat(esc(C.title), "</b><small>").concat(esc(C.grade), '</small></div></div><div class="sch-strip"><img src="').concat(SCHLG, '" alt=""><span>ثانوية الشهيدة بنت الهدى للبنات<br><small style="color:#cbd5e1;font-weight:400">ديوان الوقف الشيعي</small></span></div>\n  <div class="lvl" id="lvl"></div><nav class="nav" id="nav"></nav>\n  <div class="foot"><span>').concat(esc(C.role || "إعداد"), "</span><b>").concat(esc(C.author), "</b><span>").concat(esc(C.school || ""), '</span></div></aside><div class="scrim" id="scrim"></div>\n  <div class="main"><header class="top"><button class="ib menu-b" id="mb" aria-label="القائمة">').concat(ui("menu"), '</button>\n  <div class="srch">').concat(ui("search", 18), '<input id="gs" placeholder="ابحث عن درس أو مصطلح أو مختبر…" autocomplete="off"><div class="res" id="gsr"></div></div><span class="sp"></span>\n  <button class="ib" id="thm" title="الوضع الليلي">').concat(ui("moon"), '</button><button class="ib" id="snd" title="الأصوات">').concat(ui(MUTE ? "mute" : "sound"), '</button><button class="ib" id="vcb" title="إعدادات القراءة الصوتية">').concat(ui("voice"), '</button><button class="me" id="meb"><span id="mename"></span><i class="av" id="meav"></i></button></header>\n  <main id="view"></main><footer class="pfoot">').concat(esc(C.role || "إعداد"), ": <b>").concat(esc(C.author), "</b> · منصة ").concat(esc(C.title), " – ").concat(esc(C.grade), " · ").concat(n(esc(C.year)), "</footer></div></div>"));
     $("#mb").onclick = () => {
@@ -10416,55 +10433,3 @@ var __objRest = (source, exclude) => {
             p.dx = p.dy = 0;
             p.x += p.vx * sp;
             p.y += p.vy * sp;
-            if (s2 === "l") {
-              p.vy += 0.03;
-              if (p.y > 252) {
-                p.y = 252;
-                p.vy = -Math.abs(p.vy) * 0.6;
-              }
-              if (p.y < 150) {
-                p.vy += 0.08;
-              }
-            } else {
-              if (p.y < 30 || p.y > 252) p.vy *= -1;
-            }
-            if (p.x < 50 || p.x > 250) p.vx *= -1;
-            p.x = Math.max(50, Math.min(250, p.x));
-            p.y = Math.max(30, Math.min(252, p.y));
-            if (Math.random() < 0.02) {
-              p.vx += Math.random() - 0.5;
-              p.vy += Math.random() - 0.5;
-            }
-            const v = Math.hypot(p.vx, p.vy) || 1;
-            p.vx /= v;
-            p.vy /= v;
-          }
-          p.a += s2 === "l" ? 0.08 : s2 === "g" ? 0.15 : 0;
-          const x = p.x + (p.dx || 0), y = p.y + (p.dy || 0);
-          g.fillStyle = s2 === "s" ? "#3b82f6" : s2 === "l" ? "#0ea5e9" : "#ef4444";
-          g.beginPath();
-          g.arc(x, y, 9, 0, 7);
-          g.fill();
-          g.strokeStyle = "#fff";
-          g.lineWidth = 1.5;
-          g.beginPath();
-          g.moveTo(x, y);
-          g.lineTo(x + 7 * Math.cos(p.a), y + 7 * Math.sin(p.a));
-          g.stroke();
-        });
-      });
-    };
-    const upd = () => {
-      const th = $(".ch-th", h);
-      if (th) th.style.setProperty("--t", Math.min(100, Math.max(0, (T + 30) / 1.8)) + "%");
-      const b = $(".ch-dl b", h);
-      if (b) b.textContent = n(T) + " °س";
-    };
-    init();
-    draw();
-  };
-  LABS.c1dye = (h) => {
-    let tc = 10, th = 70, pred = null, run = false, t0 = 0, doneC = null, doneH = null, stop = null;
-    const dur = (T) => Math.round(30 - T * 0.3);
-    const draw = () => {
-      H(h, '<div class="labbox"><p class="hint">نشاط الكتاب: قطرة صبغة في كوب ماء بارد وأخرى في كوب ماء ساخن. '.concat(pred == null ? "<b>توقّع أولًا:</b> في أي كوب تنتشر الصبغ�

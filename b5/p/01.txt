@@ -1,4 +1,22 @@
-ادة (tRNA)', '<div class="gs-scroll"><table class="gs-tab"><tr><th>#</th><th>كودون mRNA</th><th>الكودون المضاد</th><th>ملاحظة</th></tr>' + cod.map(function (c, i) {
+ 'U', U: 'A', C: 'G', G: 'C' }, CMP = { A: 'T', T: 'A', C: 'G', G: 'C' };
+  var dnaSolve = function (st) {
+    var raw = String(st.seq || '').toUpperCase().replace(/[^ACGTU]/g, ''), s = '';
+    if (!raw) return '<div class="gs-note">أدخلي حروفًا من A وT وC وG (وU في mRNA).</div>';
+    var grp = function (x) { return x.match(/.{1,3}/g).join(' '); };
+    var m, tpl;
+    if (st.mode === 'mrna') {
+      if (/T/.test(raw)) return '<div class="gs-note">mRNA لا يحتوي الثايمين T؛ استعملي U.</div>';
+      m = raw; tpl = raw.split('').map(function (b) { return { U: 'A', A: 'T', C: 'G', G: 'C' }[b]; }).join('');
+      s += step(1, 'قالب DNA المتمم', L(grp(tpl)) + '<div class="gs-mut">مع U في mRNA يقابله A في القالب، ومع A يقابله T.</div>');
+    } else {
+      if (/U/.test(raw)) return '<div class="gs-note">DNA لا يحتوي اليوراسيل U؛ استعملي T.</div>';
+      tpl = raw; m = raw.split('').map(function (b) { return D2R[b]; }).join('');
+      s += step(1, 'السلسلة المتممة في DNA', L(grp(raw.split('').map(function (b) { return CMP[b]; }).join(''))) + '<div class="gs-mut">A مع T و C مع G.</div>');
+      s += step(2, 'النسخ: نسخة mRNA', L(grp(m)) + '<div class="gs-mut">متممة للقالب مع وضع U بدل T (القالب A ← U في mRNA).</div>');
+    }
+    var cod = m.match(/.{3}/g) || [], rest = m.length % 3;
+    var stops = { UAA: 1, UAG: 1, UGA: 1 };
+    s += step(3, 'الكودونات والكودونات المضادة (tRNA)', '<div class="gs-scroll"><table class="gs-tab"><tr><th>#</th><th>كودون mRNA</th><th>الكودون المضاد</th><th>ملاحظة</th></tr>' + cod.map(function (c, i) {
       var an = c.split('').map(function (b) { return R2A[b]; }).join('');
       return '<tr><td>' + ar(i + 1) + '</td><td>' + L(c) + '</td><td>' + (stops[c] ? '—' : L(an)) + '</td><td>' + (c === 'AUG' ? 'كودون البدء (ميثيونين)' : stops[c] ? '<b>كودون إيقاف</b>: تنتهي الترجمة' : 'حامض أميني') + '</td></tr>';
     }).join('') + '</table></div>' + (rest ? '<div class="gs-mut">تبقّت ' + ar(rest) + ' قاعدة لا تكوّن كودونًا كاملًا.</div>' : ''));
@@ -332,7 +350,7 @@ var __objRest = (source, exclude) => {
   const LET = ["أ", "ب", "ج", "د", "هـ", "و"];
   const ORD = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة"];
   const ORDM = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
-  const md = (s) => {
+  const mdB = (s) => {
     if (s == null) return "";
     let t = esc(s);
     t = t.replace(/==(.+?)==/g, "$1");
@@ -410,6 +428,11 @@ var __objRest = (source, exclude) => {
     if (lt) o += "</".concat(lt, ">");
     return o.replace(/<br>$/, "");
   };
+  const md = document.documentElement.getAttribute("data-g") === "c4" ? (s) => {
+    if (s == null) return mdB(s);
+    const O = [];
+    return mdB(String(s).replace(/⟦([^⟧]*)⟧/g, (m, a) => window.ORGC ? String.fromCharCode(57600 + O.push(ORGC.html(a)) - 1) : m).replace(/%/g, "ₜ")).replace(/\u209c/g, "%").replace(/[\uE100-\uE1FF]/g, (c) => O[c.charCodeAt(0) - 57600]);
+  } : mdB;
   const dTb = (x) => {
     if (!x || !x.tb) return "";
     const T = x.tb, A = T.r.some((r) => r[0]);
@@ -1061,7 +1084,7 @@ var __objRest = (source, exclude) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   addEventListener("hashchange", render);
-  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || document.documentElement.getAttribute("data-g") === "c6" ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
+  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || ["c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
   function shell() {
     document.body.insertAdjacentHTML("afterbegin", '<div class="app"><aside class="side" id="side"><div class="brand">'.concat(LOGO("sb"), "<div><b>منصة ").concat(esc(C.title), "</b><small>").concat(esc(C.grade), '</small></div></div><div class="sch-strip"><img src="').concat(SCHLG, '" alt=""><span>ثانوية الشهيدة بنت الهدى للبنات<br><small style="color:#cbd5e1;font-weight:400">ديوان الوقف الشيعي</small></span></div>\n  <div class="lvl" id="lvl"></div><nav class="nav" id="nav"></nav>\n  <div class="foot"><span>').concat(esc(C.role || "إعداد"), "</span><b>").concat(esc(C.author), "</b><span>").concat(esc(C.school || ""), '</span></div></aside><div class="scrim" id="scrim"></div>\n  <div class="main"><header class="top"><button class="ib menu-b" id="mb" aria-label="القائمة">').concat(ui("menu"), '</button>\n  <div class="srch">').concat(ui("search", 18), '<input id="gs" placeholder="ابحث عن درس أو مصطلح أو مختبر…" autocomplete="off"><div class="res" id="gsr"></div></div><span class="sp"></span>\n  <button class="ib" id="thm" title="الوضع الليلي">').concat(ui("moon"), '</button><button class="ib" id="snd" title="الأصوات">').concat(ui(MUTE ? "mute" : "sound"), '</button><button class="ib" id="vcb" title="إعدادات القراءة الصوتية">').concat(ui("voice"), '</button><button class="me" id="meb"><span id="mename"></span><i class="av" id="meav"></i></button></header>\n  <main id="view"></main><footer class="pfoot">').concat(esc(C.role || "إعداد"), ": <b>").concat(esc(C.author), "</b> · منصة ").concat(esc(C.title), " – ").concat(esc(C.grade), " · ").concat(n(esc(C.year)), "</footer></div></div>"));
     $("#mb").onclick = () => {
@@ -7482,38 +7505,4 @@ var __objRest = (source, exclude) => {
           }
           if (err) S.bad();
           else S.ok();
-          draw();
-        };
-        const sk = $("#sk", b);
-        if (sk) sk.onclick = () => {
-          keep();
-          st = 4;
-          draw();
-        };
-        const ag = $("#ag", b);
-        if (ag) ag.onclick = () => {
-          st = 6;
-          S.win();
-          fx();
-          draw();
-        };
-        const rs = $("#rs", b);
-        if (rs) rs.onclick = () => {
-          st = 0;
-          d = { fn: "", ln: "", id: "", pw: "", pw2: "", ph: "", bd: "", g: "" };
-          draw();
-        };
-      };
-      draw();
-    }
-  });
-  LABS.gmailsim = (h) => {
-    const ME = "student5@gmail.com";
-    let id = 10;
-    const M = [
-      { id: 1, f: "teacher.comp@gmail.com", fn: "مدرّسة الحاسوب", s: "واجب الوحدة الرابعة", b: "السلام عليكم، يرجى حل أسئلة مراجعة الفصل الأول وإرسالها قبل الخميس.", box: "inbox", read: false, star: false, d: "10:24", att: "واجب.docx" },
-      { id: 2, f: "school@moedu.gov.iq", fn: "إدارة المدرسة", s: "موعد الاختبار الشهري", b: "نود إعلامكم بأن الاختبار الشهري يوم الأحد القادم.", box: "inbox", read: false, star: false, d: "09:02" },
-      { id: 3, f: "zahraa.ali@gmail.com", fn: "زهراء علي", s: "ملخص درس الحوسبة السحابية", b: "أرسلت لكِ ملخص الدرس، أتمنى أن يفيدكِ.", box: "inbox", read: true, star: false, d: "أمس" },
-      { id: 4, f: "win-prize@free-gift.xyz", fn: "You WON!!!", s: "مبروك! ربحت هاتفًا مجانًا", b: "اضغط الرابط وأدخل كلمة مرورك لاستلام الجائزة…", box: "spam", read: false, star: false, d: "أمس" }
-    ];
-    const TK = [["send", "كوّن رسالة جديدة Compose وأرسلها"], ["att", "أرفق ملفًا Attach file"], ["reply", "رُدّ على رسالة المدرّسة Reply"], ["fwd", "أعد توجيه رسا�
+        

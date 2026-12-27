@@ -1349,6 +1349,7 @@ input[type=range]{accent-color:var(--c,var(--primary2));width:100%}
 .ep-foot{margin-top:18px;border-top:1px solid #ccc;padding-top:8px;display:flex;justify-content:space-between;font-size:13px;color:#444}
 @media (max-width:700px){.ep-mc{grid-template-columns:1fr 1fr}.ep-head{grid-template-columns:1fr}.ep-head>div:last-child{text-align:right}}
 @media print{.ex-bar{position:static}}
+@media (max-width:600px){.ex-bar{flex-wrap:wrap;row-gap:6px}.ex-bar>*{min-width:0}.ex-bar .ex-pace{white-space:normal;max-width:100%}.ex-q .pill{white-space:normal;max-width:100%}}
 /* امتحانات النمط العراقي */
 .ex-part{margin:6px 0 14px;padding:10px 12px;border-radius:14px;background:var(--soft)}
 .ex-pt{font-weight:700;line-height:1.9;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ex-pt>b{color:var(--c);font-size:18px}
@@ -2387,6 +2388,14 @@ html[data-subj]:not([data-subj=arb]) :is(#view,.present) .hv :is(code,i,sub,sup,
 
 /* الهاتف: الجداول العريضة في أوراق المراجعة وعناوين المختبرات لا توسّع الصفحة */
 @media screen and (max-width:620px){html:not([data-subj=arb]) #view .sheet table{display:block;max-width:100%;overflow-x:auto}#view .mlab-h{flex-wrap:wrap;max-width:100%}#view .script{max-width:100%;overflow-x:auto}#view .mrow .mr{flex-wrap:wrap;min-width:0}#view .scrg2>*{min-width:0}html[data-subj=chem] #view :is(mark,.ans,.sheet){overflow-wrap:anywhere}}
+/* نماذج الامتحان A و B و C و D: اسم النموذج في الوسط في أعلى الورقة، ولكل نموذج لون */
+.ep-model{--mc:#b91c1c;width:max-content;margin:0 auto 8px;padding:2px 26px;border:3px solid var(--mc);border-radius:12px;color:var(--mc);font-family:"Kufi",var(--f);font-size:22px;font-weight:800;line-height:1.5;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ep-model b{font-size:32px;font-weight:800;line-height:1;color:var(--mc);font-family:Arial,sans-serif;margin-inline-start:6px}
+.ep-model.mB{--mc:#1d4ed8}.ep-model.mC{--mc:#15803d}.ep-model.mD{--mc:#7e22ce}
+.exam-paper+.exam-paper{margin-top:26px}.ep-rep{margin-top:8px;font-size:13px;font-weight:700;color:var(--primary)}
+@media print{.exam-paper+.exam-paper{margin-top:0;break-before:page;page-break-before:always}.ep-model{font-size:16px;padding:0 20px;margin-bottom:3px;border-width:2.5px}.ep-model b{font-size:25px}}
+/* الطباعة: حواشي شاشة الهاتف لا تتسرّب إلى الورقة، وصور الأسئلة أصغر، ولا ينزل التذييل وحده إلى صفحة جديدة */
+@media print{#view{padding:0!important}.exam-paper li .q-fig{max-height:96px;width:auto;margin:2px 0}.exam-paper.brk .ep-sec{break-inside:auto;page-break-inside:auto}.exam-paper .ep-foot{break-before:avoid;page-break-before:avoid}}
 
 @supports not (aspect-ratio:1/1){.mem .mc{height:126px}}
 
@@ -5528,9 +5537,4 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
         s('note', 'أنواع السلاسل الكاربونية', 'أَنْوَاعُ السَّلَاسِلِ الْكَارْبُونِيَّةْ', 89, 'سلاسل مستمرة متفرعة مغلقة حلقية', [['**مستمرة** غير متفرعة، و**متفرعة**، و**مغلقة** حلقية، وقد تحتوي على آصرة **مزدوجة أو ثلاثية**.', 'مُسْتَمِرَّةٌ غَيْرُ مُتَفَرِّعَةٍ، وَمُتَفَرِّعَةٌ، وَمُغْلَقَةٌ حَلَقِيَّةٌ، وَقَدْ تَحْتَوِي عَلَى آصِرَةٍ مُزْدَوِجَةٍ أَوْ ثُلَاثِيَّةْ.'], ['⟦CH3-CH(CH3)-CH3⟧', 'هَذِهِ سِلْسِلَةٌ مُتَفَرِّعَةٌ، حَوْلَ كُلِّ ذَرَّةِ كَارْبُونٍ فِيهَا أَرْبَعُ أَوَاصِرْ.']], A)
       ] },
       { t: 'انشطار الأواصر والمركبات الوسطية', segs: [
-        s('def', 'تعريف الانشطار المتجانس', 'تَعْرِيفُ الِانْشِطَارِ الْمُتَجَانِسْ', 89, 'عرف انشطار متجانس جذر حر', [['**الانشطار المتجانس:** انكسار الآصرة التساهمية بحيث يحتفظ كل جزء **بإلكترون واحد**، فتتكون **جذور حرة** غير مشحونة.', 'الِانْشِطَارُ الْمُتَجَانِسُ: انْكِسَارُ الْآصِرَةِ التَّسَاهُمِيَّةِ بِحَيْثُ يَحْتَفِظُ كُلُّ جُزْءٍ بِإِلِكْتْرُونٍ وَاحِدٍ، فَتَتَكَوَّنُ جُذُورٌ حُرَّةٌ غَيْرُ مَشْحُونَةْ.']]),
-        s('def', 'تعريف الانشطار غير المتجانس', 'تَعْرِيفُ الِانْشِطَارِ غَيْرِ الْمُتَجَانِسْ', 89, 'عرف انشطار غير متجانس كاربونيوم كاربانيون', [['**الانشطار غير المتجانس:** تحتفظ إحدى الذرتين **بزوج الإلكترونات**، فينتج أيون **كاربانيون** سالب وأيون **كاربونيوم** موجب.', 'الِانْشِطَارُ غَيْرُ الْمُتَجَانِسِ: تَحْتَفِظُ إِحْدَى الذَّرَّتَيْنِ بِزَوْجِ الْإِلِكْتْرُونَاتِ، فَيَنْتُجُ أَيُونُ كَارْبَانْيُونٍ سَالِبٌ، وَأَيُونُ كَارْبُونْيُومٍ مُوجَبْ.']]),
-        s('note', 'صفة المركبات الوسطية النشطة', 'صِفَةُ الْمُرَكَّبَاتِ الْوَسَطِيَّةِ النَّشِطَةْ', 89, 'مركبات وسطية نشطة ثبات فعالية', [['ثباتها **منخفض** وفعاليتها **عالية**، فلا تلبث أن تتفاعل.', 'ثَبَاتُهَا مُنْخَفِضٌ وَفَعَالِيَّتُهَا عَالِيَةٌ، فَلَا تَلْبَثُ أَنْ تَتَفَاعَلْ.']])
-      ] },
-      { t: 'الصيغة التركيبية', segs: [
-        s('def', 'تعريف الصيغة التركيبية', 'تَعْرِيفُ الصِّيغَةِ التَّرْكِيبِيَّةْ', 90, 'عرف الصيغة الت
+        s('def', 'تعريف الانشطار المتجانس', 'تَعْرِيفُ الِانْشِطَارِ الْمُتَجَانِسْ', 89, 'عرف انشطار متجانس جذر حر', [['**الانشطار المتجانس:** انكسار الآصرة التساهمية بحيث يحتفظ كل جزء **بإلكترون واحد**، فتتكون **جذور حرة** غير مشحونة.', 'الِانْشِطَارُ الْمُتَجَانِسُ: انْكِسَارُ الْآصِرَةِ التَّسَاهُمِيَّةِ بِحَيْثُ يَحْتَفِظُ كُلُّ جُزْءٍ بِإِلِكْتْرُونٍ وَاحِدٍ، فَتَتَكَوَّنُ جُذُورٌ حُرَّةٌ غَيْرُ مَشْحُونَ

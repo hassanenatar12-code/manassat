@@ -2388,6 +2388,14 @@ html[data-subj]:not([data-subj=arb]) :is(#view,.present) .hv :is(code,i,sub,sup,
 
 /* الهاتف: الجداول العريضة في أوراق المراجعة وعناوين المختبرات لا توسّع الصفحة */
 @media screen and (max-width:620px){html:not([data-subj=arb]) #view .sheet table{display:block;max-width:100%;overflow-x:auto}#view .mlab-h{flex-wrap:wrap;max-width:100%}#view .script{max-width:100%;overflow-x:auto}#view .mrow .mr{flex-wrap:wrap;min-width:0}#view .scrg2>*{min-width:0}html[data-subj=chem] #view :is(mark,.ans,.sheet){overflow-wrap:anywhere}}
+/* نماذج الامتحان A و B و C و D: اسم النموذج في الوسط في أعلى الورقة، ولكل نموذج لون */
+.ep-model{--mc:#b91c1c;width:max-content;margin:0 auto 8px;padding:2px 26px;border:3px solid var(--mc);border-radius:12px;color:var(--mc);font-family:"Kufi",var(--f);font-size:22px;font-weight:800;line-height:1.5;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ep-model b{font-size:32px;font-weight:800;line-height:1;color:var(--mc);font-family:Arial,sans-serif;margin-inline-start:6px}
+.ep-model.mB{--mc:#1d4ed8}.ep-model.mC{--mc:#15803d}.ep-model.mD{--mc:#7e22ce}
+.exam-paper+.exam-paper{margin-top:26px}.ep-rep{margin-top:8px;font-size:13px;font-weight:700;color:var(--primary)}
+@media print{.exam-paper+.exam-paper{margin-top:0;break-before:page;page-break-before:always}.ep-model{font-size:16px;padding:0 20px;margin-bottom:3px;border-width:2.5px}.ep-model b{font-size:25px}}
+/* الطباعة: حواشي شاشة الهاتف لا تتسرّب إلى الورقة، وصور الأسئلة أصغر، ولا ينزل التذييل وحده إلى صفحة جديدة */
+@media print{#view{padding:0!important}.exam-paper li .q-fig{max-height:96px;width:auto;margin:2px 0}.exam-paper.brk .ep-sec{break-inside:auto;page-break-inside:auto}.exam-paper .ep-foot{break-before:avoid;page-break-before:avoid}}
 
 @supports not (aspect-ratio:1/1){.mem .mc{height:126px}}
 
@@ -2702,7 +2710,7 @@ var __objRest = (source, exclude) => {
   const LET = ["أ", "ب", "ج", "د", "هـ", "و"];
   const ORD = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة"];
   const ORDM = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
-  const md = (s) => {
+  const mdB = (s) => {
     if (s == null) return "";
     let t = esc(s);
     t = t.replace(/==(.+?)==/g, "$1");
@@ -2780,6 +2788,11 @@ var __objRest = (source, exclude) => {
     if (lt) o += "</".concat(lt, ">");
     return o.replace(/<br>$/, "");
   };
+  const md = document.documentElement.getAttribute("data-g") === "c4" ? (s) => {
+    if (s == null) return mdB(s);
+    const O = [];
+    return mdB(String(s).replace(/⟦([^⟧]*)⟧/g, (m, a) => window.ORGC ? String.fromCharCode(57600 + O.push(ORGC.html(a)) - 1) : m).replace(/%/g, "ₜ")).replace(/\u209c/g, "%").replace(/[\uE100-\uE1FF]/g, (c) => O[c.charCodeAt(0) - 57600]);
+  } : mdB;
   const dTb = (x) => {
     if (!x || !x.tb) return "";
     const T = x.tb, A = T.r.some((r) => r[0]);
@@ -3431,7 +3444,7 @@ var __objRest = (source, exclude) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   addEventListener("hashchange", render);
-  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || document.documentElement.getAttribute("data-g") === "c6" ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
+  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || ["c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
   function shell() {
     document.body.insertAdjacentHTML("afterbegin", '<div class="app"><aside class="side" id="side"><div class="brand">'.concat(LOGO("sb"), "<div><b>منصة ").concat(esc(C.title), "</b><small>").concat(esc(C.grade), '</small></div></div><div class="sch-strip"><img src="').concat(SCHLG, '" alt=""><span>ثانوية الشهيدة بنت الهدى للبنات<br><small style="color:#cbd5e1;font-weight:400">ديوان الوقف الشيعي</small></span></div>\n  <div class="lvl" id="lvl"></div><nav class="nav" id="nav"></nav>\n  <div class="foot"><span>').concat(esc(C.role || "إعداد"), "</span><b>").concat(esc(C.author), "</b><span>").concat(esc(C.school || ""), '</span></div></aside><div class="scrim" id="scrim"></div>\n  <div class="main"><header class="top"><button class="ib menu-b" id="mb" aria-label="القائمة">').concat(ui("menu"), '</button>\n  <div class="srch">').concat(ui("search", 18), '<input id="gs" placeholder="ابحث عن درس أو مصطلح أو مختبر…" autocomplete="off"><div class="res" id="gsr"></div></div><span class="sp"></span>\n  <button class="ib" id="thm" title="الوضع الليلي">').concat(ui("moon"), '</button><button class="ib" id="snd" title="الأصوات">').concat(ui(MUTE ? "mute" : "sound"), '</button><button class="ib" id="vcb" title="إعدادات القراءة الصوتية">').concat(ui("voice"), '</button><button class="me" id="meb"><span id="mename"></span><i class="av" id="meav"></i></button></header>\n  <main id="view"></main><footer class="pfoot">').concat(esc(C.role || "إعداد"), ": <b>").concat(esc(C.author), "</b> · منصة ").concat(esc(C.title), " – ").concat(esc(C.grade), " · ").concat(n(esc(C.year)), "</footer></div></div>"));
     $("#mb").onclick = () => {
@@ -16102,7 +16115,7 @@ var __objRest = (source, exclude) => {
   ];
   const scrBlock = (k) => k === "repeat" ? '<div class="sblk"><div class="stp">كرر <span class="in2">'.concat(n(10), '</span> مرة</div><div class="mid"><div class="arm"></div><div class="slot"><span class="mini">تحرّك ١٠ خطوة</span></div></div><div class="bot">↻</div></div>') : k === "forever" ? '<div class="sblk"><div class="stp">كرر باستمرار</div><div class="mid"><div class="arm"></div><div class="slot"><span class="mini" style="background:#9966ff">قل مرحبًا</span></div></div><div class="bot">↻</div></div>' : '<div class="sblk"><div class="stp">كرر حتى <span class="inb">الفأرة مضغوطة؟</span></div><div class="mid"><div class="arm"></div><div class="slot"><span class="mini">تحرّك ١ خطوة</span></div></div><div class="bot"></div></div>';
   const hlHTML = (c) => esc(c).replace(/(&lt;\/?)([a-z0-9!]+)/gi, '$1<span class="tg">$2</span>').replace(/([a-z-]+)=(&quot;[^&]*?&quot;)/gi, '<span class="at">$1</span>=<span class="st">$2</span>');
-  const fmtCode = (s) => document.documentElement.getAttribute("data-g") === "c6" || SUBJ === "arb" ? md(s) : esc(s).replace(/(&lt;[^&]*?&gt;)/g, "<code>$1</code>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<mark>$1</mark>").replace(/\b([A-Z][A-Za-z0-9]*(?:[ &+.-][A-Z0-9][A-Za-z0-9]*)*)\b/g, '<span class="en" style="font-weight:700">$1</span>');
+  const fmtCode = (s) => ["c6", "c4"].includes(document.documentElement.getAttribute("data-g")) || SUBJ === "arb" ? md(s) : esc(s).replace(/(&lt;[^&]*?&gt;)/g, "<code>$1</code>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/==(.+?)==/g, "<mark>$1</mark>").replace(/\b([A-Z][A-Za-z0-9]*(?:[ &+.-][A-Z0-9][A-Za-z0-9]*)*)\b/g, '<span class="en" style="font-weight:700">$1</span>');
   function bindSlides(root, L) {
     $$("[data-rv]", root).forEach((b) => b.onclick = () => {
       const r = b.closest(".reveal");
@@ -16212,7 +16225,7 @@ var __objRest = (source, exclude) => {
     const sl2 = l.slides || [];
     const prv = LESSONS[L.no - 2], nxt = LESSONS[L.no];
     const V = $("#view");
-    V.innerHTML = '<div class="'.concat(L.cls, '">').concat(back("unit/" + L.u.n, UL(L.u)), '\n  <section class="card lhead"><span class="deco"></span><div class="ic">').concat(ui(l.ic || "book", 34), '</div><div style="flex:1;min-width:220px"><div class="eb">').concat(UCL(L.u, L.c), " · الدرس ").concat(n(L.i + 1)).concat(typeof a4Tag === "function" ? a4Tag(L) : "", "</div><h1>").concat(esc(l.t), '</h1><div class="en">').concat(esc(l.e || ""), '</div></div><div class="acts">').concat(bookA(lsPg(L), "في الكتاب")).concat(lessonDone(L) ? '<span class="pill ok">'.concat(ui("check", 14), " مكتمل</span>") : "", '<button class="btn ghost sm" id="pres">').concat(ui("slides", 16), ' اعرض على السبورة</button><a class="btn ghost sm" href="#/sheet/').concat(L.id, '">').concat(ui("print", 16), " ورقة المراجعة</a>").concat(LOCKED ? "" : '<a class="btn ghost sm" href="#/teacher/lesson/'.concat(L.id, '">').concat(ui("edit", 16), " تعديل</a>"), "</div></section>\n  ").concat(!LOCKED && l.teach && typeof teachBox === "function" ? teachBox(l.teach, true) : "", '\n  <div class="lprog"><i id="lpb" style="width:0"></i></div>\n  <div class="goals"><div class="card rv"><h3>').concat(ui("target", 18), " الأهداف التعليمية</h3><ol>").concat((l.goals || []).map((g) => "<li>".concat(esc(g), "</li>")).join(""), '</ol></div><div class="card rv"><h3>').concat(ui("bulb", 18), ' الفكرة الرئيسة</h3><p class="idea" style="margin:0 0 10px">').concat(md(l.idea || ""), "</p>").concat((l.vocab || []).length ? '<h3 style="margin-top:6px">'.concat(ui("book", 18), ' المفردات</h3><div class="voc">').concat(l.vocab.map(([a, e]) => "<span>".concat(esc(a), "<i>").concat(esc(e), "</i></span>")).join(""), "</div>") : "", '</div></div>\n  <nav class="toc" id="toc">').concat(sl2.map((s, i) => s.s === "tip" ? "" : '<a href="#s'.concat(i, '" data-j="').concat(i, '">').concat(n(i + 1), ". ").concat(esc((s.q || "").replace(/^س\/\s*/, "").slice(0, 42)), "</a>")).join(""), '</nav>\n  <div id="slides">').concat(sl2.map((s, i) => slideHTML(s, i, sl2.length, L)).join(""), "</div>\n  ").concat((l.check || []).length ? '<div class="sec-h"><h2>'.concat(ui("quiz", 22), ' أختبر معلوماتي</h2><small>أسئلة مراجعة الدرس مع إجاباتها — فكّر قبل أن تفتح الجواب</small></div><div class="checks">').concat(l.check.map((c) => '<details class="rv"><summary>'.concat(esc(c.q), "</summary><div>").concat(md(c.a), "</div></details>")).join(""), "</div>") : "", '\n  <section class="card quizbox rv"><div class="ic lg">').concat(ui("trophy", 28), '</div><div style="flex:1;min-width:220px"><b style="font-size:19px;font-family:var(--fh)">اختبار الدرس</b><p class="muted" style="margin:2px 0 0">').concat(n(+C.settings.lessonN || 5), " أسئلة عشوائية من بنك ").concat(ONEU || C.lq ? "الدرس" : "الفصل", ". أجب عن ").concat(n(Math.ceil((+C.settings.lessonN || 5) * 0.6)), ' منها في الأقل ليُسجّل الدرس مكتملًا.</p></div><a class="btn c lg" href="#/test/ls:').concat(L.id, '">').concat(ui("play", 18), ' ابدأ اختبار الدرس</a></section>\n  <div class="lnav">').concat(prv ? '<a class="btn ghost" href="#/lesson/'.concat(prv.id, '">').concat(ui("prev", 18), " ").concat(esc(prv.l.t), "</a>") : "<span></span>").concat(nxt ? '<a class="btn c" href="#/lesson/'.concat(nxt.id, '">').concat(esc(nxt.l.t), " ").concat(ui("next", 18), "</a>") : "", "</div></div>");
+    V.innerHTML = '<div class="'.concat(L.cls, '">').concat(back("unit/" + L.u.n, UL(L.u)), '\n  <section class="card lhead"><span class="deco"></span><div class="ic">').concat(ui(l.ic || "book", 34), '</div><div style="flex:1;min-width:220px"><div class="eb">').concat(UCL(L.u, L.c), " · الدرس ").concat(n(L.i + 1)).concat(typeof a4Tag === "function" ? a4Tag(L) : "", "</div><h1>").concat(esc(l.t), '</h1><div class="en">').concat(esc(l.e || ""), '</div></div><div class="acts">').concat(bookA(lsPg(L), "في الكتاب")).concat(lessonDone(L) ? '<span class="pill ok">'.concat(ui("check", 14), " مكتمل</span>") : "", '<button class="btn ghost sm" id="pres">').concat(ui("slides", 16), ' اعرض على السبورة</button><a class="btn ghost sm" href="#/sheet/').concat(L.id, '">').concat(ui("print", 16), " ورقة المراجعة</a>").concat(LOCKED ? "" : '<a class="btn ghost sm" href="#/teacher/lesson/'.concat(L.id, '">').concat(ui("edit", 16), " تعديل</a>"), "</div></section>\n  ").concat(!LOCKED && l.teach && typeof teachBox === "function" ? teachBox(l.teach, true) : "", '\n  <div class="lprog"><i id="lpb" style="width:0"></i></div>\n  <div class="goals"><div class="card rv"><h3>').concat(ui("target", 18), " الأهداف التعليمية</h3><ol>").concat((l.goals || []).map((g) => "<li>".concat(esc(g), "</li>")).join(""), '</ol></div><div class="card rv"><h3>').concat(ui("bulb", 18), ' الفكرة الرئيسة</h3><p class="idea" style="margin:0 0 10px">').concat(md(l.idea || ""), "</p>").concat((l.vocab || []).length ? '<h3 style="margin-top:6px">'.concat(ui("book", 18), ' المفردات</h3><div class="voc">').concat(l.vocab.map(([a, e]) => "<span>".concat(esc(a), "<i>").concat(esc(e), "</i></span>")).join(""), "</div>") : "", '</div></div>\n  <nav class="toc" id="toc">').concat(sl2.map((s, i) => s.s === "tip" ? "" : '<a href="#s'.concat(i, '" data-j="').concat(i, '">').concat(n(i + 1), ". ").concat(esc((s.q || "").replace(/^س\/\s*/, "").replace(/⟦[^⟧]*⟧/g, "…").slice(0, 42)), "</a>")).join(""), '</nav>\n  <div id="slides">').concat(sl2.map((s, i) => slideHTML(s, i, sl2.length, L)).join(""), "</div>\n  ").concat((l.check || []).length ? '<div class="sec-h"><h2>'.concat(ui("quiz", 22), ' أختبر معلوماتي</h2><small>أسئلة مراجعة الدرس مع إجاباتها — فكّر قبل أن تفتح الجواب</small></div><div class="checks">').concat(l.check.map((c) => '<details class="rv"><summary>'.concat(esc(c.q), "</summary><div>").concat(md(c.a), "</div></details>")).join(""), "</div>") : "", '\n  <section class="card quizbox rv"><div class="ic lg">').concat(ui("trophy", 28), '</div><div style="flex:1;min-width:220px"><b style="font-size:19px;font-family:var(--fh)">اختبار الدرس</b><p class="muted" style="margin:2px 0 0">').concat(n(+C.settings.lessonN || 5), " أسئلة عشوائية من بنك ").concat(ONEU || C.lq ? "الدرس" : "الفصل", ". أجب عن ").concat(n(Math.ceil((+C.settings.lessonN || 5) * 0.6)), ' منها في الأقل ليُسجّل الدرس مكتملًا.</p></div><a class="btn c lg" href="#/test/ls:').concat(L.id, '">').concat(ui("play", 18), ' ابدأ اختبار الدرس</a></section>\n  <div class="lnav">').concat(prv ? '<a class="btn ghost" href="#/lesson/'.concat(prv.id, '">').concat(ui("prev", 18), " ").concat(esc(prv.l.t), "</a>") : "<span></span>").concat(nxt ? '<a class="btn c" href="#/lesson/'.concat(nxt.id, '">').concat(esc(nxt.l.t), " ").concat(ui("next", 18), "</a>") : "", "</div></div>");
     $$(".cia", V).forEach((cw) => {
       const i = +cw.closest("[data-i]").dataset.i;
       cw.dataset.items = JSON.stringify(sl2[i].items);
@@ -17265,6 +17278,11 @@ var __objRest = (source, exclude) => {
   const igGoal = (t) => IG1() ? t.replace(/^ت/, "أ").replace(" الطالبة", "").replace("رأيها", "رأيي").replace(/(\s)وت(?=(?:ذكر|بيّن|شرح|رسم|صف|قدم|عدد|ؤشر|حسب|عرّف|ميّز|وضحها|كتب|رسمها|قارن|عدّد|علّل|عرّفها|فرّق|حدد)(?:[\s.،؛:]|$))/g, "$1وأ") : SUBJ !== "arb" ? t : t.replace(/^ت/, "أ").replace(/^أنشئ/, "أُنشئ").replace(" الطالبة", "").replace(/(\s)وت(?=(?:بيّن|ذكر|شرح|ميّز|حلّل|عيّن|ُ?عرب|زن|حفظ|ستنتج|علّل|ُلقي|حدّد|صف|مثّل|وضّح|دلّ)(?:ها|ه)?(?:[\s.،؛:]|$))/g, "$1وأ").replace("زميلاتها", GEN0 === "f" ? "زميلاتي" : "زملائي").replace("والديها", "والديّ").replace("رأيها", "رأيي").replace(/(مشاعر|كلام|إنشائ)ها/g, "$1ي");
   const igTxt = (s) => String(s == null ? "" : s).replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/\*\*|==|`/g, "").replace(/\s+/g, " ").trim();
   const igCut = (s, k) => {
+    const T = [];
+    s = igCut0(String(s == null ? "" : s).replace(/⟦[^⟧]*⟧/g, (m) => String.fromCharCode(57856 + T.push(m) - 1)), k);
+    return T.length ? s.replace(/[\uE200-\uE2FF]/g, (c) => T[c.charCodeAt(0) - 57856]) : s;
+  };
+  const igCut0 = (s, k) => {
     s = igTxt(s);
     if (s.length > k) {
       s = s.slice(0, k).replace(/\s+\S*$/, "") + "…";
@@ -17761,7 +17779,7 @@ var __objRest = (source, exclude) => {
         add("half", ws.slice(0, best).join(" ") + " …", "… " + ws.slice(best).join(" "), s);
       } else if (x.k === "def" && a) add("def", q, mCut(a, 105), q + ": " + gStrip(a));
       else if (x.k === "num" && a != null && q.length <= 90) add("num", q.replace(/^(جد|احسب|أوجد)[^:]*:\s*/, ""), String(x.at || a).replace(/-/g, "−"), q + " = " + (x.at || a));
-      else if (x.k === "list" && a) String(a).split(/[،,]\s*(?=[^:،,]{2,30}:)/).forEach((it) => {
+      else if (x.k === "list" && a && !x.nd) String(a).split(/[،,]\s*(?=[^:،,]{2,30}:)/).forEach((it) => {
         const m = it.match(/^\s*([^:]{2,30}):\s*(.{6,})$/);
         if (m) add("list", m[1], mCut(m[2].replace(/[.،]+$/, ""), 100), m[1] + ": " + m[2]);
       });
@@ -18753,7 +18771,7 @@ var __objRest = (source, exclude) => {
     const ch = pg ? pgChs(pg) : c.ch || [];
     if (!ch.length) return null;
     const big = c.kind !== "mon";
-    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || (big ? 120 : 45), ch: ch.slice().sort((a, b) => a - b), pg, scope: pg ? (cusLs(c) ? "الدرس «".concat(cusLs(c).l.t, "» – ") : "") + "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg) || exTpl(big ? "big" : "mon"), cus: 1 };
+    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || kBase(big ? "big" : "mon"), ch: ch.slice().sort((a, b) => a - b), pg, scope: pg ? (cusLs(c) ? "الدرس «".concat(cusLs(c).l.t, "» – ") : "") + "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg) || exTpl(big ? "big" : "mon"), cus: 1 };
   };
   const cusFit = (e) => {
     if (!e || SUBJ === "arb") return e;
@@ -18850,17 +18868,150 @@ var __objRest = (source, exclude) => {
       set(b.dataset.tp);
     });
   };
+  const XG4 = true;
+  const FITK = SUBJ === "isl";
+  const COMPQ = SUBJ === "comp";
+  const qCnt = (c) => c === 1 ? "سؤال واحد" : c === 2 ? "سؤالان" : n(c) + " أسئلة";
+  const dgW = (x) => n(x) + (x >= 3 && x <= 10 ? " درجات" : " درجة");
+  const chW = (c) => c === 2 ? "سؤالين" : NUMW[c] + " أسئلة";
+  const FIT_X = [[{ k: "short", need: 3, of: 4, m: 2, alt: "fill" }, { k: "exp", need: 2, of: 3, m: 3 }], [{ k: "mc", need: 3, of: 4, m: 2 }, { k: "list", need: 2, of: 3, m: 3, alt: "exp" }]];
+  function exFitA(e, f, r) {
+    const tw = (Q) => Q.reduce((a, q) => a + qW(q), 0), W0 = tw(e.qs) * f, c0 = e.qs.length, c = f < 1 ? Math.max(Math.min(2, c0), Math.round(c0 * f)) : Math.max(c0, Math.min(6, Math.round(c0 * f)));
+    let qs = e.qs.slice();
+    const hard = (q) => qW(q) / q.reduce((a, p) => a + p.need, 0);
+    while (qs.length > c) {
+      let j = 0;
+      qs.forEach((q, i) => {
+        if (hard(q) >= hard(qs[j]) - 1e-9) j = i;
+      });
+      qs.splice(j, 1);
+    }
+    for (let i = 0; qs.length < c; i++) qs.push(e.qs[(i + 1 + r) % c0]);
+    const s = W0 / tw(qs);
+    return __spreadProps(__spreadValues({}, e), { note: void 0, fit: f, qs: qs.map((q) => q.map((p) => {
+      if (p.k === "hif") return p;
+      const x = Math.max(1, Math.min(6, Math.round(p.need * s)));
+      return __spreadProps(__spreadValues({}, p), { need: x, of: x + 1 });
+    })) });
+  }
+  function exOK(e) {
+    let o = 2;
+    for (const sd of [1, 7, 99]) for (let L = 0; L < 4; L++) {
+      const x = exL(e, L), F = genForm(x, sd, L);
+      if (F.qs.length !== x.qs.length) return 0;
+      for (let i = 0; i < F.qs.length; i++) {
+        const q = F.qs[i];
+        if (Math.abs(qTot(q) - qTot(x.qs[i])) > 0.01 || q.length !== x.qs[i].length) return 0;
+        if (q.some((p) => p.items.length <= p.need)) o = 1;
+      }
+    }
+    return o;
+  }
+  const FITM = {};
+  function exFitT(e, base) {
+    if (!XG4 || !e || !e.qs || !base || !e.min || e.min === base) return e;
+    const f = e.min / base;
+    if (FITK) return __spreadProps(__spreadValues({}, e), { fit: f });
+    if (f < 1) return exFit1(e, f, 0);
+    const mk = [e.id, e.min, e.kind, e.ch.join(), e.pg ? e.pg.join("-") + (e.pg.ls || "") : ""].join("|");
+    if (FITM[mk]) return FITM[mk];
+    const b = __spreadProps(__spreadValues({}, e), { fit: 1, fk: "b" });
+    let F = null;
+    if (exOK(b)) for (const g of [1, 0.88, 0.76, 0.64, 0.52, 0.4, 0.28, 0.16].map((x) => 1 + (f - 1) * x)) {
+      let one = null;
+      for (let r = 0; r < 6; r++) {
+        const x = exFit1(e, g, r);
+        if (x === e) continue;
+        x.fit = f;
+        if (g !== f || r) x.fk = g.toFixed(2) + "r" + r;
+        const o = exOK(x);
+        if (o === 2) {
+          F = x;
+          break;
+        }
+        if (o && !one) one = x;
+      }
+      if (F = F || one) break;
+    }
+    return FITM[mk] = F || b;
+  }
+  function exFit1(e, f, r) {
+    if (SUBJ === "arb") return exFitA(e, f, r);
+    const k = e.choose || 0, c0 = k || e.qs.length, T = exTotal(e), W0 = e.qs.reduce((a, q) => a + qW(q), 0) / e.qs.length * c0;
+    const cs = [2, 3, 4, 5, 6].filter((c2) => T % c2 === 0 && (!k || c2 <= k) && (f < 1 ? c2 <= c0 : c2 >= c0));
+    if (!cs.length) return e;
+    const c = T === 100 && f < 1 && f >= 0.5 && cs.includes(4) && c0 * f < 4 ? 4 : cs.reduce((a, b) => Math.abs(b - c0 * f) < Math.abs(a - c0 * f) || T === 100 && Math.abs(b - c0 * f) === Math.abs(a - c0 * f) ? b : a), nq = k ? Math.min(c + e.qs.length - k, e.qs.length) : c;
+    let qs = e.qs.slice();
+    const hard = (q) => qW(q) / q.reduce((a, p) => a + p.need, 0), hn = (q) => q.some((p) => p.k === "num");
+    while (qs.length > nq) {
+      const N1 = qs.filter(hn).length === 1;
+      let j = -1;
+      qs.forEach((q, i) => {
+        if (N1 && hn(q)) return;
+        if (j < 0 || hard(q) >= hard(qs[j]) - 1e-9) j = i;
+      });
+      qs.splice(j, 1);
+    }
+    const XQ = COMPQ && !e.qs.every((q) => q.every((p) => p.k === "prac" || p.k === "exp")) ? FIT_X.concat(e.qs) : e.qs;
+    for (let i = 0; qs.length < nq; i++) qs.push(XQ[(i + r) % XQ.length]);
+    const w = W0 * f / c, M = T / c;
+    const one = (q) => {
+      let best = null;
+      const rec = (i, ns) => {
+        if (i < q.length) {
+          for (let x = Math.min(2, q[i].need); x <= (q.length === 1 ? 8 : 6); x++) rec(i + 1, ns.concat(x));
+          return;
+        }
+        const pw = q.map((p, j) => ns[j] * (KW_T[p.k] || 2)), W = pw.reduce((a, b) => a + b, 0);
+        const mk = (j, left) => {
+          if (j === q.length - 1) return left >= ns[j] && left * 2 % ns[j] === 0 ? [[left]] : [];
+          const o = [];
+          for (let v = 1; v < left; v++) if (v >= ns[j] && v * 2 % ns[j] === 0) mk(j + 1, left - v).forEach((t) => o.push([v, ...t]));
+          return o;
+        };
+        mk(0, M).forEach((ms) => {
+          const cost = Math.abs(W - w) + 0.3 * q.reduce((a, p, j) => a + Math.abs(ns[j] - p.need), 0) + (f < 1 ? 20 : 8) * ms.reduce((a, v, j) => a + Math.abs(v / M - pw[j] / W), 0) + (T === 100 ? 0.8 * ms.filter((v, j) => v % ns[j]).length : 0);
+          if (!best || cost < best.cost - 1e-9) best = { cost, ns, ms };
+        });
+      };
+      rec(0, []);
+      return best ? q.map((p, j) => __spreadProps(__spreadValues({}, p), { need: best.ns[j], of: best.ns[j] + 1, m: best.ms[j] / best.ns[j] })) : null;
+    };
+    const Q = qs.map(one);
+    return Q.every(Boolean) ? __spreadProps(__spreadValues({}, e), { qs: Q, choose: k && nq > c ? c : 0, note: void 0, fit: f }) : e;
+  }
+  const kBase = (k) => {
+    const x = EXAMS().find((e) => k === "mon" ? e.kind === "mon" : e.kind !== "mon" && !e.only);
+    return x && x.min || (k === "mon" ? 45 : 120);
+  };
+  const cusBase = (e) => e && kBase(e.kind === "mon" ? "mon" : "big");
+  const cusRec = () => {
+    if (!XG4) return 0;
+    const e0 = exCus();
+    if (!e0) return 0;
+    const e = exFind("cus"), W = (x) => x.qs.reduce((a, q) => a + qW(q), 0) / x.qs.length * (x.choose || x.qs.length), b = cusBase(e0);
+    if (!e.qs.length) return 0;
+    const m = Math.max(10, Math.round(b * W(e) / W(e0) / 5) * 5);
+    return m <= e0.min - 10 ? m : 0;
+  };
+  const MDL = ["A", "B", "C", "D"];
+  const exL = (e, L) => !L ? e : __spreadProps(__spreadValues({}, e), { e0: e, qs: e.note || SUBJ === "arb" ? e.qs : e.qs.map((_, i) => e.qs[(i + L) % e.qs.length]) });
+  const mcV = (it, L) => {
+    if (!(L > 0) || it.k !== "mc" || it.img || it.o.some((o) => /سابق|سبق|ذكر|(^|\s)(كل|جميع|كلا|كلاهما|لا شيء)(\s|$)|^[أبجد] ?و ?[أبجد]$/.test(o))) return it;
+    const P2 = shuf(it.o.map((_, i) => i), rng((+it.id || 0) * 31 + L * 977));
+    return __spreadProps(__spreadValues({}, it), { o: P2.map((i) => it.o[i]), a: P2.indexOf(it.a) });
+  };
   const exFind = (id) => {
-    const e = id === "cus" ? cusFit(exCus()) : EXAMS().find((x) => x.id === id);
+    const e = id === "cus" ? cusFit(exFitT(exCus(), cusBase(exCus()))) : EXAMS().find((x) => x.id === id);
     if (!e || id === "cus") return e;
     const o = (LS.get("exminO", {}) || {})[id];
-    return o ? __spreadProps(__spreadValues({}, e), { min: +o }) : e;
+    return o ? exFitT(__spreadProps(__spreadValues({}, e), { min: +o }), e.min) : e;
   };
   const exAllCh = () => [...new Set(QB().map((x) => x.c))].sort((a, b) => a - b);
   function exScopeTxt(ch) {
     ch = ch.slice().sort((a, b) => a - b);
     const all = exAllCh();
-    if (all.length && ch.length === all.length) return "المنهج كاملًا";
+    if (all.length && ch.length === all.length && !(all.length < 5 && document.documentElement.getAttribute("data-g") === "c4")) return "المنهج كاملًا";
     if (ONEU) return ch.map((c) => {
       const x = CHS[c - 1];
       return x ? "".concat(UL(x.u), " (").concat(x.c.t, ")") : c;
@@ -18974,9 +19125,10 @@ var __objRest = (source, exclude) => {
   const r5 = (x) => Math.round(x * 2) / 2;
   const SUBD = "₀₁₂₃₄₅₆₇₈₉";
   const fNz = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[₀-₉]/g, (d) => SUBD.indexOf(d)).replace(/[\s·.]/g, "").replace(/[（]/g, "(").replace(/[）]/g, ")");
+  const nucF = (f) => !!window.NUCC && NUCC.is(f), orgF = (f) => !!window.ORGC && (/[-=≡]/.test(f) || nucF(f));
   const exForm = (v, key) => {
     const a = fNz(v);
-    return !!a && String(key).split("|").some((k) => fNz(k) === a);
+    return !!a && String(key).split("|").some((k) => fNz(k) === a || !!window.ORGC && (/C/.test(k) || nucF(k)) && ORGC.same(v, k));
   };
   const numP = (v) => {
     let t0 = String(v == null ? "" : v).replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[٫,]/g, ".").replace(/[−–]/g, "-").replace(/^\s*[a-zA-Z\u0621-\u064A]{1,2}\s*=\s*/, "").trim();
@@ -19007,7 +19159,7 @@ var __objRest = (source, exclude) => {
     return String(+a.toPrecision(4));
   };
   const numTxt = (it) => (it.at || numF(it.a)) + (it.u ? " " + it.u : "");
-  const subF = (f) => esc(f).replace(/(\D)(\d+)/g, "$1<sub>$2</sub>");
+  const subF = (f) => orgF(f) ? ORGC.html(f) : esc(f).replace(/(\D)(\d+)/g, "$1<sub>$2</sub>");
   const balOK = (v, a) => {
     if (!v || typeof v !== "object") return false;
     const c = a.map((_, i) => {
@@ -19069,7 +19221,7 @@ var __objRest = (source, exclude) => {
     const need = Math.max(1, Math.ceil(K.length * 0.6));
     return hit >= need ? m : Math.min(m, r5(hit / need * m));
   }
-  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? String(it.a).split("|")[0] : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
+  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? ((x) => orgF(x) ? "⟦" + x + "⟧" : x)(String(it.a).split("|")[0]) : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
   const exCls = (e) => "u" + (e.kind === "fin" ? 4 : e.kind === "mid" ? 2 : Math.min(4, Math.ceil(e.ch[0] / 2.3)));
   const qTot = (q) => q.reduce((a, p) => a + p.need * p.m, 0);
   const exTotal = (e) => {
@@ -19089,7 +19241,7 @@ var __objRest = (source, exclude) => {
   const partTitle0 = (p) => {
     if (p.t) return p.t;
     const N = "(".concat(NUMW[p.need], ") فقط");
-    return p.k === "def" ? "عرّف ".concat(N, " مما يأتي:") : p.k === "why" ? "علّل ".concat(N, " مما يأتي:") : p.k === "fill" ? "املأ الفراغات الآتية بما يناسبها ".concat(N, ":") : p.k === "mc" ? "اختر الإجابة الصحيحة لـ".concat(N, " مما يأتي:") : p.k === "tf" ? "ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة مع تصحيح الخطأ إن وُجد، أجب عن ".concat(N, ":") : p.k === "short" ? "أجب عن ".concat(N, " مما يأتي بإيجاز:") : p.k === "form" ? "اكتب الصيغة الكيميائية لـ".concat(N, " من المركبات الآتية:") : p.k === "bal" ? "زن ".concat(N, " من المعادلات الكيميائية الآتية:") : p.k === "num" ? SUBJ === "math" ? "جد الناتج أو قيمة المجهول لـ".concat(N, " مما يأتي:") : "حُلّ ".concat(N, " من المسائل الآتية (اكتب الناتج عددًا بوحدته المعطاة):") : p.k === "prac" ? "اكتب الخطوات أو الخوارزمية لـ".concat(N, " مما يأتي:") : p.k === "exp" ? "أجب عن ".concat(N, " مما يأتي بشكل وافٍ:") : "أجب عن ".concat(N, " مما يأتي:");
+    return p.k === "def" ? "عرّف ".concat(N, " مما يأتي:") : p.k === "why" ? "علّل ".concat(N, " مما يأتي:") : p.k === "fill" ? "املأ الفراغات الآتية بما يناسبها ".concat(N, ":") : p.k === "mc" ? "اختر الإجابة الصحيحة لـ".concat(N, " مما يأتي:") : p.k === "tf" ? "ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة مع تصحيح الخطأ إن وُجد، أجب عن ".concat(N, ":") : p.k === "short" ? "أجب عن ".concat(N, " مما يأتي بإيجاز:") : p.k === "form" && (p.items || []).some((x) => nucF(x.a)) ? p.items.every((x) => nucF(x.a)) ? "اكتب الرمز النووي المطلوب أو المفقود لـ".concat(N, " مما يأتي (عدد الكتلة/العدد الذري ثم الرمز):") : "اكتب الصيغة أو الرمز النووي المطلوب لـ".concat(N, " مما يأتي:") : p.k === "form" ? "اكتب الصيغة الكيميائية لـ".concat(N, " من المركبات الآتية:") : p.k === "bal" ? "زن ".concat(N, " من المعادلات الكيميائية الآتية:") : p.k === "num" ? SUBJ === "math" ? "جد الناتج أو قيمة المجهول لـ".concat(N, " مما يأتي:") : "حُلّ ".concat(N, " من المسائل الآتية (اكتب الناتج عددًا بوحدته المعطاة):") : p.k === "prac" ? "اكتب الخطوات أو الخوارزمية لـ".concat(N, " مما يأتي:") : p.k === "exp" ? "أجب عن ".concat(N, " مما يأتي بشكل وافٍ:") : "أجب عن ".concat(N, " مما يأتي:");
   };
   const chName = (c) => {
     const x = CHS[c - 1];
@@ -19114,10 +19266,13 @@ var __objRest = (source, exclude) => {
     return A;
   };
   const FORMS = {};
-  function genForm(e, seed) {
-    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.pg ? e.pg.join("-") + (e.pg.ls ? "@" + e.pg.ls : "") + ":" : "") + seed;
+  function genForm(e, seed, L) {
+    L = L || 0;
+    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.pg ? e.pg.join("-") + (e.pg.ls ? "@" + e.pg.ls : "") + ":" : "") + seed + (e.fit ? "t" + e.min + (e.fk || "") : "") + (L ? "~" + MDL[L] : "");
     if (FORMS[ck]) return FORMS[ck];
-    const R = rng(seed * 7919 + parseInt(hash(e.id), 36) % 1e5), used = /* @__PURE__ */ new Set(), pools = {}, usedV = /* @__PURE__ */ new Set(), usedG = /* @__PURE__ */ new Set();
+    const AV = {};
+    for (let j = 0; j < L; j++) genForm(exL(e.e0 || e, j), seed, j).src.forEach((i) => AV[i] = (AV[i] || 0) + 1);
+    const R = rng(seed * 7919 + parseInt(hash(e.id), 36) % 1e5 + L * 104729), used = /* @__PURE__ */ new Set(), pools = {}, usedV = /* @__PURE__ */ new Set(), usedG = /* @__PURE__ */ new Set();
     const free = (x) => !used.has(x.id) && !(x.dg && usedG.has(x.dg)) && !(x.vs && x.vs.some((v) => usedV.has(v)));
     const take = (x) => {
       used.add(x.id);
@@ -19134,7 +19289,12 @@ var __objRest = (source, exclude) => {
         return [cnt[x.c] + R() * 0.5, x];
       });
       tag.sort((a, b) => a[0] - b[0]);
-      return pools[pk] = tag.map((t) => t[1]);
+      let Z = tag.map((t) => t[1]);
+      if (L || e.fit < 1) {
+        const len = (x) => String(x.q).length + (x.k === "tf" ? 0 : String(x.k === "mc" ? (x.o || []).join(" ") : x.a || "").split("|")[0].length), ls = Z.map(len).sort((a, b) => a - b), th = e.fit < 1 ? ls[Math.floor(ls.length * 0.65)] : 1e9;
+        Z = Z.map((x, i) => [AV[x.id] || 0, len(x) > th ? 1 : 0, i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((t) => t[3]);
+      }
+      return pools[pk] = Z;
     };
     const usedL = /* @__PURE__ */ new Set();
     const F = { seed, qs: e.qs.map((q) => {
@@ -19143,10 +19303,10 @@ var __objRest = (source, exclude) => {
         const C0 = [...new Set(QB().filter((x) => exPoolOK(e, x, q0.k, __spreadProps(__spreadValues({}, q0), { L: null }))).map((x) => x.ls).filter(Boolean))];
         let C1 = shuf(C0.filter((l) => !usedL.has(l)), R);
         if (!C1.length) C1 = shuf(C0, R);
-        const L = C1[0];
-        if (L) {
-          usedL.add(L);
-          q = q.map((p) => p.lsq ? __spreadProps(__spreadValues({}, p), { L }) : p);
+        const L2 = C1[0];
+        if (L2) {
+          usedL.add(L2);
+          q = q.map((p) => p.lsq ? __spreadProps(__spreadValues({}, p), { L: L2 }) : p);
         }
       }
       return q;
@@ -19168,6 +19328,7 @@ var __objRest = (source, exclude) => {
       return __spreadProps(__spreadValues({}, p), { items });
     }).filter((p) => p.items.length)).filter((q) => q.length || !e.cus || SUBJ === "arb") };
     F.ck = ck;
+    F.src = F.qs.flat().flatMap((p) => p.items.map((i) => i.id));
     const sw = (LS.get("exsw", {}) || {})[ck];
     if (sw) {
       const byId = {};
@@ -19183,13 +19344,14 @@ var __objRest = (source, exclude) => {
     return FORMS[ck] = F;
   }
   const exPoolOK = (e, x, k, p) => (p && p.ks ? p.ks.includes(x.k) : x.k === k) && (p && p.tg ? x.tg === p.tg : !x.tg) && (!p || !p.L || x.ls === p.L) && e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (!e.pg || qIn(x, e.pg));
-  function swapPart(e, F, qi, pi) {
+  function swapPart(e, F, qi, pi, oth4) {
     const P2 = F.qs[qi][pi];
     const used = new Set(F.qs.flat().flatMap((p) => p.items.map((i) => i.id)));
     const oth = F.qs.flat().filter((p) => p !== P2).flatMap((p) => p.items);
     const uG = new Set(oth.map((i) => i.dg).filter(Boolean)), uV = new Set(oth.flatMap((i) => i.vs || []));
     const pool = shuf(QB().filter((x) => exPoolOK(e, x, P2.k, P2) && !used.has(x.id) && !(x.dg && uG.has(x.dg)) && !(x.vs && x.vs.some((v) => uV.has(v)))), rng(Date.now() % 1e5 + qi * 31 + pi));
     if (!pool.length) return false;
+    if (oth4) pool.sort((a, b) => oth4.has(a.id) - oth4.has(b.id));
     const it = [];
     for (const x of pool) {
       if (it.length >= P2.items.length) break;
@@ -19264,15 +19426,15 @@ var __objRest = (source, exclude) => {
   const planBox = (e) => {
     const P2 = exPlan(e);
     if (!P2) return "";
-    return '<div class="ex-plan"><b>'.concat(ui("clock", 16), ' خطة الوقت المقترحة</b><div class="ex-plan-r">').concat(P2.q.map((m, i) => "<span><small>س".concat(n(i + 1), "</small><b>").concat(mTxt(m), "</b></span>")).join(""), '<span class="rv"><small>المراجعة</small><b>').concat(mTxt(P2.rev), "</b></span></div>").concat(e.choose ? '<small class="muted">الأزمنة لكل سؤال من الأسئلة التي '.concat(GEN0 === "f" ? "تختارينها" : "تختارها", " (").concat(n(e.choose), " أسئلة).</small>") : "", "</div>");
+    return '<div class="ex-plan"><b>'.concat(ui("clock", 16), ' خطة الوقت المقترحة</b><div class="ex-plan-r">').concat(P2.q.map((m, i) => "<span><small>س".concat(n(i + 1), "</small><b>").concat(mTxt(m), "</b></span>")).join(""), '<span class="rv"><small>المراجعة</small><b>').concat(mTxt(P2.rev), "</b></span></div>").concat(e.choose ? '<small class="muted">الأزمنة لكل سؤال من الأسئلة التي '.concat(GEN0 === "f" ? "تختارينها" : "تختارها", " (").concat(qCnt(e.choose), ").</small>") : "", "</div>");
   };
-  const exNote = (e) => e.note ? e.note : e.choose ? "الإجابة عن (".concat(NUMW[e.choose], ") أسئلة فقط، لكل سؤال ").concat(n(qTot(e.qs[0])), " درجة، ولكل فرع ").concat(n(e.qs[0][0].need * e.qs[0][0].m), " درجات.") : "أجب عن جميع الأسئلة".concat(NOMK ? "" : "، لكل سؤال ".concat(n(qTot(e.qs[0])), " درجة"), ".");
+  const exNote = (e) => e.note ? e.note : !e.choose && e.qs.some((q) => qTot(q) !== qTot(e.qs[0])) ? "أجب عن جميع الأسئلة." : e.fit && e.choose ? "الإجابة عن (".concat(e.choose === 2 ? "سؤالين" : NUMW[e.choose] + " أسئلة", ") فقط، لكل سؤال ").concat(dgW(qTot(e.qs[0])), ".") : e.choose ? "الإجابة عن (".concat(NUMW[e.choose], ") أسئلة فقط، لكل سؤال ").concat(n(qTot(e.qs[0])), " درجة، ولكل فرع ").concat(n(e.qs[0][0].need * e.qs[0][0].m), " درجات.") : "أجب عن جميع الأسئلة".concat(NOMK ? "" : "، لكل سؤال ".concat(dgW(qTot(e.qs[0]))), ".");
   PAGES.exams = () => {
     const E = EXAMS(), R = P.exams || {};
     const terms = [...new Set(E.map((e) => e.term))];
     const card = (e) => {
       const r = R[e.id];
-      return '<div class="card tcard ex-card '.concat(exCls(e), '"><div class="row"><div class="ic">').concat(ui(e.kind === "fin" ? "trophy" : e.kind === "mid" ? "medal" : "quiz", 22), '</div><span class="sp"></span>').concat(r ? '<span class="pill '.concat(r.best >= 50 ? "ok" : "", '">').concat(NOMK ? "أفضل نتيجة ".concat(n(Math.min(100, r.best)), "٪") : "أفضل درجة ".concat(n(r.best), " / ").concat(n(exTotal(e))), "</span>") : '<span class="pill">لم يُؤدَّ بعد</span>', "</div>\n  <h3>").concat(esc(e.t), '</h3><p class="muted" style="margin:0">').concat(esc(e.scope), '</p><div class="meta"><span class="pill c">').concat(ui("clock", 14), " ").concat(exMin(e), '</span><span class="pill c">').concat(n(e.qs.length), " أسئلة").concat(e.choose ? " · يُجاب عن " + n(e.choose) : "", "</span>").concat(NOMK ? "" : '<span class="pill c">الدرجة '.concat(n(exTotal(e)), "</span>"), '</div>\n  <div class="row"><a class="btn c" href="#/exam/').concat(e.id, '">').concat(ui("play", 16), ' أدِّ الامتحان</a><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 16), " ورقة امتحان</a></div></div>");
+      return '<div class="card tcard ex-card '.concat(exCls(e), '"><div class="row"><div class="ic">').concat(ui(e.kind === "fin" ? "trophy" : e.kind === "mid" ? "medal" : "quiz", 22), '</div><span class="sp"></span>').concat(r ? '<span class="pill '.concat(r.best >= 50 ? "ok" : "", '">').concat(NOMK ? "أفضل نتيجة ".concat(n(Math.min(100, r.best)), "٪") : "أفضل درجة ".concat(n(r.best), " / ").concat(n(exTotal(e))), "</span>") : '<span class="pill">لم يُؤدَّ بعد</span>', "</div>\n  <h3>").concat(esc(e.t), '</h3><p class="muted" style="margin:0">').concat(esc(e.scope), '</p><div class="meta"><span class="pill c">').concat(ui("clock", 14), " ").concat(exMin(e), '</span><span class="pill c">').concat(qCnt(e.qs.length)).concat(e.choose ? " · يُجاب عن " + n(e.choose) : "", "</span>").concat(NOMK ? "" : '<span class="pill c">الدرجة '.concat(n(exTotal(e)), "</span>"), '</div>\n  <div class="row"><a class="btn c" href="#/exam/').concat(e.id, '">').concat(ui("play", 16), ' أدِّ الامتحان</a><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 16), " ورقة امتحان</a></div></div>");
     };
     $("#view").innerHTML = '<div class="sec-h" style="margin-top:0"><h2>الامتحانات الرسمية</h2><small>'.concat(SUBJ === "arb" ? "بنمط تمرينات الكتاب والامتحانات المدرسية" : NOVZ ? "بنمط الامتحانات المدرسية العراقية" : "بنمط الأسئلة الوزارية العراقية", " · نموذج جديد في كل مرة من بنك يضم ").concat(n(QB().length), ' سؤالًا</small></div>\n <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), ' <span>كل امتحان يُولَّد من <a href="#/qbank"><b>بنك الأسئلة</b></a> فيأتي بأسئلة مختلفة في كل محاولة، ').concat(SUBJ === "arb" ? "وكل سؤال بفرعين (أ، ب)، والإجابة عن جميع الأسئلة بالعدد المطلوب في كل فرع" : "وبالشكل المعتاد: سؤال بفرعين (أ، ب) و«أجب عن خمسة فقط»", ". الموضوعي يُصحَّح بدقة، والتعاريف والتعليلات والفروق تُصحَّح <b>تقريبيًا</b> بالكلمات المفتاحية وللمدرّس الكلمة الأخيرة.</span></div>").concat(NOMK ? '<p class="muted" style="margin:12px 4px 18px;font-size:13px">الدرجات غير معلنة لأن التوزيع الرسمي لم يُعتمد بعد؛ تُعرض النتيجة نسبة مئوية للتدريب، وتُترك خانة الدرجة في الورقة للمدرّس.</p>' : "", "\n ").concat(TS().exCustom === false && LOCKED ? "" : cusBox(), "\n ").concat(terms.map((t) => '<div class="sec-h"><h2>'.concat(esc(t), '</h2></div><section class="grid" style="--min:300px">').concat(E.filter((e) => e.term === t).map((e) => card(exFind(e.id))).join(""), "</section>")).join(""));
     if (!(TS().exCustom === false && LOCKED)) cusWire();
@@ -19285,12 +19447,12 @@ var __objRest = (source, exclude) => {
     return '<section class="ep-sec"><h3>س'.concat(n(F.qs.length + 1), '/ <small>(………… درجة)</small></h3><div class="ep-part"><h4>التعبير: ').concat(S2.length > 1 ? "اكتبي في (واحد) فقط من الموضوعين الآتيين" : "اكتبي في الموضوع الآتي", ":</h4><ol>").concat(S2.map((t) => "<li>".concat(escq(t), "</li>")).join(""), "</ol></div></section>");
   };
   function cusBox() {
-    const c = LS.get("excus", { ch: [], kind: "mon", min: 45 });
+    const c = LS.get("excus", { ch: [], kind: "mon", min: kBase("mon") });
     const all = exAllCh();
     return '<section class="card pad ex-cus"><div class="row"><div class="ic">'.concat(ui("settings", 22), '</div><div style="flex:1"><h3 style="margin:0">امتحان من اختيارك</h3><small class="muted">حدّد المادة المقررة بنفسك: اختر ').concat(CWS, ' ونوع الامتحان والزمن، فيُولَّد امتحان بالنمط نفسه من بنك الأسئلة.</small></div></div>\n  <div class="ex-cus-row"><b>المادة المقررة:</b><div class="ex-chs">').concat(all.map((ch) => {
       const x = CHS[ch - 1];
       return '<label class="chip '.concat(c.ch.includes(ch) ? "on" : "", '"><input type="checkbox" value="').concat(ch, '" ').concat(c.ch.includes(ch) ? "checked" : "", " hidden>").concat(esc(ONEU && x ? UL(x.u) : ORDM[x && x.c.no || ch]), "<small>").concat(esc(x ? x.c.t : ""), "</small></label>");
-    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>").concat(NOMK ? "شهري: ".concat(n(SUBJ === "arb" ? exTpl("mon").length : 4), " أسئلة") : "شهري: ٤ أسئلة × ٢٥", '</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>").concat(ONEU ? "فصلي: امتحان شامل" : "فصلي: ٦ أسئلة، يُجاب عن ٥", '</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || 45), "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>").concat(typeof lsPg === "function" ? '<div class="ex-cus-row"><b>أو درس معيّن:</b><select class="tin" id="cls" style="max-width:100%"><option value="">— اختر درساً —</option>'.concat(all.map((ch) => {
+    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>شهري (المعتاد ").concat(minTxt(kBase("mon")), ')</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>فصلي (المعتاد ").concat(minTxt(kBase("big")), ')</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || kBase(c.kind === "mon" ? "mon" : "big"))).concat(XG4 ? '<small class="muted">'.concat(FITK ? "توزيع الدرجات الرسمي ثابت، فيبقى عدد الأسئلة كما هو، وتُختار للزمن الأقصر الفقرات القصيرة." : "يتغيّر عدد الأسئلة والفقرات بحسب الزمن: امتحان ٣٠ دقيقة أقصر وأسهل من امتحان ".concat(minTxt(kBase("mon") > 45 ? 60 : 45)).concat(NOMK ? "" : "، والدرجة الكلية ثابتة", "."), "</small>") : "", "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>").concat(typeof lsPg === "function" ? '<div class="ex-cus-row"><b>أو درس معيّن:</b><select class="tin" id="cls" style="max-width:100%"><option value="">— اختر درساً —</option>'.concat(all.map((ch) => {
       const X = CHS[ch - 1];
       const ls = LESSONS.filter((L) => L.ch === X && lsPg(L) && lsQ(L));
       return ls.length ? '<optgroup label="'.concat(esc((ONEU && X ? UL(X.u) : ORDM[X && X.c.no || ch]) + " – " + (X ? X.c.t : "")), '">').concat(ls.map((L) => {
@@ -19299,6 +19461,14 @@ var __objRest = (source, exclude) => {
       }).join(""), "</optgroup>") : "";
     }).join(""), '</select><small class="muted">يملأ صفحات الدرس تلقائياً، فيكون الامتحان من هذا الدرس وحده.</small></div>') : "") : "", '\n  <div class="row" style="flex-wrap:wrap"><button class="btn c" id="cgo">').concat(ui("play", 16), ' ابدأ الامتحان</button><button class="btn ghost" id="cpp">').concat(ui("print", 16), ' ورقة للطباعة</button><span class="muted" id="cinfo"></span></div></section>');
   }
+  const fitTxt = (e) => "".concat(qCnt(e.qs.length)).concat(e.choose ? " يُجاب عن ".concat(n(e.choose)) : "", "، ").concat(n(Math.round(e.qs.reduce((a, q) => a + q.reduce((b, p) => b + p.need, 0), 0) * (e.choose ? e.choose / e.qs.length : 1))), " فقرة مطلوبة في ").concat(minTxt(e.min));
+  const fitRec = (e) => {
+    if (e.cus) return cusRec();
+    const b = EXAMS().find((x) => x.id === e.id);
+    if (!b || !(e.min > b.min)) return 0;
+    const W = (x) => x.qs.reduce((a, q) => a + qW(q), 0) / x.qs.length * (x.choose || x.qs.length), m = Math.round(b.min * W(e) / W(b) / 5) * 5;
+    return m <= e.min - 10 ? m : 0;
+  };
   function cusWire() {
     const box = $(".ex-cus");
     if (!box) return;
@@ -19327,6 +19497,10 @@ var __objRest = (source, exclude) => {
       });
       const k = QB().filter((x) => ch.includes(x.c) && (!pg || qIn(x, pg))).length;
       $("#cinfo", box).textContent = ch.length ? "".concat(n(k), " سؤالًا في البنك ضمن المادة المختارة").concat(pg ? " (الصفحات " + pgR(pg) + ")" : "") + (k < 60 ? " — المادة قليلة، فقد تتكرر بعض الأسئلة" : "") : "اختر ".concat(CW1, " في الأقل");
+      if (XG4 && ch.length && k) {
+        const x = exFind("cus"), m = cusRec();
+        if (x && x.qs.length) $("#cinfo", box).textContent += " — الامتحان: ".concat(fitTxt(x)) + (m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "");
+      }
       return SUBJ === "arb" && ch.length && !k ? -1 : ch.length;
     };
     const no0 = () => {
@@ -19344,6 +19518,12 @@ var __objRest = (source, exclude) => {
       st();
     });
     tpWire(box, "cmin", st);
+    if (XG4) $$("input[name=ck]", box).forEach((i) => i.onchange = () => {
+      S.click();
+      const b = $('[data-tp="'.concat(kBase(i.value === "mon" ? "mon" : "big"), '"]'), box);
+      if (b) b.click();
+      else st();
+    });
     const px = $("#pgx", box);
     if (px) px.onclick = () => {
       $("#pg1", box).value = "";
@@ -19394,7 +19574,7 @@ var __objRest = (source, exclude) => {
     if (!e) return go("exams");
     const att = LS.get("exatt", {}), mx = exAtt(e), used = att[id] || 0;
     const dr = exDraft(e);
-    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(n(e.qs.length), " أسئلة").concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "arb" && GEN0 === "f" ? "عرّفي" : "عرّف", " (ثلاثة) فقط»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
+    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(qCnt(e.qs.length)).concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? e.choose === 5 ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : " إن أجبت عن أكثر من المطلوب يُحتسب أفضل ".concat(chW(e.choose), ".") : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "arb" && GEN0 === "f" ? "عرّفي" : "عرّف", " (ثلاثة) فقط»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
     const st = $("#st");
     st.onclick = () => {
       if (st.disabled) return;
@@ -19429,7 +19609,7 @@ var __objRest = (source, exclude) => {
         const b = v && v.b;
         return '<div class="ex-opts tf">'.concat([[true, "✓ صحيحة"], [false, "✗ خاطئة"]].map(([x, t]) => '<label class="ex-o '.concat(b === x ? "on" : "", '"><input type="radio" name="q').concat(k, '" data-k="').concat(k, '" data-v="').concat(x, '" data-tf="1" ').concat(b === x ? "checked" : "", ">").concat(t, "</label>")).join(""), '</div><input class="tin ex-in ex-fix" data-k="').concat(k, '" data-fix="1" value="').concat(esc(v && v.fix || ""), '" placeholder="التصحيح (إن كانت العبارة خاطئة)" autocomplete="off" ').concat(b === false ? "" : "hidden", ">");
       }
-      if (it.k === "form") return '<input class="tin ex-in ltr" dir="ltr" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="مثل: Mg(OH)2" autocomplete="off" spellcheck="false">');
+      if (it.k === "form") return '<input class="tin ex-in ltr" dir="ltr" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="مثل: ').concat(nucF(it.a) ? "234/90Th" : window.ORGC && /[-=≡]/.test(it.a) ? "CH3-CH(CH3)-CH3" : "Mg(OH)2", '" autocomplete="off" spellcheck="false">');
       if (it.k === "num") return '<div class="ex-num"><span class="muted">الناتج =</span><input class="tin ex-in ltr" dir="ltr" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(SUBJ === "math" ? "مثل: -12 أو 3/4" : "مثل: 2.5 أو 1.2×10^5", '" inputmode="decimal" autocomplete="off"><b class="ltr">').concat(esc(it.u || ""), "</b></div>");
       if (it.k === "bal") {
         const vv = v || {};
@@ -19438,7 +19618,7 @@ var __objRest = (source, exclude) => {
       if (it.k === "fill" || it.k === "short") return '<input class="tin ex-in" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(it.k === "fill" ? "اكتب الكلمة المناسبة" : "إجابة قصيرة", '" autocomplete="off">');
       return '<textarea class="tin ex-ta" data-k="'.concat(k, '" rows="').concat(["diff", "list", "prac", "exp", "irb", "txt", "hif"].includes(it.k) ? 4 : 2, '" placeholder="اكتب إجابتك هنا…">').concat(esc(v || ""), "</textarea>");
     };
-    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(n(qTot(q)), " درجة</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(n(p.need * p.m), " درجات</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
+    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(dgW(qTot(q)), "</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(dgW(p.need * p.m), "</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
       const k = qi + "-" + pi + "-" + ii;
       return '<li><div class="ex-q">'.concat(mxQ(it, p) || (it.k === "def" ? (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + "<b>" + esc(it.q) + "</b>" : qtx(it))).concat(qImg(it), "</div>").concat(field(it, k), "</li>");
     }).join(""), "</ol></div>")).join(""), "</section>")).join(""), '\n  <div class="row" style="justify-content:center;margin:20px 0"><button class="btn ok lg" id="sub2">').concat(ui("flag", 18), " تسليم الامتحان</button></div></div>");
@@ -19533,7 +19713,7 @@ var __objRest = (source, exclude) => {
       if (e.choose) {
         const full = F.qs.filter((q, qi) => q.every((p, pi) => answered(qi, pi) >= p.need)).length;
         if (full < e.choose) {
-          confirmBox("تسليم الامتحان", "أكملت ".concat(n(full), " من الأسئلة الخمسة المطلوبة. هل تريد التسليم؟"), finish2, "تسليم");
+          confirmBox("تسليم الامتحان", "أكملت ".concat(n(full), " من ").concat(e.choose === 5 ? "الأسئلة الخمسة المطلوبة" : qCnt(e.choose) + " مطلوبة", ". هل تريد التسليم؟"), finish2, "تسليم");
           return;
         }
         return finish2();
@@ -19570,7 +19750,7 @@ var __objRest = (source, exclude) => {
         fx();
       } else S.bad();
       const yv = (it, v) => it.k === "bal" ? v ? balTxt(it, it.sp.map((_, i) => +String(v[i] || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)) || 1)) : "" : it.k === "mc" ? v == null ? "" : it.o[v] : it.k === "tf" ? v && v.b != null ? v.b ? "✓ صحيحة" : "✗ خاطئة" + (v.fix ? " — " + v.fix : "") : "" : v || "";
-      V.innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card result pop"><div class="ringb">').concat(ringSvg(p, 190, 14, p >= 50 ? "var(--ok)" : "var(--bad)", "var(--soft)"), "</div><h2>").concat(NOMK ? n(p) + "٪" : "".concat(n(score), " / ").concat(n(tot)), '</h2><div class="gr">').concat(gradeOf(p), '</div><p class="muted">').concat(esc(e.t), " – ").concat(esc(e.term), " · النموذج ").concat(n(seed), " · الوقت ").concat(n(Math.max(1, Math.round((Date.now() - t0) / 6e4))), ' دقيقة</p>\n   <div class="ex-break">').concat(F.qs.map((q, qi) => '<div class="'.concat(SC.counted[qi] ? "" : "off", '"><small>السؤال ').concat(QORD[qi + 1]).concat(SC.counted[qi] ? "" : " (لم يُحتسب)", "</small><b>").concat(NOMK ? n(pct(SC.qSc[qi], qTot(q))) + "٪" : "".concat(n(SC.qSc[qi]), " / ").concat(n(qTot(q))), '</b><div class="meter"><i style="width:').concat(pct(SC.qSc[qi], qTot(q)), "%;background:").concat(SC.qSc[qi] >= qTot(q) / 2 ? "var(--ok)" : "var(--bad)", '"></i></div></div>')).join(""), "</div>\n   ").concat(e.choose ? '<p class="muted" style="font-size:13px">احتُسبت أفضل خمسة أسئلة.</p>' : "", '\n   <div style="margin-top:10px"><small class="muted">رمز النتيجة (أرسله لمدرّسك):</small><br><span class="rcode">').concat(code, '</span></div>\n   <div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap"><button class="btn" id="cp">').concat(ui("copy", 18), ' نسخ النتيجة</button><a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=').concat(encodeURIComponent(" "), "&text=").concat(encodeURIComponent(msg), '">').concat(ui("send", 18), ' أرسل عبر تلكرام</a><button class="btn ghost" id="pr">').concat(ui("print", 18), ' طباعة ورقة الإجابة</button><a class="btn ghost" href="#/exam/').concat(e.id, '">').concat(ui("refresh", 18), ' نموذج جديد</a></div>\n   <p class="muted" style="font-size:13px">* درجات التعاريف والتعليلات والفروق والتعداد تقريبية بحسب الكلمات المفتاحية.</p></section>\n   <section class="card pad ex-review"><h3>مراجعة الإجابات والأجوبة النموذجية</h3>').concat(F.qs.map((q, qi) => "<h4>السؤال ".concat(QORD[qi + 1], " <small>(").concat(NOMK ? n(pct(SC.qSc[qi], qTot(q))) + "٪" : "".concat(n(SC.qSc[qi]), " / ").concat(n(qTot(q))), ")</small></h4>").concat(q.map((p2, pi) => '<div class="ex-rp"><b>'.concat(BR[pi], "/ ").concat(esc(partTitle(p2)), '</b> <span class="pill">').concat(NOMK ? n(pct(SC.pSc[qi][pi], p2.need * p2.m)) + "٪" : "".concat(n(SC.pSc[qi][pi]), " / ").concat(n(p2.need * p2.m)), "</span></div><ol>").concat(p2.items.map((it, ii) => {
+      V.innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card result pop"><div class="ringb">').concat(ringSvg(p, 190, 14, p >= 50 ? "var(--ok)" : "var(--bad)", "var(--soft)"), "</div><h2>").concat(NOMK ? n(p) + "٪" : "".concat(n(score), " / ").concat(n(tot)), '</h2><div class="gr">').concat(gradeOf(p), '</div><p class="muted">').concat(esc(e.t), " – ").concat(esc(e.term), " · النموذج ").concat(n(seed), " · الوقت ").concat(n(Math.max(1, Math.round((Date.now() - t0) / 6e4))), ' دقيقة</p>\n   <div class="ex-break">').concat(F.qs.map((q, qi) => '<div class="'.concat(SC.counted[qi] ? "" : "off", '"><small>السؤال ').concat(QORD[qi + 1]).concat(SC.counted[qi] ? "" : " (لم يُحتسب)", "</small><b>").concat(NOMK ? n(pct(SC.qSc[qi], qTot(q))) + "٪" : "".concat(n(SC.qSc[qi]), " / ").concat(n(qTot(q))), '</b><div class="meter"><i style="width:').concat(pct(SC.qSc[qi], qTot(q)), "%;background:").concat(SC.qSc[qi] >= qTot(q) / 2 ? "var(--ok)" : "var(--bad)", '"></i></div></div>')).join(""), "</div>\n   ").concat(e.choose ? '<p class="muted" style="font-size:13px">احتُسب أفضل '.concat(chW(e.choose), ".</p>") : "", '\n   <div style="margin-top:10px"><small class="muted">رمز النتيجة (أرسله لمدرّسك):</small><br><span class="rcode">').concat(code, '</span></div>\n   <div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap"><button class="btn" id="cp">').concat(ui("copy", 18), ' نسخ النتيجة</button><a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=').concat(encodeURIComponent(" "), "&text=").concat(encodeURIComponent(msg), '">').concat(ui("send", 18), ' أرسل عبر تلكرام</a><button class="btn ghost" id="pr">').concat(ui("print", 18), ' طباعة ورقة الإجابة</button><a class="btn ghost" href="#/exam/').concat(e.id, '">').concat(ui("refresh", 18), ' نموذج جديد</a></div>\n   <p class="muted" style="font-size:13px">* درجات التعاريف والتعليلات والفروق والتعداد تقريبية بحسب الكلمات المفتاحية.</p></section>\n   <section class="card pad ex-review"><h3>مراجعة الإجابات والأجوبة النموذجية</h3>').concat(F.qs.map((q, qi) => "<h4>السؤال ".concat(QORD[qi + 1], " <small>(").concat(NOMK ? n(pct(SC.qSc[qi], qTot(q))) + "٪" : "".concat(n(SC.qSc[qi]), " / ").concat(n(qTot(q))), ")</small></h4>").concat(q.map((p2, pi) => '<div class="ex-rp"><b>'.concat(BR[pi], "/ ").concat(esc(partTitle(p2)), '</b> <span class="pill">').concat(NOMK ? n(pct(SC.pSc[qi][pi], p2.need * p2.m)) + "٪" : "".concat(n(SC.pSc[qi][pi]), " / ").concat(n(p2.need * p2.m)), "</span></div><ol>").concat(p2.items.map((it, ii) => {
         const k = qi + "-" + pi + "-" + ii, v = A[k], g = SC.items[qi][pi][ii], full = g >= p2.m, zero = g === 0, ans = has(v);
         return '<li class="'.concat(!ans ? "skip" : full ? "ok" : zero ? "bad" : "half", '"><div class="ex-q">').concat(mxQ(it, p2) || (it.k === "def" ? (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + "<b>" + esc(it.q) + "</b>" : qtx(it))).concat(qImg(it), '</div><div class="ex-y">إجابتك: ').concat(ans ? esc(yv(it, v)) : "<i>لم تُجب</i>", " ").concat(ans ? '<span class="pill '.concat(full ? "ok" : "", '">').concat(NOMK ? full ? "✓ كاملة" : zero ? "✗" : "جزئية " + n(pct(g, p2.m)) + "٪" : "".concat(n(g), " / ").concat(n(+p2.m.toFixed(1))), "</span>") : "", "</div>").concat(full && ["mc", "tf", "fill", "short", "form", "bal", "num"].includes(it.k) ? "" : it.tb ? '<div class="ex-a">'.concat(ui("check", 14), " ").concat(bookChA(it.c, "راجع"), "</div>").concat(dTb(it)) : '<div class="ex-a">'.concat(ui("check", 14), " ").concat(escq(exKey(it)), " ").concat(bookChA(it.c, "راجع"), "</div>"), "</li>");
       }).join(""), "</ol>")).join(""))).join(""), "</section></div>");
@@ -19588,7 +19768,16 @@ var __objRest = (source, exclude) => {
     }
     const seed = +sd >= 1 ? Math.floor(+sd) : 1;
     const K = mode === "key" && !LOCKED;
-    const F = genForm(e, seed);
+    const H0 = LS.get("eph", {}) || {};
+    let nm = XG4 && !LOCKED ? Math.max(1, Math.min(4, +H0.nm || 1)) : 1;
+    let MS;
+    const mkMS = () => {
+      MS = nm > 1 ? MDL.slice(0, nm).map((_, L) => {
+        const x = exL(e, L);
+        return { L, e: x, F: genForm(x, seed, L) };
+      }) : [{ L: -1, e, F: genForm(e, seed) }];
+    };
+    mkMS();
     const TYPES = ["أسئلة الشهر الأول", "أسئلة الشهر الثاني", "أسئلة الشهر الثالث", "أسئلة الشهر الرابع", "أسئلة نصف السنة", "أسئلة نهاية السنة", "أسئلة الامتحان اليومي", NOVZ ? "أسئلة الامتحان التجريبي" : "أسئلة الامتحان الوزاري التجريبي"];
     const defT = () => {
       if (e.kind === "mid") return 4;
@@ -19597,12 +19786,11 @@ var __objRest = (source, exclude) => {
       const i = M.findIndex((x) => x.id === e.id);
       return Math.max(0, Math.min(3, i < 0 ? 0 : i));
     };
-    const H0 = LS.get("eph", {}) || {};
     const HT = (LS.get("ephT", {}) || {})[id];
     let ty = HT != null ? HT : defT(), rd = H0.rd || "الدور الأول", yr = H0.yr || C.year, tch = H0.tch || C.author || "", lay = H0.lay || "auto", stm = !!H0.stm;
     const term = () => ty === 4 || ty === 5 || ty === 7;
     const saveH = () => {
-      LS.set("eph", { rd, yr, tch, lay, stm });
+      LS.set("eph", { rd, yr, tch, lay, stm, nm });
       const T = LS.get("ephT", {}) || {};
       T[id] = ty;
       LS.set("ephT", T);
@@ -19623,7 +19811,7 @@ var __objRest = (source, exclude) => {
     };
     const dua = GEN0 === "f" ? "دعائي لكُنّ بالتوفيق والنجاح" : "دعائي لكم بالتوفيق والنجاح";
     const A4H = Math.round(281 / 25.4 * 96), A4W2 = Math.round(194 / 25.4 * 96);
-    const a4Fit = (a) => {
+    const a4Sty = () => {
       let m = $("#a4pm");
       if (!m) {
         let t = "";
@@ -19642,6 +19830,9 @@ var __objRest = (source, exclude) => {
         m.textContent = t + ".a4pmw{position:fixed;top:0;right:0;visibility:hidden;pointer-events:none;z-index:-1}.exam-paper.a4pm{box-shadow:none;padding:0;margin:0;max-width:none;width:auto}.a4pm .noprint{display:none!important}.a4pm .ep-mc{grid-template-columns:repeat(4,1fr)!important}.a4pm .ep-iqh{grid-template-columns:1fr auto 1fr!important}.a4pm .bt{display:flex!important}.a4pm .bt>i{display:inline!important}";
         document.head.appendChild(m);
       }
+    };
+    const a4Fit = (a) => {
+      a4Sty();
       const F5 = ["a4f1", "a4f2", "a4f3", "a4f4", "a4f5"], box = document.createElement("div");
       box.className = "a4pmw";
       box.style.width = A4W2 + "px";
@@ -19661,7 +19852,10 @@ var __objRest = (source, exclude) => {
           o.style.cssText = "";
           if (w <= A4W2 / 2 - 14) o.classList.add("a4c2");
         });
-        const X = [...c.children].map((x) => x.getBoundingClientRect()), end = c.getBoundingClientRect().bottom, H2 = X.map((r, i2) => (i2 + 1 < X.length ? X[i2 + 1].top : end) - r.top);
+        const X = [...c.children].flatMap((z) => {
+          const P2 = br ? $$(".ep-part", z) : [];
+          return P2.length > 1 ? P2.map((q, i2) => i2 ? q : z) : [z];
+        }).map((x) => x.getBoundingClientRect()), end = c.getBoundingClientRect().bottom, H2 = X.map((r, i2) => (i2 + 1 < X.length ? X[i2 + 1].top : end) - r.top);
         if (K) return Math.ceil(H2.reduce((x, y2) => x + y2, 0) / (A4H - 30));
         let p2 = 1, y = 0;
         H2.forEach((h) => {
@@ -19672,7 +19866,7 @@ var __objRest = (source, exclude) => {
         });
         return p2;
       };
-      let f = F5[0], p = pages(f);
+      let br = 0, f = F5[0], p = pages(f);
       const lim = lay === "one" ? 1 : 2, seek = (L, k) => {
         for (const x of L) {
           f = x;
@@ -19682,16 +19876,48 @@ var __objRest = (source, exclude) => {
         return false;
       };
       if (!K && p > 1 && !(lay !== "two" && seek(F5.slice(1, 3), 1)) && !seek(F5, lim) && lim === 1) seek(F5, 2);
+      if (!K && p > 2) {
+        br = 1;
+        if (!seek(F5, 2)) {
+          br = 0;
+          seek(F5, 2);
+        }
+      }
+      a.classList.toggle("brk", !!br);
       set(a, f);
       a.classList.toggle("kp", K);
       $$(".ep-part ol", a).forEach((o, i2) => o.classList.toggle("a4c2", O[i2].classList.contains("a4c2")));
       $("#view").removeChild(box);
       const i = $("#layi");
       if (i) i.textContent = K ? "الأجوبة النموذجية في نحو ".concat(p === 1 ? "صفحة واحدة" : p === 2 ? "صفحتين" : n(p) + " صفحات") : p === 1 ? "سيُطبع على صفحة A4 واحدة" : (lay === "one" ? "لا تسعه صفحة واحدة بخطّ مقروء؛ " : "") + (p === 2 ? "سيُطبع على صفحتين A4 (وجه وظهر)" : "سيُطبع على ".concat(n(p), " صفحات A4"));
+      return p;
+    };
+    const a4Pages = (c, br) => {
+      const U = [...c.children].flatMap((z) => {
+        const P2 = br ? $$(".ep-part", z) : [];
+        return P2.length > 1 ? P2.map((q, i) => i ? q : z) : [z];
+      }).map((z) => z.getBoundingClientRect().top), end = c.getBoundingClientRect().bottom;
+      let p = 1, y = 0;
+      U.forEach((t, i) => {
+        const h = (i + 1 < U.length ? U[i + 1] : end) - t;
+        if (y && y + h > A4H - 22) {
+          p++;
+          y = h;
+        } else y += h;
+      });
+      return p;
     };
     const fit = () => {
-      const a = $(".exam-paper");
-      if (!a) return;
+      const R = $$(".exam-paper").map(fit1), mx = Math.max(...R);
+      if (R.length > 1) {
+        const i = $("#layi");
+        if (i) i.textContent = "".concat(n(R.length), " نماذج، يبدأ كل نموذج بورقة جديدة، ").concat(mx > 2 ? "وبعضها في ".concat(n(mx), " صفحات") : mx === 2 ? "وبعضها في صفحتين" : "وكل نموذج في صفحة A4 واحدة. اطبعها على وجه واحد");
+      }
+    };
+    let one1 = null, two2 = "two-pg", brk = 0, pgs = 1;
+    const fit1 = (a) => {
+      brk = 0;
+      pgs = 1;
       const w = a.style.width;
       a.style.width = A4W2 + "px";
       const h = a.scrollHeight;
@@ -19700,8 +19926,47 @@ var __objRest = (source, exclude) => {
       if (lay === "one") cls = "compact";
       else if (lay === "two") cls = h > 2 * A4H ? "tight" : "two-pg";
       else cls = h <= A4H ? "compact" : h <= 2 * A4H ? "two-pg" : "tight";
-      a.classList.remove("compact", "two-pg", "tight", "two-up");
+      if (XG4 && lay !== "two") {
+        a4Sty();
+        const box = document.createElement("div");
+        box.className = "a4pmw";
+        box.style.width = A4W2 + "px";
+        box.innerHTML = a.outerHTML;
+        $("#view").appendChild(box);
+        const c = box.firstElementChild;
+        c.classList.add("a4pm");
+        const one = ["compact", "tight"].find((x) => {
+          c.classList.remove("compact", "two-pg", "tight");
+          c.classList.add(x);
+          return c.getBoundingClientRect().height <= A4H - 22;
+        });
+        if (!one) {
+          let bp = 9;
+          for (const [x, br] of [["two-pg", 0], ["tight", 0], ["two-pg", 1], ["tight", 1]]) {
+            c.classList.remove("compact", "two-pg", "tight");
+            c.classList.add(x);
+            const n1 = a4Pages(c, br);
+            if (n1 < bp) {
+              bp = n1;
+              two2 = x;
+              brk = br;
+            }
+            if (n1 <= 2) break;
+          }
+          pgs = bp;
+        }
+        box.remove();
+        if (one) {
+          a.classList.remove("compact", "two-pg", "tight", "two-up");
+          a.classList.add(one);
+          one1 = true;
+        } else one1 = false;
+      } else one1 = null;
+      if (one1 === false) cls = lay === "one" ? "tight" : two2;
+      if (one1) cls = a.classList.contains("tight") ? "tight" : "compact";
+      a.classList.remove("compact", "two-pg", "tight", "two-up", "brk");
       a.classList.add(cls);
+      if (brk) a.classList.add("brk");
       let st = $("#pgsz");
       if (!st) {
         st = document.createElement("style");
@@ -19711,12 +19976,16 @@ var __objRest = (source, exclude) => {
       st.textContent = "@media print{@page{size:A4 portrait;margin:8mm}}";
       if (SUBJ === "arb") return a4Fit(a);
       const i = $("#layi");
-      if (i) i.textContent = cls === "compact" ? "سيُطبع على صفحة A4 واحدة" : "سيُطبع على صفحتين A4 (وجه وظهر)";
+      if (i) i.textContent = (one1 == null ? cls === "compact" : one1) ? "سيُطبع على صفحة A4 واحدة" : pgs > 2 ? "سيُطبع على ".concat(n(pgs), " صفحات A4") : "سيُطبع على صفحتين A4 (وجه وظهر)";
+      return (one1 == null ? cls === "compact" : one1) ? 1 : Math.max(2, pgs);
     };
     const draw = () => {
       const T = !LOCKED;
-      const EPL = exPlan(e);
-      $("#view").innerHTML = '<div class="noprint ep-tools">\n  <div class="row" style="flex-wrap:wrap">'.concat(back("exams", "الامتحانات"), '<span class="sp"></span><span class="pill c">النموذج رقم ').concat(n(seed), '</span><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed()).concat(K ? "/key" : "", '">').concat(ui("refresh", 18), " نموذج آخر</a>").concat(T ? '<a class="btn ghost" href="#/exampaper/'.concat(e.id, "/").concat(seed).concat(K ? "" : "/key", '">').concat(ui(K ? "doc" : "check", 18), " ").concat(K ? "ورقة الأسئلة" : "الأجوبة النموذجية", "</a>") : "", '<button class="btn" id="prb">').concat(ui("print", 18), " طباعة / حفظ PDF</button></div>\n  ").concat(T ? '<div class="card pad ep-set"><div class="ep-grid">\n   <label>نوع الأسئلة <select class="tin" id="hty">'.concat(TYPES.map((t, i) => '<option value="'.concat(i, '" ').concat(i === ty ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>\n   <label ").concat(term() ? "" : "hidden", ' id="rdw">الدور <select class="tin" id="hrd">').concat(["الدور الأول", "الدور الثاني", "الدور الثالث"].map((x) => "<option ".concat(x === rd ? "selected" : "", ">").concat(x, "</option>")).join(""), '</select></label>\n   <label>السنة الدراسية <input class="tin" id="hyr" value="').concat(esc(yr), '"></label>\n   <label>اسم الأستاذ <input class="tin" id="htc" value="').concat(esc(tch), '"></label>\n   <label>الطباعة <select class="tin" id="hly"><option value="auto" ').concat(lay === "auto" ? "selected" : "", '>تلقائي حسب الطول</option><option value="one" ').concat(lay === "one" ? "selected" : "", '>صفحة A4 واحدة</option><option value="two" ').concat(lay === "two" ? "selected" : "", '>صفحتان (وجه وظهر)</option></select></label><label class="ep-chk"><input type="checkbox" id="hstm" ').concat(stm ? "checked" : "", '> الوقت المقترح لكل سؤال</label></div>\n   <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><b>الزمن:</b>').concat(timePick("pmin", e.min), '</div>\n   <div class="row" style="margin-top:6px;gap:10px;flex-wrap:wrap"><small class="muted" id="layi"></small><span class="sp"></span><small class="muted">لتبديل سؤال أو فرع معيّن انقر ').concat(ui("refresh", 13), ' بجانبه.</small><button class="btn ghost sm" id="swr">إعادة النموذج الأصلي</button></div></div>') : "", '</div>\n  <article class="sheet exam-paper iq">\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e), '</b></span><span class="ep-sd">النموذج (').concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e), "</p>").concat(e.cus && e.pg ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(n(qTot(q)), " درجة)"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-sw="'.concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(n(p.need * p.m), " درجات)</small>")).concat(T ? '<button class="ep-sw noprint" data-sw="'.concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", '</h4><ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : "", '">').concat(p.items.map((it) => "<li>".concat(body(it, p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
+      const ids = MS.flatMap((M) => M.F.qs.flat().flatMap((p) => p.items.map((i) => i.id))), rep = ids.length - new Set(ids).size;
+      $("#view").innerHTML = '<div class="noprint ep-tools">\n  <div class="row" style="flex-wrap:wrap">'.concat(back("exams", "الامتحانات"), '<span class="sp"></span><span class="pill c">النموذج رقم ').concat(n(seed), '</span><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed()).concat(K ? "/key" : "", '">').concat(ui("refresh", 18), " نموذج آخر</a>").concat(T ? '<a class="btn ghost" href="#/exampaper/'.concat(e.id, "/").concat(seed).concat(K ? "" : "/key", '">').concat(ui(K ? "doc" : "check", 18), " ").concat(K ? "ورقة الأسئلة" : "الأجوبة النموذجية", "</a>") : "", '<button class="btn" id="prb">').concat(ui("print", 18), " طباعة / حفظ PDF</button></div>\n  ").concat(T ? '<div class="card pad ep-set"><div class="ep-grid">\n   <label>نوع الأسئلة <select class="tin" id="hty">'.concat(TYPES.map((t, i) => '<option value="'.concat(i, '" ').concat(i === ty ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>\n   <label ").concat(term() ? "" : "hidden", ' id="rdw">الدور <select class="tin" id="hrd">').concat(["الدور الأول", "الدور الثاني", "الدور الثالث"].map((x) => "<option ".concat(x === rd ? "selected" : "", ">").concat(x, "</option>")).join(""), '</select></label>\n   <label>السنة الدراسية <input class="tin" id="hyr" value="').concat(esc(yr), '"></label>\n   <label>اسم الأستاذ <input class="tin" id="htc" value="').concat(esc(tch), '"></label>\n   <label>الطباعة <select class="tin" id="hly"><option value="auto" ').concat(lay === "auto" ? "selected" : "", '>تلقائي حسب الطول</option><option value="one" ').concat(lay === "one" ? "selected" : "", '>صفحة A4 واحدة</option><option value="two" ').concat(lay === "two" ? "selected" : "", ">صفحتان (وجه وظهر)</option></select></label>").concat(XG4 ? '<label>النماذج <select class="tin" id="hnm">'.concat(["نموذج واحد", "نموذجان: A ، B", "ثلاثة: A ، B ، C", "أربعة: A ، B ، C ، D"].map((t, i) => '<option value="'.concat(i + 1, '" ').concat(nm === i + 1 ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>") : "", '<label class="ep-chk"><input type="checkbox" id="hstm" ').concat(stm ? "checked" : "", '> الوقت المقترح لكل سؤال</label></div>\n   <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><b>الزمن:</b>').concat(timePick("pmin", e.min)).concat(XG4 ? '<small class="muted">'.concat(fitTxt(e)).concat(((m) => m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "")(fitRec(e)), "</small>") : "", "</div>").concat(nm > 1 ? '<div class="ep-rep">'.concat(rep ? "النماذج مختلفة في ترتيب الأسئلة والفروع، وتكررت ".concat(n(rep), " من ").concat(n(ids.length), " فقرة لأن أسئلة هذا النوع في المادة المحددة لا تكفي ").concat(n(nm), " نماذج بلا تكرار.") : "النماذج مختلفة تمامًا: لا تتكرر أي فقرة بين نموذج وآخر.", "</div>") : "", '\n   <div class="row" style="margin-top:6px;gap:10px;flex-wrap:wrap"><small class="muted" id="layi"></small><span class="sp"></span><small class="muted">لتبديل سؤال أو فرع معيّن انقر ').concat(ui("refresh", 13), ' بجانبه.</small><button class="btn ghost sm" id="swr">إعادة النموذج الأصلي</button></div></div>') : "", "</div>\n  ").concat(MS.map(({ L, e: e2, F }) => {
+        const EPL = exPlan(e2);
+        return '<article class="sheet exam-paper iq">'.concat(L >= 0 ? '<div class="ep-model m'.concat(MDL[L], '">النموذج <b>').concat(MDL[L], "</b></div>") : "", '\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e2), '</b></span><span class="ep-sd">').concat(L >= 0 ? "الرقم" : "النموذج", " (").concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e2))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e2), "</p>").concat(e2.cus && e2.pg ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e2.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(dgW(qTot(q)), ")"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(dgW(p.need * p.m), ")</small>")).concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", '</h4><ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : "", '">').concat(p.items.map((it) => "<li>".concat(body(mcV(it, L), p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e2, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
+      }).join(""));
       $("#prb").onclick = () => {
         fit();
         print();
@@ -19729,9 +19998,15 @@ var __objRest = (source, exclude) => {
           tch = $("#htc").value;
           lay = $("#hly").value;
           stm = $("#hstm").checked;
+          const h = $("#hnm");
+          if (h && +h.value !== nm) {
+            nm = +h.value;
+            mkMS();
+          }
           saveH();
           draw();
         };
+        if ($("#hnm")) $("#hnm").onchange = ch;
         ["hty", "hrd", "hly", "hstm"].forEach((x) => $("#" + x).onchange = ch);
         ["hyr", "htc"].forEach((x) => $("#" + x).onchange = ch);
         tpWire($("#view"), "pmin", (v) => {
@@ -19747,11 +20022,12 @@ var __objRest = (source, exclude) => {
           PAGES.exampaper(id, String(seed), K ? "key" : void 0);
         });
         $$("[data-sw]").forEach((b) => b.onclick = () => {
+          const M = MS.find((x) => x.L === +b.dataset.l) || MS[0], F = M.F, o4 = MS.length > 1 ? new Set(MS.filter((x) => x !== M).flatMap((x) => x.F.qs.flat().flatMap((p) => p.items.map((i) => i.id)))) : null;
           const k = b.dataset.sw.split("-").map(Number);
           const parts = k.length > 1 ? [k[1]] : F.qs[k[0]].map((_, i) => i);
           let ok = false;
           parts.forEach((pi) => {
-            if (swapPart(e, F, k[0], pi)) ok = true;
+            if (swapPart(M.e, F, k[0], pi, o4)) ok = true;
           });
           if (!ok) toast("لا توجد أسئلة أخرى غير مستعملة من هذا النوع ضمن المادة المحددة.");
           else {
@@ -19761,9 +20037,11 @@ var __objRest = (source, exclude) => {
         });
         $("#swr").onclick = () => {
           const all = LS.get("exsw", {}) || {};
-          delete all[F.ck];
+          MS.forEach(({ F }) => {
+            delete all[F.ck];
+            delete FORMS[F.ck];
+          });
           LS.set("exsw", all);
-          delete FORMS[F.ck];
           PAGES.exampaper(id, String(seed), K ? "key" : void 0);
         };
       }
@@ -19816,7 +20094,7 @@ var __objRest = (source, exclude) => {
     };
     draw();
   };
-  window.__exT = { gen: genForm, ex: EXAMS };
+  window.__exT = { gen: genForm, ex: EXAMS, find: exFind, L: exL, mcV, plan: exPlan, tot: exTotal, W: qW };
   function chPg(c) {
     const b = (C.bookPg || [])[c - 1];
     return b ? [b[0], b[1]] : null;
@@ -33709,6 +33987,837 @@ var __objRest = (source, exclude) => {
       };
     }
   }
+  const C4ON = document.documentElement.getAttribute("data-g") === "c4";
+  if (C4ON) {
+    const st = document.createElement("style");
+    st.id = "c4css";
+    st.textContent = "@media(max-width:600px){html[data-g=c4] .ex-bar{flex-wrap:wrap;row-gap:6px}html[data-g=c4] .ex-bar .ex-pace{white-space:normal;max-width:100%}html[data-g=c4] .ex-bar>*{min-width:0}html[data-g=c4] .ex-q .pill{white-space:normal;border-radius:10px;max-width:100%}}\n@media(max-width:430px){html[data-g=c4] header.top{gap:4px}html[data-g=c4] header.top .ib{width:34px;min-width:34px;height:36px;padding:0}html[data-g=c4] header.top .srch{min-width:0}}\n@media(max-width:520px){html[data-g=c4] .calc-fl{left:6px!important;right:6px!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 70px);overflow-y:auto}}\nhtml[data-g=c4] :is(#view,.exam-paper) ol:not([class*=ig]):not(.lad){list-style-type:arabic-indic}\n@media(max-width:600px){html[data-g=c4] .shs-go{white-space:normal;max-width:100%}}\nhtml[data-g=c4] .fm-say .bub{display:block}html[data-g=c4][data-theme=dark] .fm-helper .bub{color:#14213d}html[data-g=c4] :is(.step,#view ol li) .ltr-f{display:inline-block;max-width:100%}\n@media(hover:hover){html[data-g=c4] :is(.item,.two>*,.step,.goals li){transition:background .18s,border-color .18s}\nhtml[data-g=c4] :is(.item,.two>*,.step):hover{background:var(--cbg);border-color:var(--c)}html[data-g=c4] .goals li:hover{background:var(--cbg)}}\n".concat(B5HF_CSS);
+    document.head.appendChild(st);
+    const fit = (box) => box.classList.toggle("narrow", box.clientWidth < 900);
+    const masc = (box) => {
+      const f = (n2) => {
+        if (n2.nodeType === 3) {
+          const s = n2.data;
+          if (!/[«]/.test(s)) return;
+          const o = s.split(/(«|»)/).map((x) => {
+            GX.forEach(([a, r]) => {
+              x = x.replace(a, r);
+            });
+            return x;
+          }).join("");
+          if (o !== s) n2.data = o;
+        } else n2.childNodes && n2.childNodes.forEach(f);
+      };
+      new MutationObserver((m) => m.forEach((x) => x.type === "characterData" ? f(x.target) : x.addedNodes.forEach(f))).observe(box, { childList: true, subtree: true, characterData: true });
+    };
+    const mount = (h, make) => {
+      h.innerHTML = '<div class="c4host"></div>';
+      const box = h.firstChild;
+      let inst = null;
+      fit(box);
+      if (GEN0 !== "f") masc(box);
+      const onR = () => fit(box);
+      window.addEventListener("resize", onR);
+      try {
+        inst = make(box);
+      } catch (e) {
+        console.error(e);
+        h.innerHTML = '<p class="muted">تعذّر تشغيل المكوّن.</p>';
+        return;
+      }
+      const t = setInterval(() => {
+        if (!box.isConnected) {
+          clearInterval(t);
+          window.removeEventListener("resize", onR);
+          try {
+            inst && inst.destroy && inst.destroy();
+          } catch (e) {
+          }
+        }
+      }, 1500);
+      return inst;
+    };
+    for (let ch = 1; ch <= 5; ch++) {
+      const k = "ch" + ch, F = window.FableLabs || {}, SVR = window.FableSolver || {}, TC = window.FableTeacher || {};
+      if (F[k]) ["a", "b"].forEach((m, mi) => {
+        LABS["c4l" + ch + m] = (h) => mount(h, (box) => {
+          const L = F[k].init(box);
+          if (mi && L.setMode) L.setMode(mi);
+          return L;
+        });
+      });
+      if (SVR[k]) LABS["c4sv" + ch] = (h) => mount(h, (box) => SVR[k].init(box));
+      if (TC[k]) LABS["c4tv" + ch] = (h) => mount(h, (box) => {
+        const cfg = TC[k].cfg;
+        cfg.noOpen = true;
+        const T = window.TV.create(box, cfg);
+        const m = document.querySelector(".tv-mas");
+        if (m) m.remove();
+        box.addEventListener("fable-link", (e) => {
+          const d = e.detail;
+          location.hash = d.kind === "lab" ? "#/lab/c4l" + ch + (d.mode ? "b" : "a") : "#/lab/c4sv" + ch;
+        });
+        return T;
+      });
+      if (LABS.f6hf) LABS["c4hf" + ch] = (h) => LABS.f6hf(h, ch, { key: "c4hf", T: B5HF_T, cards: (c) => b5hfCards(c).map((x) => __spreadProps(__spreadValues({}, x), { f: x.f.replace(/^عدّدي?: (?=اذكر)/, "") })) });
+    }
+    b5Masc(B5MASC.concat([["برهني", "برهن"], ["اختصريها", "اختصرها"], ["طبّقي", "طبّق"], ["استخرجي", "استخرج"], ["جدي", "جد"], ["تتحققين", "تتحقق"], ["تختارين", "تختار"], ["فرّقي", "فرّق"], ["تعوّضي", "تعوّض"], ["تبدّلي", "تبدّل"], ["بدّلي", "بدّل"], ["اتركي", "اترك"], ["تنسي", "تنسَ"], ["كرّري", "كرّر"], ["نبّهي", "نبّه"], ["ثبّتي", "ثبّت"], ["درّبي", "درّب"], ["أكدي", "أكّد"], ["ناقشي", "ناقش"], ["اختمي", "اختم"], ["قرّبي", "قرّب"], ["ارسمي", "ارسم"], ["اربطي", "اربط"], ["اعرضي", "اعرض"], ["اطلبي", "اطلب"], ["أبقيها", "أبقها"], ["اكتبي", "اكتب"], ["احسبي", "احسب"], ["راجعي", "راجع"], ["ابدئي", "ابدأ"], ["استعملي", "استعمل"], ["اسألي", "اسأل"], ["حوّلي", "حوّل"], ["فسّري", "فسّر"], ["اشتقي", "اشتق"], ["صفي", "صف"], ["اجعلي", "اجعل"], ["ضاعفي", "ضاعف"], ["افتحي", "افتح"], ["عوّضي", "عوّض"], ["اطرحي", "اطرح"], ["اجمعي", "اجمع"], ["لتحصلي", "لتحصل"], ["تجمعي", "تجمع"], ["تخلطي", "تخلط"], ["احذفي", "احذف"], ["انتبهي", "انتبه"], ["غيّري", "غيّر"], ["استنتجي", "استنتج"], ["سرّبتِ", "سرّبت"], ["تشعرين", "تشعر"], ["سددتِ", "سددت"], ["دفعتِ", "دفعت"], ["احفظي", "احفظ"], ["تتبعي", "تتبع"], ["ابني", "ابنِ"], ["ارفعي", "ارفع"], ["عدّي", "عدّ"], ["اخلطي", "اخلط"], ["وازني", "وازن"], ["عيّني", "عيّن"], ["تطرحي", "تطرح"], ["اقسميها", "اقسمها"], ["اكتبيه", "اكتبه"], ["حوّليها", "حوّلها"], ["عيّنيها", "عيّنها"], ["خذي", "خذ"], ["اختاري", "اختر"], ["اقرئي", "اقرأ"], ["وضّحي", "وضّح"], ["بيّني", "بيّن"], ["شبّهي", "شبّه"], ["انطلقي", "انطلق"], ["نظّمي", "نظّم"], ["تصنعين", "تصنع"], ["خططتِ", "خططت"], ["عندكِ", "عندك"], ["توقعي", "توقع"], ["حضّري", "حضّر"], ["قدّري", "قدّر"], ["وحّدي", "وحّد"], ["ربّعي", "ربّع"], ["شخّصي", "شخّص"], ["دوّني", "دوّن"], ["كرري", "كرر"]]));
+    if (GEN0 === "f") GX.push(
+      [/(^|[\s«(:؟.،])حضّر(?=\s)/g, "$1حضّري"],
+      [/بيّن(?= بالحساب)/g, "بيّني"],
+      [/(^|\s)(و?)سمّ(?= الناتج)/g, "$1$2سمّي"],
+      [/(^|\s)حوّل(?= (?:\d|ضغط|جرعة))/g, "$1حوّلي"],
+      [/(^|[؟:.]\s*)وضح(?=\s|\.|$)/g, "$1وضّحي"],
+      [/(^|[؟:.]\s*)فسر(?= إجابتك|:)/g, "$1فسّري"],
+      [/(^|[؟:.]\s*)اشتق(?= (?:معادلة|علاقة))/g, "$1اشتقي"],
+      [/(^|[؟:.]\s*)أثبت(?= أن )/g, "$1أثبتي"],
+      [/ وحدد(?= (?:ما|أيها) )/g, " وحدّدي"],
+      [/(^|[؟:.]\s*)علل(?= مع معادلة)/g, "$1علّلي"],
+      [/(^|[؟:.]\s*)عرّف(?= دقائق)/g, "$1عرّفي"],
+      [/(^|[؟:.]\s*)عدد(?= (?:أسباب|مميزات|أنواع السلاسل|أنواع الإشعاعات|أصناف|الخواص|أربعة|استعمالات|خواص))/g, "$1عدّدي"]
+    );
+    if (GEN0 !== "f") {
+      GX.push([/^(\s*)ت(\S+) الطالبة(?=\s)/, "$1ي$2 الطالب"]);
+      GX.push([/^\s*أن ي.*$/, (s) => s.replace(/(\s)وت(?=(?:بيّن|ذكر|شرح|كتب|رسم|ؤشر|قارن|ميّز|عدّد|عدد|صف|علّل|عرّف|فرّق|حدد|وضح|قدم|حسب|برهن|حوّل)(?:ها|ه|هما)?(?:[\s.،؛:]|$))/g, "$1وي")]);
+      const sp0 = speak;
+      speak = (t, b) => {
+        let s = String(t);
+        GX.forEach(([a, r]) => {
+          s = s.replace(a, r);
+        });
+        sp0(s, b);
+      };
+    }
+  }
+  (function() {
+    if (!C4ON || typeof PGEN === "undefined") return;
+    const NA = 6023e20, sup = (k) => String(k).replace(/-/g, "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]), sci = (m, e) => "".concat(n(m), "×10").concat(sup(e)), f3 = (x) => +x.toPrecision(3);
+    const CP = [["الماء H₂O", 18], ["ثنائي أوكسيد الكاربون CO₂", 44], ["الأمونيا NH₃", 17], ["الميثان CH₄", 16], ["ثنائي أوكسيد الكبريت SO₂", 64], ["حامض الكبريتيك H₂SO₄", 98], ["كاربونات الكالسيوم CaCO₃", 100], ["كبريتيد الهيدروجين H₂S", 34]];
+    const EL = [["المغنيسيوم", 24, 2], ["الألمنيوم", 27, 3], ["الكالسيوم", 40, 2], ["الصوديوم", 23, 1], ["الخارصين", 65, 2], ["الفضة", 108, 1]];
+    const PC = [["الكاربون", "CO₂", 12, 44], ["الأوكسجين", "H₂O", 16, 18], ["الكالسيوم", "CaCO₃", 40, 100], ["النتروجين", "NH₃", 14, 17], ["الحديد", "Fe₂O₃", 112, 160], ["الكبريت", "H₂SO₄", 32, 98], ["الماء", "CuSO₄.5H₂O", 90, 250], ["الماء", "MgSO₄.7H₂O", 126, 246]];
+    const EF = [["CH₂", 14, [2, 3, 4, 5, 6]], ["CH₃", 15, [2]], ["CH₂O", 30, [2, 3, 5, 6]], ["CH", 13, [2, 6]], ["CH₂Cl", 49.5, [2]], ["C₂H₄O", 44, [2, 3]]];
+    const GS = [["O₂", 32], ["N₂", 28], ["CO₂", 44], ["CH₄", 16], ["NH₃", 17], ["SO₂", 64], ["Cl₂", 71], ["He", 4]];
+    const G = {
+      1: [
+        () => {
+          const a = rnd(2, 60, 1), b = rnd(5, 80, 1), x = rnd(1, a + b - 2, 1);
+          return { q: "تفاعل ".concat(n(a), " g من مادة تفاعلاً تاماً مع ").concat(n(b), " g من مادة أخرى فتكوّن ناتجان كتلة أحدهما ").concat(n(x), " g. احسبي كتلة الناتج الثاني."), a: a + b - x, u: "g", tol: 5e-3 };
+        },
+        () => {
+          const h = rnd(1, 12, 0.5);
+          return { q: "عينة من الماء النقي فيها ".concat(n(h), " g من الهيدروجين. احسبي كتلة الأوكسجين فيها. (نسبة الأوكسجين إلى الهيدروجين 8)"), a: 8 * h, u: "g", tol: 5e-3 };
+        },
+        () => {
+          const v = rnd(2, 40, 1);
+          return rpick([{ q: "احسبي حجم الأوكسجين اللازم للتفاعل مع ".concat(n(v), " L من الهيدروجين لتكوين بخار الماء في الظروف نفسها."), a: v / 2, u: "L", tol: 5e-3 }, { q: "احسبي حجم كلوريد الهيدروجين الناتج من تفاعل ".concat(n(v), " L من الهيدروجين مع الكلور في الظروف نفسها."), a: 2 * v, u: "L", tol: 5e-3 }]);
+        },
+        () => {
+          const e = rpick(EL), E = e[1] / e[2], o = rpick([0.4, 0.8, 1.2, 1.6, 2.4]), m = f3(o * E / 8);
+          return { q: "اتحد ".concat(n(m), " g من فلز مع ").concat(n(o), " g من الأوكسجين. احسبي الكتلة المكافئة للفلز."), a: m * 8 / o, u: "", tol: 0.01 };
+        },
+        () => {
+          const e = rpick(EL);
+          return rpick([{ q: "الكتلة الذرية لعنصر ".concat(e[0], " ").concat(n(e[1]), " وتكافؤه ").concat(n(e[2]), ". احسبي كتلته المكافئة."), a: e[1] / e[2], u: "", tol: 5e-3 }, { q: "الكتلة المكافئة لعنصر ".concat(n(e[1] / e[2]), " وتكافؤه ").concat(n(e[2]), ". احسبي كتلته الذرية."), a: e[1], u: "", tol: 5e-3 }]);
+        },
+        () => {
+          const d = rnd(0.5, 3, 0.1), V = rnd(100, 950, 50);
+          return { q: "احسبي كتلة ".concat(n(V), " cm³ من غاز كثافته ").concat(n(d), " g/L."), a: d * V / 1e3, u: "g", tol: 0.01 };
+        },
+        () => {
+          const c = rpick(CP), k = rpick([0.05, 0.1, 0.2, 0.25, 0.5, 1.5, 2, 4]);
+          return rpick([{ q: "احسبي كتلة ".concat(n(k), " mol من ").concat(c[0], ". (M = ").concat(n(c[1]), " g/mol)"), a: k * c[1], u: "g", tol: 0.01 }, { q: "احسبي عدد المولات في ".concat(n(+(k * c[1]).toFixed(2)), " g من ").concat(c[0], ". (M = ").concat(n(c[1]), " g/mol)"), a: k, u: "mol", tol: 0.01 }]);
+        },
+        () => {
+          const c = rpick(CP), k = rpick([0.1, 0.2, 0.5, 2, 3, 5]);
+          return { q: "كم جزيئاً في ".concat(n(+(k * c[1]).toFixed(1)), " g من ").concat(c[0], "؟ (M = ").concat(n(c[1]), " g/mol ، NA = ").concat(sci(6.023, 23), ")"), a: k * NA, u: "جزيء", tol: 0.02 };
+        },
+        () => {
+          const m = rnd(1, 9, 0.5), e = rpick([20, 21, 22, 24]);
+          return { q: "كم مولاً في ".concat(sci(m, e), " جزيء من الماء؟ (NA = ").concat(sci(6.023, 23), ")"), a: m * Math.pow(10, e) / NA, u: "mol", tol: 0.02 };
+        },
+        () => {
+          const p = rpick(PC);
+          return { q: "احسبي النسبة المئوية لكتلة ".concat(p[0], " في ").concat(p[1], ". (M = ").concat(n(p[3]), " g/mol)"), a: p[2] / p[3] * 100, u: "%", tol: 0.01 };
+        },
+        () => {
+          const p = rpick(PC), m = rnd(5, 100, 5);
+          return { q: "احسبي كتلة ".concat(p[0], " في ").concat(n(m), " g من ").concat(p[1], ". (M = ").concat(n(p[3]), " g/mol)"), a: p[2] / p[3] * m, u: "g", tol: 0.01 };
+        },
+        () => {
+          const f = rpick(EF), k = rpick(f[2]);
+          return { q: "مركب صيغته الوضعية ".concat(f[0], " وكتلته المولية ").concat(n(f[1] * k), " g/mol. كم وحدة من الصيغة الوضعية في صيغته الجزيئية؟"), a: k, u: "", tol: 1e-3 };
+        }
+      ],
+      /* الفصل الثاني: الغازات (R = 0.082) */
+      2: [
+        () => {
+          const V = rnd(1, 20, 0.5), p = rnd(1, 4, 0.5), q = rpick([0.5, 2, 2.5, 5, 8].filter((x) => x !== p));
+          return { q: "غاز حجمه ".concat(n(V), " L تحت ضغط ").concat(n(p), " atm. احسبي حجمه عندما يصبح الضغط ").concat(n(q), " atm بثبوت درجة الحرارة."), a: p * V / q, u: "L", tol: 0.01 };
+        },
+        () => {
+          const V = rnd(1, 10, 0.5), t = rpick([17, 27, 37, 47]), s = rpick([-23, -3, 0, 77, 127, 227]);
+          return { q: "بالون حجمه ".concat(n(V), " L عند ").concat(n(t), " °C. احسبي حجمه عند ").concat(n(s), " °C بثبوت الضغط."), a: V * (s + 273) / (t + 273), u: "L", tol: 0.01 };
+        },
+        () => {
+          const p = rnd(1, 5, 0.2), t = rpick([7, 17, 27, 37]), s = rpick([-3, 57, 77, 127, 187]);
+          return { q: "علبة مغلقة ضغط غازها ".concat(n(+p.toFixed(1)), " atm عند ").concat(n(t), " °C. احسبي ضغطه عند ").concat(n(s), " °C بثبوت الحجم."), a: p * (s + 273) / (t + 273), u: "atm", tol: 0.01 };
+        },
+        () => {
+          const V = rnd(100, 900, 50), p = rpick([380, 570, 684, 722]), t = rpick([17, 27, 47, 77]);
+          return { q: "غاز حجمه ".concat(n(V), " mL عند ").concat(n(t), " °C وضغط ").concat(n(p), " mmHg. احسبي حجمه بالـ mL في الظروف القياسية."), a: V * p / 760 * 273 / (t + 273), u: "mL", tol: 0.01 };
+        },
+        () => {
+          const V = rnd(2, 20, 0.5), k = rpick([0.5, 1, 1.5, 2]), j = rpick([0.25, 0.75, 2.5, 3]);
+          return { q: "".concat(n(k), " mol من غاز تشغل ").concat(n(V), " L. احسبي حجم ").concat(n(j), " mol منه في الظروف نفسها."), a: V * j / k, u: "L", tol: 0.01 };
+        },
+        () => {
+          const V = rnd(200, 3e3, 100), p = rnd(0.5, 4, 0.1), t = rpick([7, 27, 47, 127]);
+          return { q: "احسبي عدد مولات غاز يشغل ".concat(n(V), " mL عند ").concat(n(+p.toFixed(1)), " atm و").concat(n(t), " °C. (R = 0.082 L.atm/mol.K)"), a: p * V / 1e3 / 0.082 / (t + 273), u: "mol", tol: 0.02 };
+        },
+        () => {
+          const g = rpick(GS), V = rnd(2, 20, 1), p = rnd(1, 5, 0.5), t = rpick([7, 27, 47, 127]);
+          return { q: "احسبي كتلة غاز ".concat(g[0], " في خزان حجمه ").concat(n(V), " L عند ").concat(n(t), " °C وضغط ").concat(n(p), " atm. (M = ").concat(n(g[1]), " g/mol ، R = 0.082 L.atm/mol.K)"), a: p * V * g[1] / 0.082 / (t + 273), u: "g", tol: 0.015 };
+        },
+        () => {
+          const g = rpick(GS), p = rnd(1, 6, 0.5), t = rpick([0, 27, 77, 127]);
+          return { q: "احسبي كثافة غاز ".concat(g[0], " عند ").concat(n(t), " °C وضغط ").concat(n(p), " atm. (M = ").concat(n(g[1]), " g/mol ، R = 0.082 L.atm/mol.K)"), a: p * g[1] / 0.082 / (t + 273), u: "g/L", tol: 0.015 };
+        },
+        () => {
+          const a = rnd(1, 6, 0.5), b = rnd(1, 6, 0.5), p = rnd(2, 10, 0.5);
+          return { q: "خليط فيه ".concat(n(a), " mol من N₂ و").concat(n(b), " mol من O₂ وضغطه الكلي ").concat(n(p), " atm. احسبي الضغط الجزئي للنتروجين."), a: a / (a + b) * p, u: "atm", tol: 0.01 };
+        },
+        () => {
+          const V = rpick([1, 2, 3]), W = rpick([1, 2, 4]), p = rnd(300, 900, 20), q = rnd(300, 900, 20);
+          return { q: "وعاءان متصلان بصمام مغلق: الأول ".concat(n(V), " L بضغط ").concat(n(p), " Torr، والثاني ").concat(n(W), " L بضغط ").concat(n(q), " Torr، وغازاهما لا يتفاعلان. احسبي الضغط الكلي عند فتح الصمام بثبوت درجة الحرارة."), a: (p * V + q * W) / (V + W), u: "Torr", tol: 0.01 };
+        },
+        () => {
+          const g = rpick(GS), h = rpick(GS.filter((x) => x !== g)), r = rnd(2, 20, 0.5);
+          return { q: "سرعة انتشار غاز ".concat(g[0], " خلال ثقب ").concat(n(r), " mL/s. احسبي سرعة انتشار غاز ").concat(h[0], " من الثقب نفسه في الظروف نفسها. (الكتلتان الموليتان ").concat(n(g[1]), " و").concat(n(h[1]), " g/mol)"), a: r * Math.sqrt(g[1] / h[1]), u: "mL/s", tol: 0.015 };
+        },
+        () => {
+          const t = rpick([5, 10, 15, 20]), k = rpick([2, 3, 4]);
+          return { q: "ينتشر غاز H₂ من ثقب في ".concat(n(t), " s، وينتشر غاز آخر من الثقب نفسه والظروف نفسها في ").concat(n(t * k), " s. احسبي الكتلة المولية للغاز الآخر. (M(H₂) = 2 g/mol)"), a: 2 * k * k, u: "g/mol", tol: 0.01 };
+        }
+      ],
+      /* الفصل الثالث: كل تفاعل = [المعادلة، [المتفاعل، معامله، M]، [الناتج، معامله، M]] وكلها من الكتاب ص ٦٦–٨٦ */
+      3: (() => {
+        const RX = [["2KClO₃ → 2KCl + 3O₂", ["KClO₃", 2, 122.5], ["O₂", 3, 32]], ["CaCO₃ → CaO + CO₂", ["CaCO₃", 1, 100], ["CO₂", 1, 44]], ["2Na + Cl₂ → 2NaCl", ["Na", 2, 23], ["NaCl", 2, 58.5]], ["N₂ + 3H₂ → 2NH₃", ["H₂", 3, 2], ["NH₃", 2, 17]], ["4NO₂ + O₂ + 2H₂O → 4HNO₃", ["NO₂", 4, 46], ["HNO₃", 4, 63]], ["SiO₂ + 3C → SiC + 2CO", ["SiO₂", 1, 60], ["CO", 2, 28]], ["Fe₂O₃ + 3CO → 2Fe + 3CO₂", ["Fe₂O₃", 1, 160], ["Fe", 2, 56]], ["2Al + Fe₂O₃ → Al₂O₃ + 2Fe", ["Al", 2, 27], ["Al₂O₃", 1, 102]], ["CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂", ["CaC₂", 1, 64], ["C₂H₂", 1, 26]], ["N₂H₄ + O₂ → N₂ + 2H₂O", ["N₂H₄", 1, 32], ["N₂", 1, 28]]];
+        const GR = RX.filter((r) => /^(O₂|CO₂|NH₃|CO|C₂H₂|N₂)$/.test(r[2][0])), LM = [["N₂ + 3H₂ → 2NH₃", "N₂", 1, "H₂", 3, "NH₃", 2], ["2Na + Cl₂ → 2NaCl", "Na", 2, "Cl₂", 1, "NaCl", 2], ["Ti + 2Cl₂ → TiCl₄", "Ti", 1, "Cl₂", 2, "TiCl₄", 1], ["SiO₂ + 4HF → SiF₄ + 2H₂O", "SiO₂", 1, "HF", 4, "SiF₄", 1], ["3Mg + N₂ → Mg₃N₂", "Mg", 3, "N₂", 1, "Mg₃N₂", 1], ["2Cu + S → Cu₂S", "Cu", 2, "S", 1, "Cu₂S", 1]];
+        const E = (r) => "(⁦".concat(r[0], "⁩)"), mol = () => rnd(0.5, 8, 0.5), two = () => {
+          const r = rpick(LM);
+          let a, b;
+          do {
+            a = mol();
+            b = mol();
+          } while (Math.abs(a / r[2] - b / r[4]) < 0.05);
+          return [r, a, b];
+        };
+        const GV = [["2NO + O₂ → 2NO₂", "O₂", 1, "NO₂", 2], ["2NO + O₂ → 2NO₂", "NO", 2, "O₂", 1], ["N₂ + 3H₂ → 2NH₃", "H₂", 3, "NH₃", 2], ["CO + 2H₂ → CH₃OH", "H₂", 2, "CO", 1], ["2H₂ + O₂ → 2H₂O", "H₂", 2, "O₂", 1]];
+        return [
+          () => {
+            const r = rpick(RX), k = mol();
+            return { q: "احسبي عدد مولات ".concat(r[2][0], " الناتجة من تفاعل ").concat(n(k), " mol من ").concat(r[1][0], " تفاعلاً تاماً. ").concat(E(r)), a: k * r[2][1] / r[1][1], u: "mol", tol: 0.01 };
+          },
+          () => {
+            const r = rpick(RX), k = mol();
+            return { q: "احسبي عدد مولات ".concat(r[1][0], " اللازمة لتكوين ").concat(n(k), " mol من ").concat(r[2][0], ". ").concat(E(r)), a: k * r[1][1] / r[2][1], u: "mol", tol: 0.01 };
+          },
+          () => {
+            const r = rpick(RX), m = rnd(5, 200, 5);
+            return { q: "احسبي كتلة ".concat(r[2][0], " الناتجة من تفاعل ").concat(n(m), " g من ").concat(r[1][0], ". ").concat(E(r), " (M(").concat(r[1][0], ") = ").concat(n(r[1][2]), " g/mol ، M(").concat(r[2][0], ") = ").concat(n(r[2][2]), " g/mol)"), a: m / r[1][2] * r[2][1] / r[1][1] * r[2][2], u: "g", tol: 0.015 };
+          },
+          () => {
+            const r = rpick(RX), m = rnd(5, 200, 5);
+            return { q: "احسبي كتلة ".concat(r[1][0], " اللازمة لإنتاج ").concat(n(m), " g من ").concat(r[2][0], ". ").concat(E(r), " (M(").concat(r[1][0], ") = ").concat(n(r[1][2]), " g/mol ، M(").concat(r[2][0], ") = ").concat(n(r[2][2]), " g/mol)"), a: m / r[2][2] * r[1][1] / r[2][1] * r[1][2], u: "g", tol: 0.015 };
+          },
+          () => {
+            const r = rpick(GR), m = rnd(5, 200, 5);
+            return { q: "احسبي حجم غاز ".concat(r[2][0], " في STP الناتج من تفاعل ").concat(n(m), " g من ").concat(r[1][0], ". ").concat(E(r), " (M(").concat(r[1][0], ") = ").concat(n(r[1][2]), " g/mol)"), a: m / r[1][2] * r[2][1] / r[1][1] * 22.4, u: "L", tol: 0.015 };
+          },
+          () => {
+            const r = rpick(GR), k = rnd(0.2, 3, 0.1), t = rpick([27, 37, 47, 127]), P2 = rpick([1, 1.5, 2, 2.5]);
+            return { q: "احسبي حجم غاز ".concat(r[2][0], " الناتج من تفاعل ").concat(n(+k.toFixed(1)), " mol من ").concat(r[1][0], " عند ").concat(n(t), " °C وضغط ").concat(n(P2), " atm. ").concat(E(r), " (R = 0.082 L.atm/mol.K)"), a: k * r[2][1] / r[1][1] * 0.082 * (t + 273) / P2, u: "L", tol: 0.015 };
+          },
+          () => {
+            const r = rpick(GV), V = rnd(2, 60, 1);
+            return { q: "في التفاعل ⁦".concat(r[0], "⁩ وكل المواد غازات في الظروف نفسها، احسبي حجم ").concat(r[3], " المقابل لـ ").concat(n(V), " L من ").concat(r[1], "."), a: V * r[4] / r[2], u: "L", tol: 0.01 };
+          },
+          () => {
+            const [r, a, b] = two();
+            return { q: "خُلط ".concat(n(a), " mol من ").concat(r[1], " مع ").concat(n(b), " mol من ").concat(r[3], ". احسبي عدد مولات ").concat(r[5], " الناتجة. ").concat(E(r)), a: Math.min(a / r[2], b / r[4]) * r[6], u: "mol", tol: 0.015 };
+          },
+          () => {
+            const [r, a, b] = two(), A = a / r[2] > b / r[4], x = Math.min(a / r[2], b / r[4]);
+            return { q: "خُلط ".concat(n(a), " mol من ").concat(r[1], " مع ").concat(n(b), " mol من ").concat(r[3], ". احسبي عدد المولات المتبقية بدون تفاعل من ").concat(A ? r[1] : r[3], ". ").concat(E(r)), a: A ? a - x * r[2] : b - x * r[4], u: "mol", tol: 0.02 };
+          },
+          () => {
+            const t = rnd(20, 200, 5), p = rnd(60, 96, 2);
+            return { q: "الناتج النظري لتفاعل ".concat(n(t), " g والناتج الحقيقي ").concat(n(+(t * p / 100).toFixed(1)), " g. احسبي النسبة المئوية للناتج."), a: +(t * p / 100).toFixed(1) / t * 100, u: "%", tol: 0.01 };
+          },
+          () => {
+            const t = rnd(20, 200, 5), p = rnd(60, 95, 5);
+            return { q: "الناتج النظري لتفاعل ".concat(n(t), " g والنسبة المئوية للناتج ").concat(n(p), "%. احسبي كتلة الناتج الحقيقي."), a: t * p / 100, u: "g", tol: 0.01 };
+          },
+          () => {
+            const r = rpick(RX), m = rnd(20, 200, 10), p = rnd(60, 95, 5);
+            return { q: "تفاعل ".concat(n(m), " g من ").concat(r[1][0], " وكانت النسبة المئوية للناتج ").concat(n(p), "%. احسبي الكتلة الحقيقية لـ ").concat(r[2][0], ". ").concat(E(r), " (M(").concat(r[1][0], ") = ").concat(n(r[1][2]), " g/mol ، M(").concat(r[2][0], ") = ").concat(n(r[2][2]), " g/mol)"), a: m / r[1][2] * r[2][1] / r[1][1] * r[2][2] * p / 100, u: "g", tol: 0.015 };
+          }
+        ];
+      })(),
+      /* الفصل الرابع: القوانين العامة والكتل المولية والاحتراق وتفاعلات الكتاب ص ٩٢–١١٥ (C = 12 ، H = 1 ، O = 16) */
+      4: /* @__PURE__ */ (() => {
+        const KD = [["ألكان", 2, 1], ["ألكين", 0, 2], ["ألكاين", -2, 2]], SB = (k) => String(k).replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[d]), AM = [["الميثان", 1, 2], ["الإيثان", 2, 2], ["البروبان", 3, 2], ["البيوتان", 4, 2], ["البنتان", 5, 2], ["الأثيلين", 2, 0], ["البروبين", 3, 0], ["الأستيلين", 2, -2], ["البروباين", 3, -2]], FM2 = ([, c, h]) => "C".concat(c > 1 ? SB(c) : "", "H").concat(SB(2 * c + h)), MM = ([, c, h]) => 14 * c + h, OX = ([, c, h]) => c + (2 * c + h) / 4, at = "(C = 12 ، H = 1)";
+        return [
+          () => {
+            const k = rpick(KD), c = rnd(Math.max(k[2], 2), 20, 1);
+            return { q: "كم ذرة هيدروجين في ".concat(k[0], " مفتوح السلسلة فيه ").concat(n(c), " من ذرات الكاربون؟"), a: 2 * c + k[1], u: "", tol: 1e-3 };
+          },
+          () => {
+            const k = rpick(KD), c = rnd(2, 20, 1);
+            return { q: "".concat(k[0], " مفتوح السلسلة فيه ").concat(n(2 * c + k[1]), " من ذرات الهيدروجين. كم ذرة كاربون فيه؟"), a: c, u: "", tol: 1e-3 };
+          },
+          () => {
+            const k = rpick(KD), c = rnd(3, 12, 1);
+            return { q: "".concat(k[0], " كتلته المولية ").concat(n(14 * c + k[1]), " g/mol. كم ذرة كاربون فيه؟ ").concat(at), a: c, u: "", tol: 1e-3 };
+          },
+          () => {
+            const k = rpick(KD), c = rnd(2, 12, 1);
+            return { q: "احسبي الكتلة المولية لـ".concat(k[0].replace(/^أ/, " أ"), " فيه ").concat(n(c), " من ذرات الكاربون. ").concat(at), a: 14 * c + k[1], u: "g/mol", tol: 1e-3 };
+          },
+          () => {
+            const m = rpick(AM), k = rpick([1, 2, 0.5, 4]);
+            return { q: "كم مولاً من O₂ يلزم لاحتراق ".concat(n(k), " mol من ").concat(m[0], " ").concat(FM2(m), " احتراقاً تاماً؟"), a: k * OX(m), u: "mol", tol: 1e-3 };
+          },
+          () => {
+            const m = rpick(AM), k = rpick([0.25, 0.5, 1, 2]), g = +(k * MM(m)).toFixed(2);
+            return { q: "احسبي كتلة CO₂ الناتجة من احتراق ".concat(n(g), " g من ").concat(m[0], " ").concat(FM2(m), " احتراقاً تاماً. (C = 12 ، H = 1 ، O = 16)"), a: g / MM(m) * m[1] * 44, u: "g", tol: 0.01 };
+          },
+          () => {
+            const m = rpick(AM), k = rpick([0.25, 0.5, 1, 2]), g = +(k * MM(m)).toFixed(2);
+            return { q: "احسبي كتلة الماء الناتجة من احتراق ".concat(n(g), " g من ").concat(m[0], " ").concat(FM2(m), " احتراقاً تاماً. (C = 12 ، H = 1 ، O = 16)"), a: g / MM(m) * (2 * m[1] + m[2]) / 2 * 18, u: "g", tol: 0.01 };
+          },
+          () => {
+            const m = rpick(AM.filter((x) => x[1] < 5)), v = rnd(2, 40, 2);
+            return { q: "احسبي حجم O₂ في STP اللازم لاحتراق ".concat(n(v), " L من ").concat(m[0], " ").concat(FM2(m), " احتراقاً تاماً في الظروف نفسها."), a: v * OX(m), u: "L", tol: 0.01 };
+          },
+          () => {
+            const m = rpick(AM);
+            return { q: "احسبي النسبة المئوية لكتلة الكاربون في ".concat(m[0], " ").concat(FM2(m), ". ").concat(at), a: 12 * m[1] / MM(m) * 100, u: "%", tol: 0.01 };
+          },
+          () => {
+            const g = rpick([6.4, 12.8, 16, 32, 64, 96]);
+            return { q: "احسبي حجم الأستيلين في STP الناتج من تفاعل ".concat(n(g), " g من كاربيد الكالسيوم مع الماء. (⁦CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂⁩) (M(CaC₂) = 64 g/mol)"), a: g / 64 * 22.4, u: "L", tol: 0.01 };
+          },
+          () => {
+            const g = rpick([8.2, 16.4, 20.5, 41, 82, 123]);
+            return { q: "احسبي كتلة الميثان الناتجة من تسخين ".concat(n(g), " g من خلات الصوديوم مع كمية كافية من هيدروكسيد الصوديوم. (كل مول من الخلات يعطي مولاً من الميثان، M(CH₃COONa) = 82 g/mol)"), a: g / 82 * 16, u: "g", tol: 0.01 };
+          },
+          () => {
+            const m = rpick([["ألكين فيه آصرة مزدوجة واحدة", 1], ["ألكاين فيه آصرة ثلاثية واحدة", 2]]), k = rnd(0.25, 3, 0.25), r = rpick(["H₂", "Br₂"]);
+            return { q: "كم مولاً من ".concat(r, " يلزم لإشباع ").concat(n(k), " mol من ").concat(m[0], " إشباعاً تاماً؟"), a: k * m[1], u: "mol", tol: 1e-3 };
+          }
+        ];
+      })(),
+      /* الفصل الخامس: مكونات النواة والكتلة الذرية وطاقة الارتباط وعمر النصف والمجهول في المعادلة النووية، بقيم الكتاب (p = 1.00728 ، n = 1.00866 amu) */
+      5: /* @__PURE__ */ (() => {
+        const NU = [[23, 11, "Na"], [27, 13, "Al"], [31, 15, "P"], [40, 20, "Ca"], [56, 26, "Fe"], [60, 27, "Co"], [90, 38, "Sr"], [131, 53, "I"], [206, 82, "Pb"], [226, 88, "Ra"], [235, 92, "U"], [238, 92, "U"]], AL = [[238, 92, "U"], [226, 88, "Ra"], [222, 86, "Rn"], [218, 84, "Po"], [230, 90, "Th"], [238, 94, "Pu"], [212, 84, "Po"]], BE = [[14, 6, "C"], [90, 38, "Sr"], [40, 19, "K"], [131, 53, "I"], [60, 27, "Co"], [210, 82, "Pb"], [234, 90, "Th"]], W = (t) => "⟦" + t[0] + "/" + t[1] + t[2] + "⟧", IS = [["الكلور", 35, 75.53, 37], ["البروم", 79, 50.54, 81], ["النحاس", 63, 69.2, 65], ["البورون", 10, 18.8, 11], ["الغاليوم", 69, 60.1, 71], ["الليثيوم", 6, 7.5, 7]], BD = [["الهيليوم", 2, 2, 4.00151], ["الليثيوم 7", 3, 4, 7.01436], ["الكاربون 12", 6, 6, 11.99671], ["الأوكسجين 16", 8, 8, 15.99052]], HL = [["اليود 131", 8, "يوم"], ["الفسفور 32", 14.3, "يوم"], ["المنغنيز 56", 2.6, "ساعة"], ["الكوبلت 60", 5.27, "سنة"], ["الرادون 222", 3.8, "يوم"], ["البولونيوم 218", 3, "دقيقة"]], dm = (b) => b[1] * 1.00728 + b[2] * 1.00866 - b[3];
+        return [
+          () => {
+            const t = rpick(NU);
+            return { q: "كم نيوتروناً في نواة ".concat(W(t), "؟"), a: t[0] - t[1], u: "", tol: 1e-3 };
+          },
+          () => {
+            const t = rpick(NU);
+            return { q: "احسبي نسبة عدد النيوترونات إلى عدد البروتونات في نواة ".concat(W(t), "."), a: (t[0] - t[1]) / t[1], u: "", tol: 0.01 };
+          },
+          () => {
+            const t = rpick(IS);
+            return { q: "نظيرا ".concat(t[0], " عددا كتلتيهما ").concat(n(t[1]), " و").concat(n(t[3]), "، ووفرة الأول ").concat(n(t[2]), "%. احسبي الكتلة الذرية من عددي الكتلة."), a: (t[1] * t[2] + t[3] * (100 - t[2])) / 100, u: "amu", tol: 8e-4 };
+          },
+          () => {
+            const b = rpick(BD);
+            return { q: "احسبي فرق الكتلة لنواة ".concat(b[0], " (").concat(n(b[1]), " من البروتونات و").concat(n(b[2]), " من النيوترونات) إذا كانت كتلتها الفعلية ").concat(n(b[3]), " amu. (p = 1.00728 amu ، n = 1.00866 amu)"), a: dm(b), u: "amu", tol: 0.01 };
+          },
+          () => {
+            const d = rnd(0.02, 0.5, 0.01);
+            return { q: "فرق الكتلة لنواة ما ".concat(n(+d.toFixed(2)), " amu. احسبي طاقة الارتباط النووية. (1 amu = 1.66 × 10⁻²⁷ kg ، C = 3 × 10⁸ m/s)"), a: d * 166e-29 * 9e16, u: "J", tol: 0.02 };
+          },
+          () => {
+            const h = rpick(HL), k = rnd(2, 5, 1), m = rpick([8, 16, 20, 32, 40, 64, 80]);
+            return { q: "عمر النصف لنظير ".concat(h[0], " هو ").concat(n(h[1]), " (").concat(h[2], "). احسبي الكتلة المتبقية من ").concat(n(m), " g منه بعد مرور ").concat(n(+(k * h[1]).toFixed(2)), " (").concat(h[2], ")."), a: m / 2 ** k, u: "g", tol: 0.01 };
+          },
+          () => {
+            const h = rpick(HL), k = rnd(2, 5, 1), m = rpick([0.5, 1, 2, 3]);
+            return { q: "كم من الزمن (".concat(h[2], ") يلزم لتتناقص كتلة ").concat(h[0], " من ").concat(n(m * 2 ** k), " g إلى ").concat(n(m), " g؟ (عمر النصف ").concat(n(h[1]), ")"), a: k * h[1], u: h[2], tol: 0.01 };
+          },
+          () => {
+            const k = rnd(2, 5, 1), h = rnd(2, 15, 1), m = rpick([1, 2, 3, 5]);
+            return { q: "بقي ".concat(n(m), " g من عينة مشعة كتلتها ").concat(n(m * 2 ** k), " g بعد ").concat(n(k * h), " يوماً. احسبي زمن عمر النصف."), a: h, u: "يوم", tol: 0.01 };
+          },
+          () => {
+            const k = rnd(1, 5, 1);
+            return { q: "وُجد في أثر خشبي أن نسبة ⟦14/6C⟧ إلى ⟦12/6C⟧ تساوي ".concat(n(1), "/").concat(n(2 ** k), " من نسبتها في الجو. احسبي عمره. (عمر النصف 5730 سنة)"), a: k * 5730, u: "سنة", tol: 5e-3 };
+          },
+          () => {
+            const b = rnd(20, 500, 10), t = rpick([1, 2, 5, 10]);
+            return { q: "مصدر مشع شدته الإشعاعية ".concat(n(b), " Bq. كم نواة تنحل فيه خلال ").concat(n(t), " من الدقائق؟"), a: b * 60 * t, u: "نواة", tol: 5e-3 };
+          },
+          () => {
+            const m = rpick([40, 50, 60, 70, 80]), e = rnd(0.5, 6, 0.5);
+            return { q: "امتص جسم كتلته ".concat(n(m), " kg طاقة إشعاعية مقدارها ").concat(n(e), " J. احسبي الجرعة بوحدة الراد. (1 Gy = 100 Rad)"), a: e / m * 100, u: "Rad", tol: 0.01 };
+          },
+          () => {
+            const al = Math.random() < 0.5, t = rpick(al ? AL : BE), A = Math.random() < 0.5, v = al ? [t[0] - 4, t[1] - 2] : [t[0], t[1] + 1];
+            return { q: "ما ".concat(A ? "عدد الكتلة" : "العدد الذري", " للعنصر X في المعادلة ⟦").concat(t[0], "/").concat(t[1]).concat(t[2], " -> X + ").concat(al ? "4/2He" : "0/-1e", "⟧؟"), a: A ? v[0] : v[1], u: "", tol: 5e-4 };
+          }
+        ];
+      })()
+    };
+    Object.keys(G).forEach((c) => {
+      G[c] = G[c].map((g) => () => {
+        const r = g();
+        r.a = +r.a.toPrecision(4);
+        return r;
+      });
+    });
+    Object.keys(PGEN).forEach((k) => delete PGEN[k]);
+    Object.assign(PGEN, G);
+    window.__c4pg = PGEN;
+    const fix = () => {
+      const v = document.getElementById("view");
+      if (!v || !/#\/probs/.test(location.hash)) return;
+      v.querySelectorAll("h2").forEach((h) => {
+        if (/الفيزيائية/.test(h.textContent)) h.innerHTML = h.innerHTML.replace("الفيزيائية", "الكيميائية");
+      });
+      v.querySelectorAll("[data-c]").forEach((b) => {
+        const c = +b.dataset.c;
+        if (c && !PGEN[c]) b.remove();
+      });
+    };
+    new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+  if (C4ON && window.ORGC) {
+    const s0 = document.createElement("style");
+    s0.textContent = ORGC.css + ".opt .org,.ex-q .org{margin:2px 3px}.step .org.orgq,.item .org.orgq{display:flex}";
+    document.head.appendChild(s0);
+    const fx2 = (t) => {
+      if (!/⟦[^⟧]*⟧/.test(t.data) || !t.parentElement || t.parentElement.closest("textarea,script,style,option,input,[contenteditable=true],.edtr")) return;
+      const w = document.createElement("span");
+      w.innerHTML = ORGC.fill(esc(t.data));
+      t.replaceWith(...w.childNodes);
+    };
+    const rn = (r) => {
+      if (r.nodeType === 3) return fx2(r);
+      if (r.nodeType !== 1 || !/⟦/.test(r.textContent)) return;
+      const w = document.createTreeWalker(r, 4, null, false), L = [];
+      while (w.nextNode()) L.push(w.currentNode);
+      L.forEach(fx2);
+    };
+    new MutationObserver((ms) => ms.forEach((m) => {
+      if (m.type === "characterData") fx2(m.target);
+      else m.addedNodes.forEach(rn);
+    })).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    const sp1 = speak;
+    speak = (t, b) => sp1(String(t).replace(/⟦([^⟧]*)⟧/g, (m, a) => {
+      const L = [...a.matchAll(/\{([^}]*)\}/g)].map((x) => x[1]);
+      return window.NUCC && NUCC.is(a) ? NUCC.say(a) : L.length ? L.join("، ") : "الصيغة المكتوبة";
+    }), b);
+  }
+  if (C4ON) {
+    const I0 = String.fromCharCode(8294), I1 = String.fromCharCode(8297);
+    const K = "0-9A-Za-zΑ-ωₐᵢ…\\u2070-\\u209c²³¹°%×÷+\\-−–/=→≈≡√∝^.,:~", RX = new RegExp("[0-9A-Za-zΑ-ω−√][" + K + "()\\[\\]]*(?: [" + K + "]+)*", "g"), SKIP = ".ltr,[dir=ltr],bdi,svg,script,style,input,textarea,select,option,.labhost,.calc,.spd,code,.eqm,.eqo";
+    const fix = (t) => {
+      const s = t.data;
+      if (!/[0-9A-Za-z]/.test(s)) return;
+      const e = t.parentElement;
+      if (!e || e.closest(SKIP)) return;
+      const o = s.split(/(\u2066[^\u2069]*\u2069?)/).map((z, zi) => zi % 2 ? z : z.replace(RX, (m) => {
+        let tl = "";
+        const cut = m.search(/[.,:] (?=[^0-9])/);
+        let rest = "";
+        if (cut > 0) {
+          rest = m.slice(cut);
+          m = m.slice(0, cut);
+        }
+        for (; ; ) {
+          const d = m.split("(").length - m.split(")").length;
+          if (/[\s.,:=+]$/.test(m) || d < 0 && /\)$/.test(m) || /\($/.test(m)) {
+            tl = m.slice(-1) + tl;
+            m = m.slice(0, -1);
+          } else break;
+        }
+        m = m.replace(/([\d⁰-⁹]) (?=(?:g|mg|kg|mol|L|mL|atm|K|u)(?![A-Za-z]))/g, "$1 ");
+        return (m.length > 1 && /[\s⁺⁻%°\/×=+−:()]/.test(m) ? I0 + m + I1 : m) + tl + rest;
+      })).join("");
+      if (o !== s) t.data = o;
+    };
+    const run = (r) => {
+      if (r.nodeType === 3) return fix(r);
+      if (r.nodeType !== 1 || !document.contains(r)) return;
+      const w = document.createTreeWalker(r, 4, null, false), L = [];
+      while (w.nextNode()) L.push(w.currentNode);
+      L.forEach(fix);
+    };
+    const ob = new MutationObserver((ms) => {
+      ms.forEach((m) => {
+        if (m.type === "characterData") fix(m.target);
+        else m.addedNodes.forEach(run);
+      });
+      ob.takeRecords();
+    });
+    ob.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  }
+  if (C4ON) {
+    (() => {
+      const st = document.createElement("style");
+      st.textContent = '\n.eqm{direction:rtl;display:flex;flex-direction:column;gap:10px}.eqm *{box-sizing:border-box}\n.eqm .eq-in{width:100%;direction:ltr;text-align:left;font:600 20px "Cambria Math","Times New Roman",serif;padding:11px 12px;border:2px solid var(--primary,#6d28d9);border-radius:12px;background:var(--card,#fff);color:inherit}\n.eqm .eq-pv{direction:ltr;text-align:center;font:600 23px "Cambria Math","Times New Roman",serif;min-height:58px;padding:16px 8px 8px;border-radius:12px;background:var(--cbg,#f3f0ff);overflow-wrap:anywhere}\n.eqm .eq-pv i{font-style:normal;color:#c2410c}.eqm .eq-pv .ar{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 7px;transform:translateY(-7px)}.eqm .eq-pv .ar small{font-size:14px;min-height:14px}\n.eqm .eq-row{display:flex;flex-wrap:wrap;gap:5px;direction:ltr;align-items:center}.eqm .eq-row>small{direction:rtl;color:var(--muted,#5b6475);font-weight:700;width:100%;text-align:right}\n.eqm .eq-k{min-width:38px;min-height:38px;padding:4px 9px;border:1px solid #cfd6e6;border-bottom-width:3px;border-radius:9px;background:var(--card,#fff);color:inherit;font:700 15.5px "Segoe UI",sans-serif;cursor:pointer;touch-action:manipulation}.eqm .eq-k:hover{border-color:var(--primary,#6d28d9);background:var(--cbg,#f3f0ff)}\n.eqm .eq-msg{border-radius:12px;padding:10px 12px;font-weight:700;background:#eef2ff;color:#28335c}.eqm .eq-msg.ok{background:#dcfce7;color:#14532d}.eqm .eq-msg.no{background:#fef3c7;color:#713f12}\n.eqm table{width:100%;border-collapse:collapse;text-align:center}.eqm th,.eqm td{border:1px solid #cfd6e6;padding:5px}.eqm td.x{background:#fee2e2;color:#991b1b;font-weight:800}.eqm td.v{color:#15803d;font-weight:800}\n.eqm .eq-bt{display:flex;flex-wrap:wrap;gap:7px}\n.eqo{position:fixed;inset:0;z-index:9100;background:rgba(15,23,61,.55);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}.eqo>div{background:var(--card,#fff);color:inherit;border-radius:18px;width:min(720px,100%);padding:14px}\n.eqo .eq-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}.eqo .eq-h b{flex:1;font-size:18px}html[data-theme=dark] .eqo>div{background:#151b2e;color:#e8ecf7}\n@media print{.eqo{display:none!important}}';
+      document.head.appendChild(st);
+      const EL = new Set("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U".split(" "));
+      const LO = "₀₁₂₃₄₅₆₇₈₉", UP = "⁰¹²³⁴⁵⁶⁷⁸⁹", dg = (x) => x.replace(/[₀-₉]/g, (c) => LO.indexOf(c)).replace(/[⁰¹²³⁴-⁹]/g, (c) => UP.indexOf(c)), lo = (x) => x.replace(/\d/g, (d) => LO[d]);
+      const fmt = (v) => {
+        let t = v.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/<-?>|<=>/g, "⇌").replace(/[-=−]+>/g, "→").replace(/\^(\d*)([+-])/g, (m, a, b) => a.replace(/\d/g, (d) => UP[d]) + (b === "+" ? "⁺" : "⁻")), p;
+        do {
+          p = t;
+          t = t.replace(/([A-Za-z)\]₀-₉])(\d)/g, (m, a, b) => a + LO[b]);
+        } while (p !== t);
+        return t;
+      };
+      const formula = (f) => {
+        let q = 0;
+        f = f.replace(/([A-Za-z)\]₀-₉])[-–=≡](?=[A-Z(])/g, "$1");
+        f = f.replace(/([⁰¹²³⁴-⁹]*)([⁺⁻])$/, (m, a, b) => {
+          q = (+dg(a) || 1) * (b === "⁺" ? 1 : -1);
+          return "";
+        });
+        const C2 = {};
+        for (const part of f.split(/[·.]/)) {
+          const m = part.match(/^(\d*)(.+)$/);
+          if (!m) return { e: "صيغة ناقصة" };
+          const s = m[2].replace(/\[/g, "(").replace(/\]/g, ")"), S2 = [{}];
+          let i = 0;
+          const num = () => {
+            const r = s.slice(i).match(/^[₀-₉]+/);
+            if (!r) return 1;
+            i += r[0].length;
+            return +dg(r[0]);
+          };
+          while (i < s.length) {
+            if (s[i] === "(") {
+              S2.push({});
+              i++;
+            } else if (s[i] === ")") {
+              if (S2.length < 2) return { e: "قوس زائد في ⁦".concat(f, "⁩") };
+              i++;
+              const k = num(), t = S2.pop();
+              for (const a in t) S2[S2.length - 1][a] = (S2[S2.length - 1][a] || 0) + t[a] * k;
+            } else {
+              const r = s.slice(i).match(/^[A-Z][a-z]?/);
+              if (!r) return { e: "".concat(mv("راجع", "راجعي"), " كتابة ⁦").concat(f, "⁩: رمز العنصر يبدأ بحرف كبير") };
+              let x = r[0];
+              if (!EL.has(x) && EL.has(x[0])) x = x[0];
+              if (!EL.has(x)) return { e: "⁦".concat(x, "⁩ ليس رمز عنصر") };
+              i += x.length;
+              S2[S2.length - 1][x] = (S2[S2.length - 1][x] || 0) + num();
+            }
+          }
+          if (S2.length > 1) return { e: "قوس غير مغلق في ⁦".concat(f, "⁩") };
+          for (const a in S2[0]) C2[a] = (C2[a] || 0) + S2[0][a] * (+m[1] || 1);
+        }
+        return { c: C2, q };
+      };
+      const ST = /\((s|l|g|aq)\)$/;
+      const parse = (v) => {
+        const m = v.split(/→|⇌/);
+        if (!v.trim()) return {};
+        if (m.length < 2) return { w: "ينقص السهم ⁦→⁩ بين المتفاعلات والنواتج" };
+        if (m.length > 2) return { e: "في المعادلة أكثر من سهم" };
+        let cond = "";
+        m[1] = m[1].replace(/^\s*\[([^\]]*)\]/, (x, a) => {
+          cond = a;
+          return "";
+        });
+        const sd = [];
+        for (const x of m) {
+          const L = [];
+          for (const t of x.split(/\s*\+\s*/)) {
+            const z = t.trim().replace(/\s+/g, "");
+            if (!z) return { w: sd.length ? L.length ? "أكملي المادة الناتجة بعد علامة +" : "أكملي كتابة النواتج" : "أكملي كتابة المتفاعلات", cond };
+            const s = (z.match(ST) || [])[1] || "", r = z.replace(ST, "").match(/^(\d*)(.+)$/);
+            if (!r) return { w: "صيغة ناقصة" };
+            const F = formula(r[2]);
+            if (F.e) return { e: F.e, cond };
+            L.push({ k: r[1] === "" ? 1 : +r[1], f: r[2], s, c: F.c, q: F.q });
+          }
+          sd.push(L);
+        }
+        const T = sd.map((L) => {
+          const o = {};
+          let q = 0;
+          L.forEach((x) => {
+            q += x.q * x.k;
+            for (const a in x.c) o[a] = (o[a] || 0) + x.c[a] * x.k;
+          });
+          return { o, q };
+        }), E = [.../* @__PURE__ */ new Set([...Object.keys(T[0].o), ...Object.keys(T[1].o)])];
+        return { sd, T, E, cond, ar: v.includes("⇌") ? "⇌" : "→", ok: E.every((e) => T[0].o[e] === T[1].o[e]) && T[0].q === T[1].q && sd.flat().every((x) => x.k > 0) };
+      };
+      const gcd2 = (a, b) => b ? gcd2(b, a % b) : Math.abs(a);
+      const solve = (P2) => {
+        const A = [...P2.sd[0].map((x) => [x, 1]), ...P2.sd[1].map((x) => [x, -1])], N = A.length, M = [...P2.E.map((e) => A.map(([x, s]) => s * (x.c[e] || 0))), A.map(([x, s]) => s * x.q)], piv = [];
+        let r = 0;
+        for (let c = 0; c < N && r < M.length; c++) {
+          const i = M.findIndex((w, j) => j >= r && w[c]);
+          if (i < 0) continue;
+          [M[r], M[i]] = [M[i], M[r]];
+          M.forEach((w, j) => {
+            if (j !== r && w[c]) {
+              const a = M[r][c], b = w[c];
+              for (let k = 0; k < N; k++) w[k] = w[k] * a - M[r][k] * b;
+              const g2 = w.reduce((x, y) => gcd2(x, y), 0);
+              if (g2) for (let k = 0; k < N; k++) w[k] /= g2;
+            }
+          });
+          piv.push(c);
+          r++;
+        }
+        if (piv.length !== N - 1) return null;
+        const fr = [...Array(N).keys()].find((c) => !piv.includes(c));
+        let L = 1;
+        piv.forEach((c, i) => {
+          const d = Math.abs(M[i][c]) / gcd2(M[i][c], M[i][fr]);
+          L = L * d / gcd2(L, d);
+        });
+        const X = Array(N).fill(0);
+        X[fr] = L;
+        piv.forEach((c, i) => X[c] = -M[i][fr] * L / M[i][c]);
+        const g = X.reduce((a, b) => gcd2(a, b), 0);
+        const Y = X.map((x) => x / g);
+        return Y.every((x) => x > 0 && Number.isInteger(x)) ? Y : null;
+      };
+      const text = (P2, K) => {
+        let i = 0;
+        return P2.sd.map((L) => L.map((x) => {
+          const k = K ? K[i++] : x.k;
+          return (k > 1 ? k : "") + x.f + (x.s ? "(".concat(x.s, ")") : "");
+        }).join(" + ")).join(" ".concat(P2.ar).concat(P2.cond ? "[".concat(P2.cond, "]") : "", " "));
+      };
+      const TR = [["يتفاعل النتروجين مع الهيدروجين فتتكون الأمونيا.", "N₂ + 3H₂ → 2NH₃", 66], ["يتفاعل الصوديوم مع الماء فيتكون هيدروكسيد الصوديوم ويتحرر الهيدروجين.", "2Na + 2H₂O → 2NaOH + H₂", 70], ["يتفاعل الصوديوم مع الكلور فيتكون كلوريد الصوديوم.", "2Na + Cl₂ → 2NaCl", 71], ["يتفاعل الألمنيوم مع الأوكسجين فيتكون أوكسيد الألمنيوم Al₂O₃.", "4Al + 3O₂ → 2Al₂O₃", 71], ["يتفكك كلورات البوتاسيوم KClO₃ بالتسخين إلى كلوريد البوتاسيوم والأوكسجين.", "2KClO₃ → 2KCl + 3O₂", 75], ["يتفاعل كاربيد الكالسيوم CaC₂ مع الماء فيتكون الأستيلين C₂H₂ وهيدروكسيد الكالسيوم.", "CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂", 75], ["يتفاعل التيتانيوم مع الكلور فيتكون TiCl₄.", "Ti + 2Cl₂ → TiCl₄", 77], ["يتفاعل المغنيسيوم مع النتروجين فيتكون نتريد المغنيسيوم Mg₃N₂.", "3Mg + N₂ → Mg₃N₂", 77], ["يختزل الهيدروجين أوكسيد النحاس CuO فيتكون النحاس والماء.", "CuO + H₂ → Cu + H₂O", 81], ["تتفكك كاربونات الكالسيوم بالتسخين إلى أوكسيد الكالسيوم وثنائي أوكسيد الكاربون.", "CaCO₃ → CaO + CO₂", 84], ["يتفاعل الحديد مع حامض الهيدروكلوريك فيتكون FeCl₂ ويتحرر الهيدروجين.", "Fe + 2HCl → FeCl₂ + H₂", 84], ["يختزل أول أوكسيد الكاربون أوكسيد الحديد Fe₂O₃ فيتكون الحديد وثنائي أوكسيد الكاربون.", "Fe₂O₃ + 3CO → 2Fe + 3CO₂", 85], ["يحترق الميثان CH₄ احتراقًا تامًا فيتكون ثنائي أوكسيد الكاربون والماء.", "CH₄ + 2O₂ → CO₂ + 2H₂O", 99], ["يحترق الأثيلين CH₂=CH₂ احتراقًا تامًا فيتكون ثنائي أوكسيد الكاربون والماء.", "CH₂=CH₂ + 3O₂ → 2CO₂ + 2H₂O", 109], ["يتفاعل الميثان مع الكلور بوجود ضوء الشمس فيتكون كلوريد المثيل CH₃-Cl وكلوريد الهيدروجين.", "CH₄ + Cl₂ → CH₃-Cl + HCl", 100], ["يضاف الهيدروجين إلى البروبين فيتكون البروبان.", "CH₃-CH=CH₂ + H₂ → CH₃-CH₂-CH₃", 107], ["يتفاعل البروم مع الأثيلين فيتكون ١،٢-ثنائي برومو إيثان Br-CH₂-CH₂-Br.", "CH₂=CH₂ + Br₂ → Br-CH₂-CH₂-Br", 108], ["يتفاعل الأستيلين CH≡CH مع مولين من الهيدروجين فيتكون الإيثان.", "CH≡CH + 2H₂ → CH₃-CH₃", 113]];
+      const NT = [["ينحل اليورانيوم 238 بانبعاث دقيقة ألفا.", "238/92U -> 234/90Th + 4/2He", 128], ["ينحل الكاربون 14 بانبعاث دقيقة بيتا.", "14/6C -> 14/7N + 0/-1e", 129], ["يتحول نيوترون إلى بروتون وتنبعث دقيقة بيتا.", "1/0n -> 1/1H + 0/-1e", 129], ["ينحل البولونيوم 212 (عدده الذري 84) بانبعاث دقيقة ألفا.", "212/84Po -> 208/82Pb + 4/2He", 135], ["يُقصف الكلور 35 بنيوترون فينتج الكبريت 35 وبروتون.", "35/17Cl + 1/0n -> 35/16S + 1/1H", 136], ["تتحول نواة الفلور 18 إلى الأوكسجين 17 وبروتون.", "18/9F -> 17/8O + 1/1H", 136], ["يندمج التريتيوم مع الديوتيريوم فينتج الهيليوم 4 ونيوترون.", "3/1H + 2/1H -> 4/2He + 1/0n", 138], ["ينحل الثوريوم 230 (عدده الذري 90) بانبعاث دقيقة ألفا.", "230/90Th -> 226/88Ra + 4/2He", 142], ["ينحل الرصاص 210 (عدده الذري 82) بانبعاث دقيقة بيتا.", "210/82Pb -> 210/83Bi + 0/-1e", 142], ["ينحل السترونتيوم 90 (عدده الذري 38) بانبعاث دقيقة بيتا.", "90/38Sr -> 90/39Y + 0/-1e", 142]], NU = (v) => !!window.NUCC && NUCC.is(v);
+      const COM = ["H₂", "O₂", "N₂", "Cl₂", "H₂O", "CO₂", "CO", "NH₃", "HCl", "H₂SO₄", "HNO₃", "NaOH", "NaCl", "CaCO₃", "Ca(OH)₂", "Al₂O₃", "Fe₂O₃", "CuO"], ELK = "H C N O F Na Mg Al Si P S Cl K Ca Ti Fe Ni Cu Zn Ag Cd Pb".split(" ");
+      const keys = (t, A) => '<div class="eq-row"><small>'.concat(t, "</small>").concat(A.map((k) => {
+        const [a, b] = Array.isArray(k) ? k : [k, k];
+        return '<button type="button" class="eq-k" data-k="'.concat(esc(a), '">').concat(esc(b), "</button>");
+      }).join(""), "</div>");
+      const editor = (box, o) => {
+        o = o || {};
+        let task = null;
+        box.innerHTML = '<div class="eqm"><div class="eq-task"></div><input class="eq-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="كتابة المعادلة" placeholder="2H2 + O2 -> 2H2O"><div class="eq-pv" aria-live="polite"></div><div class="eq-msg"></div><div class="eq-tb"></div>\n<div class="eq-bt"><button type="button" class="btn sm" data-a="cp">نسخ المعادلة</button>'.concat(o.ins ? '<button type="button" class="btn sm" data-a="ins">إدراج في الإجابة</button>' : "", '<button type="button" class="btn sm ghost" data-a="bal">أظهر المعاملات</button><button type="button" class="btn sm ghost" data-a="tr">تدريب على معادلات الكتاب</button><button type="button" class="btn sm ghost" data-a="trn">تدريب على المعادلات النووية</button><button type="button" class="btn sm ghost" data-a="cl">مسح الكل</button></div>\n').concat(keys("الأسهم والحالة والظروف", [" + ", " → ", " ⇌ ", "(s)", "(l)", "(g)", "(aq)", ["[Δ]", "تسخين Δ"], ["[Pt]", "عامل مساعد Pt"], ["←", "⌫ حذف"]])).concat(keys("الأواصر في الصيغ العضوية، والفرع بين قوسين", ["-", "=", "≡", "CH₃", "CH₂", "CH", "CH₃-CH₂-", "CH₂=CH₂", "CH≡CH", "CH₃-CH=CH₂", "(CH₃)", "Br", "OH"])).concat(keys("الأرقام: بعد الرمز تصير دليلًا، وقبل الصيغة معاملًا", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "(", ")"])).concat(keys("الجسيمات النووية: عدد الكتلة/العدد الذري ثم الرمز، والمجهول X", [["4/2He", "ألفا"], ["0/-1e", "بيتا"], ["0/0γ", "كاما"], ["1/0n", "نيوترون"], ["1/1H", "بروتون"], "/", "X", "238/92U"])).concat(keys("رموز العناصر", ELK)).concat(keys("صيغ شائعة", COM), "</div>");
+        const q = (s) => box.querySelector(s), I = q(".eq-in");
+        let P2 = {};
+        const msg = (c, t) => {
+          const m = q(".eq-msg");
+          m.className = "eq-msg " + c;
+          m.textContent = t;
+        };
+        const same = (a, b) => [0, 1].every((i) => a.sd[i].map((x) => x.f.replace(/[-–=≡]/g, "")).sort().join() === b.sd[i].map((x) => x.f).sort().join());
+        const nuc = (v) => {
+          const w = v.replace(/[₀-₉]/g, (c) => LO.indexOf(c)).replace(/\s*→\s*/, " -> ").replace(/\s*\+\s*/g, " + ").trim(), C2 = NUCC.check(w);
+          P2 = { nuc: w, C: C2 };
+          q(".eq-tb").innerHTML = "";
+          q(".eq-pv").innerHTML = NUCC.html(w);
+          const l = (x) => "⁦" + x + "⁩", ds = (x) => String(x).replace("-", "−");
+          if (C2.sum) {
+            const D = (i) => [0, 1].map((j) => '<td class="'.concat(C2.sum[0][j] === C2.sum[1][j] ? "v" : "x", '"><bdi dir="ltr">').concat(ds(C2.sum[i][j]), "</bdi></td>")).join("");
+            q(".eq-tb").innerHTML = "<table><tr><th>الطرف</th><th>مجموع أعداد الكتلة</th><th>مجموع الأعداد الذرية</th></tr><tr><th>المتفاعلات</th>".concat(D(0), "</tr><tr><th>النواتج</th>").concat(D(1), "</tr></table>");
+          }
+          if (C2.e === 1) return msg("", mv("أكمل", "أكملي") + " المعادلة النووية: عدد الكتلة/العدد الذري ثم الرمز، ثم السهم والنواتج.");
+          if (C2.e === 2) return msg("no", "".concat(mv("راجع", "راجعي"), " ").concat(l((C2.t.A == null ? "?" : C2.t.A) + "/" + (C2.t.Z == null ? "?" : C2.t.Z) + C2.t.s), ": العدد الذري لا يطابق رمز العنصر أو الجسيم."));
+          if (C2.e === 3) return msg("no", "في المعادلة أكثر من مجهول واحد، فلا يمكن إيجادهما معًا.");
+          if (task && task.nuc) {
+            if (C2.un || !NUCC.same(w, task.a)) return msg("no", mv("راجع", "راجعي") + " الرموز والأعداد: لا تطابق التفاعل المذكور في السؤال.");
+            return msg("ok", "أحسنت، المعادلة النووية صحيحة وموزونة. [ص ".concat(n(task.p), "]"));
+          }
+          if (C2.un) return msg("ok", C2.un.okS ? "المجهول: عدد كتلته ".concat(l(ds(C2.un.A)), " وعدده الذري ").concat(l(ds(C2.un.Z)), "، فهو ").concat(l(C2.un.A + "/" + ds(C2.un.Z) + C2.un.s), ". زر «أظهر المعاملات» يكتبه في موضعه.") : "المجهول: عدد كتلته ".concat(l(ds(C2.un.A)), " وعدده الذري ").concat(l(ds(C2.un.Z)), "، ولا يطابق جسيمًا معروفًا. ").concat(mv("راجع", "راجعي"), " المعادلة."));
+          msg(C2.ok ? "ok" : "no", C2.ok ? "المعادلة النووية موزونة: مجموعا أعداد الكتلة والأعداد الذرية متساويان في الطرفين." : "المعادلة النووية غير موزونة: " + ["أعداد الكتلة", "الأعداد الذرية"].filter((x, j) => C2.sum[0][j] !== C2.sum[1][j]).join(" و") + " غير متساوية في الطرفين.");
+        };
+        const draw = () => {
+          const v = I.value;
+          if (NU(v)) return nuc(v);
+          P2 = parse(v);
+          const cond = (v.match(/(?:→|⇌)\s*\[([^\]]*)\]/) || [])[1] || "";
+          q(".eq-pv").innerHTML = esc(v.replace(/(→|⇌)\s*\[[^\]]*\]/, "$1")).replace(/(^|[+→⇌]\s*)(\d+)/g, "$1<i>$2</i>").replace(/→|⇌/, (m) => '<span class="ar"><small>'.concat(esc(cond), "</small><span>").concat(m === "→" ? "⟶" : "⇌", "</span></span>")) || '<span style="opacity:.5">⟶</span>';
+          if (window.ORGC && /[A-Za-z)₀-₉][-=≡][A-Z(]/.test(v)) q(".eq-pv").innerHTML = ORGC.html(v.replace(/\s*(→|⇌)\s*(\[[^\]]*\])?\s*/, (m, a, c) => " ->".concat(c || "", " ")).replace(/\s*\+\s*/g, " + ").trim());
+          const tb = q(".eq-tb");
+          tb.innerHTML = "";
+          if (P2.sd) {
+            const D = (a, b) => '<td class="'.concat(a === b ? "v" : "x", '">');
+            tb.innerHTML = "<table><tr><th>الذرة</th>".concat(P2.E.map((e) => '<th dir="ltr">'.concat(e, "</th>")).join("")).concat(P2.T[0].q || P2.T[1].q ? "<th>الشحنة</th>" : "", "</tr>").concat([0, 1].map((i) => "<tr><th>".concat(i ? "النواتج" : "المتفاعلات", "</th>").concat(P2.E.map((e) => D(P2.T[0].o[e] || 0, P2.T[1].o[e] || 0) + n(P2.T[i].o[e] || 0) + "</td>").join("")).concat(P2.T[0].q || P2.T[1].q ? D(P2.T[0].q, P2.T[1].q) + '<bdi dir="ltr">'.concat(P2.T[i].q, "</bdi></td>") : "", "</tr>")).join(""), "</table>");
+          }
+          if (P2.e) return msg("no", P2.e + ".");
+          if (P2.w) return msg("", P2.w.replace("أكملي", mv("أكمل", "أكملي")) + ".");
+          if (!P2.sd) return msg("", mv("اكتب المعادلة بلوحة المفاتيح أو بالأزرار: الأرقام بعد الرموز تصير أدلة تلقائيًا.", "اكتبي المعادلة بلوحة المفاتيح أو بالأزرار: الأرقام بعد الرموز تصير أدلة تلقائيًا."));
+          if (task && (task.nuc || !same(P2, task.P))) return msg("no", mv("راجع", "راجعي") + " صيغ المواد أو مواضعها: لا تطابق المواد المذكورة في السؤال.");
+          if (!P2.ok) {
+            const x = P2.E.filter((e) => P2.T[0].o[e] !== P2.T[1].o[e]);
+            return msg("no", x.length ? "المعادلة غير موزونة: عدد ذرات ⁦".concat(x.join(" , "), "⁩ مختلف في الطرفين.") : "الشحنة غير متساوية في الطرفين.");
+          }
+          const g = P2.sd.flat().reduce((a, x) => gcd2(a, x.k), 0);
+          if (g > 1) return msg("ok", "المعادلة موزونة، ويمكن اختصار المعاملات بالقسمة على ".concat(n(g), "."));
+          msg("ok", task ? "أحسنت، المعادلة صحيحة وموزونة. [ص ".concat(n(task.p), "]") : "المعادلة موزونة: عدد ذرات كل عنصر متساوٍ في الطرفين.");
+        };
+        const set = (v, c) => {
+          const a = fmt(v.slice(0, c)), b = fmt(v);
+          I.value = b;
+          const p = Math.min(a.length, b.length);
+          try {
+            I.setSelectionRange(p, p);
+          } catch (e) {
+          }
+          draw();
+        };
+        I.addEventListener("input", (e) => {
+          var _a;
+          if (e.isComposing) return;
+          set(I.value, (_a = I.selectionStart) != null ? _a : I.value.length);
+        });
+        const put = (k) => {
+          var _a, _b;
+          const a = (_a = I.selectionStart) != null ? _a : I.value.length, b = (_b = I.selectionEnd) != null ? _b : a;
+          if (k === "←") return set(I.value.slice(0, a === b ? Math.max(0, a - 1) : a) + I.value.slice(b), a === b ? Math.max(0, a - 1) : a);
+          if (k[0] === "[") {
+            if (!/→|⇌/.test(I.value)) return msg("no", mv("اكتب", "اكتبي") + " السهم أولًا، ثم " + mv("أضف", "أضيفي") + " الشرط فوقه.");
+            return set(I.value.replace(/(→|⇌)\s*(\[[^\]]*\])?\s*/, (m, r, c) => r + (c === k ? " " : k + " ")), I.value.length + k.length);
+          }
+          let L = I.value.slice(0, a), R = I.value.slice(b);
+          if (/^ .* $/.test(k)) {
+            L = L.replace(/\s+$/, "");
+            R = R.replace(/^\s+/, "");
+          }
+          set(L + k + R, (L + k).length);
+        };
+        const next = (nk) => {
+          const T = (nk ? NT : TR).filter((t2) => !task || t2[1] !== task.a);
+          const t = T[Math.random() * T.length | 0];
+          task = { a: t[1], p: t[2], nuc: nk, P: nk ? null : parse(t[1]) };
+          I.value = "";
+          q(".eq-task").innerHTML = '<div class="tip" style="margin:0"><div><b>'.concat(mv("اكتب", "اكتبي"), " المعادلة الموزونة:</b> ").concat(esc(t[0]), ' <button type="button" class="btn sm ghost" data-a="').concat(nk ? "trn" : "tr", '">سؤال آخر</button> <button type="button" class="btn sm ghost" data-a="end">إنهاء التدريب</button></div></div>');
+          draw();
+        };
+        box.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".eq-k")) e.preventDefault();
+        });
+        box.addEventListener("click", (e) => {
+          const k = e.target.closest(".eq-k"), a = e.target.closest("[data-a]");
+          if (k) {
+            put(k.dataset.k);
+            return;
+          }
+          if (!a) return;
+          const A = a.dataset.a;
+          if (A === "cl") {
+            I.value = "";
+            draw();
+          } else if (A === "tr") next();
+          else if (A === "trn") next(1);
+          else if (A === "end") {
+            task = null;
+            q(".eq-task").innerHTML = "";
+            draw();
+          } else if (A === "bal") {
+            if (P2.nuc) {
+              if (P2.C.un && P2.C.un.okS && !task) {
+                I.value = NUCC.write(P2.C.fill).replace("->", "→");
+                draw();
+              } else msg("", "المعادلة النووية لا تحتاج إلى معاملات، بل إلى تساوي مجموعي أعداد الكتلة والأعداد الذرية.");
+              return;
+            }
+            if (!P2.sd) return msg("no", mv("أكمل", "أكملي") + " كتابة المتفاعلات والسهم والنواتج أولًا.");
+            const K = solve(P2);
+            if (!K) return msg("no", "لا توجد معاملات وحيدة توازن هذه المعادلة، فلعل صيغة إحدى المواد خاطئة.");
+            I.value = text(P2, K);
+            draw();
+          } else if (A === "cp") {
+            const t = I.value.trim();
+            if (!t) return;
+            const done = () => {
+              a.textContent = "نُسخت ✓";
+              setTimeout(() => a.textContent = "نسخ المعادلة", 1500);
+            }, old = () => {
+              I.focus();
+              I.select();
+              try {
+                if (document.execCommand("copy")) return done();
+              } catch (e2) {
+              }
+              msg("no", mv("انسخ", "انسخي") + " المعادلة يدويًا من الحقل.");
+            };
+            navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(done, old) : old();
+          } else if (A === "ins" && I.value.trim()) o.ins(I.value.trim());
+        });
+        draw();
+        return { set: (v) => {
+          I.value = fmt(v);
+          draw();
+        }, get: () => P2, solve: () => P2.sd && solve(P2) };
+      };
+      LABS.c4eq = (h) => {
+        h.innerHTML = '<div class="c4eq"></div>';
+        editor(h.firstChild);
+      };
+      window.__c4eq = { parse: (v) => parse(fmt(v)), solve, fmt, text, TR, NT };
+      let last = null;
+      document.addEventListener("focusin", (e) => {
+        const t = e.target;
+        if (t.closest && !t.closest(".eqo,.eqm,header") && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" && /^(text|)$/.test(t.type))) last = t;
+      });
+      addEventListener("hashchange", () => {
+        last = null;
+        document.querySelectorAll(".eqo").forEach((x) => x.remove());
+      });
+      const open = () => {
+        if (document.querySelector(".eqo")) return;
+        const t = last && document.body.contains(last) && !last.disabled && !last.readOnly ? last : null;
+        const w = document.createElement("div");
+        w.className = "eqo noprint";
+        w.innerHTML = '<div role="dialog" aria-label="محرر المعادلات الكيميائية"><div class="eq-h"><b>محرر المعادلات الكيميائية</b><button type="button" class="btn sm ghost" data-close>إغلاق ✕</button></div><div class="eq-body"></div></div>';
+        document.body.appendChild(w);
+        const close = () => {
+          w.remove();
+          removeEventListener("keydown", ek);
+        }, ek = (e) => {
+          if (e.key === "Escape") close();
+        };
+        addEventListener("keydown", ek);
+        w.addEventListener("click", (e) => {
+          if (e.target === w || e.target.closest("[data-close]")) close();
+        });
+        editor(w.querySelector(".eq-body"), t ? { ins: (v) => {
+          var _a, _b;
+          const a = (_a = t.selectionStart) != null ? _a : t.value.length, b = (_b = t.selectionEnd) != null ? _b : a;
+          close();
+          t.focus();
+          t.value = t.value.slice(0, a) + v + t.value.slice(b);
+          try {
+            t.setSelectionRange(a + v.length, a + v.length);
+          } catch (e) {
+          }
+          t.dispatchEvent(new Event("input", { bubbles: true }));
+          t.dispatchEvent(new Event("change", { bubbles: true }));
+        } } : {});
+      };
+      const SH = shell;
+      shell = function(...a) {
+        const r = SH.apply(this, a), th = document.getElementById("thm");
+        if (th && !document.getElementById("eqb")) {
+          th.insertAdjacentHTML("beforebegin", '<button class="ib" id="eqb" title="محرر المعادلات الكيميائية" aria-label="محرر المعادلات الكيميائية"><b style="font:800 12px Segoe UI,sans-serif;letter-spacing:-.5px;white-space:nowrap" dir="ltr">A→B</b></button>');
+          const b = document.getElementById("eqb");
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.onclick = open;
+        }
+        return r;
+      };
+    })();
+  }
   const A4BR = { read: "المطالعة", gram: "القواعد", lit: "الأدب", rhet: "الشذرات البلاغية", comp: "التعبير", rev: "تذكّر" };
   const a4Tag = (L) => SUBJ !== "arb" || !L.l.br ? "" : '<span class="a4br br-'.concat(L.l.br, '">').concat(A4BR[L.l.br] || "", "</span>").concat(L.l.lit ? '<span class="a4lit">للفرع الأدبي</span>' : "");
   const a4D = (arg) => {
@@ -34863,7 +35972,8 @@ var __objRest = (source, exclude) => {
   }
   const CALC_P6 = document.documentElement.getAttribute("data-g") === "p6";
   const CALC_C6 = document.documentElement.getAttribute("data-g") === "c6";
-  const CALC_ON = SUBJ === "math" || CALC_P6 || CALC_C6;
+  const CALC_C4 = document.documentElement.getAttribute("data-g") === "c4";
+  const CALC_ON = SUBJ === "math" || CALC_P6 || CALC_C6 || CALC_C4;
   function calcEval(src, deg, ans) {
     let s = String(src).replace(/\s+/g, "").replace(/−/g, "-").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/،|٫/g, ".");
     const op = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
@@ -35080,6 +36190,10 @@ var __objRest = (source, exclude) => {
     if (CALC_C6) {
       SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);
       SCI.push(["R", "(8.314)"], ["R(atm)", "(0.082)"], ["Nₐ", "(6.02×10^23)"], ["F", "(96500)"], ["273", "(273)"], ["1/x", "^(−1)"]);
+    }
+    if (CALC_C4) {
+      SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);
+      SCI.push(["Nₐ", "(6.023×10^23)"], ["R(atm)", "(0.082)"], ["1/x", "^(−1)"], ["273", "(273)"]);
     }
     if (CALC_P6) {
       SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);

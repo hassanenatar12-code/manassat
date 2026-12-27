@@ -1349,6 +1349,7 @@ input[type=range]{accent-color:var(--c,var(--primary2));width:100%}
 .ep-foot{margin-top:18px;border-top:1px solid #ccc;padding-top:8px;display:flex;justify-content:space-between;font-size:13px;color:#444}
 @media (max-width:700px){.ep-mc{grid-template-columns:1fr 1fr}.ep-head{grid-template-columns:1fr}.ep-head>div:last-child{text-align:right}}
 @media print{.ex-bar{position:static}}
+@media (max-width:600px){.ex-bar{flex-wrap:wrap;row-gap:6px}.ex-bar>*{min-width:0}.ex-bar .ex-pace{white-space:normal;max-width:100%}.ex-q .pill{white-space:normal;max-width:100%}}
 /* امتحانات النمط العراقي */
 .ex-part{margin:6px 0 14px;padding:10px 12px;border-radius:14px;background:var(--soft)}
 .ex-pt{font-weight:700;line-height:1.9;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ex-pt>b{color:var(--c);font-size:18px}
@@ -2387,6 +2388,14 @@ html[data-subj]:not([data-subj=arb]) :is(#view,.present) .hv :is(code,i,sub,sup,
 
 /* الهاتف: الجداول العريضة في أوراق المراجعة وعناوين المختبرات لا توسّع الصفحة */
 @media screen and (max-width:620px){html:not([data-subj=arb]) #view .sheet table{display:block;max-width:100%;overflow-x:auto}#view .mlab-h{flex-wrap:wrap;max-width:100%}#view .script{max-width:100%;overflow-x:auto}#view .mrow .mr{flex-wrap:wrap;min-width:0}#view .scrg2>*{min-width:0}html[data-subj=chem] #view :is(mark,.ans,.sheet){overflow-wrap:anywhere}}
+/* نماذج الامتحان A و B و C و D: اسم النموذج في الوسط في أعلى الورقة، ولكل نموذج لون */
+.ep-model{--mc:#b91c1c;width:max-content;margin:0 auto 8px;padding:2px 26px;border:3px solid var(--mc);border-radius:12px;color:var(--mc);font-family:"Kufi",var(--f);font-size:22px;font-weight:800;line-height:1.5;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ep-model b{font-size:32px;font-weight:800;line-height:1;color:var(--mc);font-family:Arial,sans-serif;margin-inline-start:6px}
+.ep-model.mB{--mc:#1d4ed8}.ep-model.mC{--mc:#15803d}.ep-model.mD{--mc:#7e22ce}
+.exam-paper+.exam-paper{margin-top:26px}.ep-rep{margin-top:8px;font-size:13px;font-weight:700;color:var(--primary)}
+@media print{.exam-paper+.exam-paper{margin-top:0;break-before:page;page-break-before:always}.ep-model{font-size:16px;padding:0 20px;margin-bottom:3px;border-width:2.5px}.ep-model b{font-size:25px}}
+/* الطباعة: حواشي شاشة الهاتف لا تتسرّب إلى الورقة، وصور الأسئلة أصغر، ولا ينزل التذييل وحده إلى صفحة جديدة */
+@media print{#view{padding:0!important}.exam-paper li .q-fig{max-height:96px;width:auto;margin:2px 0}.exam-paper.brk .ep-sec{break-inside:auto;page-break-inside:auto}.exam-paper .ep-foot{break-before:avoid;page-break-before:avoid}}
 
 @supports not (aspect-ratio:1/1){.mem .mc{height:126px}}
 
@@ -5750,12 +5759,4 @@ body.c6kb-on{padding-bottom:160px}
       ] },
       { t: 'حسابات التحليل الحجمي', segs: [
         { k: 'cmp', h: 'أدوات قياس الحجوم', hs: 'أَدَوَاتُ قِيَاسِ الْحُجُومْ', p: 221, kw: 'الدورق الحجمي السحاحة الماصة', lines: [
-          ['**الدورق الحجمي** للتحضير، و**السحاحة** للحجم المستهلك، و**الماصة** لنقل حجم مضبوط.', 'الدَّوْرَقُ الْحَجْمِيُّ لِلتَّحْضِيرِ، وَالسَّحَّاحَةُ لِلْحَجْمِ الْمُسْتَهْلَكِ، وَالْمَاصَّةُ لِنَقْلِ حَجْمٍ مَضْبُوطْ.']] },
-        { k: 'law', h: 'قانون نقطة النهاية', hs: 'قَانُونُ نُقْطَةِ النِّهَايَةْ', p: 223, kw: 'قانون العيارية الحجم ملي مكافئات', go: { sv: 1 }, lines: [
-          ['$N_{1} × V_{1} = N_{2} × V_{2}$ لأن ملي مكافئات المادتين **متساوية**.', 'عِيَارِيَّةُ الْأَوَّلِ فِي حَجْمِهِ تُسَاوِي عِيَارِيَّةَ الثَّانِي فِي حَجْمِهِ، لِأَنَّ مِلِّي مُكَافِئَاتِ الْمَادَّتَيْنِ مُتَسَاوِيَةْ.']] },
-        { k: 'ex', h: 'هيدروكسيد الباريوم مع حامض الهيدروكلوريك', hs: 'هِيدْرُوكْسِيدُ الْبَارْيُومِ مَعَ حَامِضِ الْهِيدْرُوكْلُورِيكْ', p: 223, kw: 'مثال هيدروكسيد الباريوم تسحيح المثيل الاحمر', go: { lab: 0 }, lines: [
-          ['$0.098 × 22.4 = N × 20$ إذن $N = 0.1097$ والكتلة $0.235 g$', 'الْعِيَارِيَّةُ عُشْرٌ تَقْرِيبًا، وَكُتْلَةُ هِيدْرُوكْسِيدِ الْبَارْيُومِ مِئَتَانِ وَخَمْسَةٌ وَثَلَاثُونَ مِنْ أَلْفٍ مِنَ الْغْرَامْ.']] }
-      ] }
-    ],
-    faq: [
-      { q: 'متى أستعمل العيارية ومتى المولارية؟',
+          ['**الدورق الحجمي** للتحضير، و**السحاحة** للحجم المستهلك، و**الماصة** لنقل حجم مضبوط.', 'الدَّوْرَقُ الْحَجْمِيُّ لِلتَّحْضِيرِ، وَالسَّحَّاحَةُ لِل

@@ -1,4 +1,12 @@
- hs: 'مَتَى أَسْتَعْمِلُ الْعِيَارِيَّةَ وَمَتَى الْمُولَارِيَّةَ؟', p: 225, kw: 'العيارية المولارية المعادلة الموزونة', li: 7,
+ْحَجْمِ الْمُسْتَهْلَكِ، وَالْمَاصَّةُ لِنَقْلِ حَجْمٍ مَضْبُوطْ.']] },
+        { k: 'law', h: 'قانون نقطة النهاية', hs: 'قَانُونُ نُقْطَةِ النِّهَايَةْ', p: 223, kw: 'قانون العيارية الحجم ملي مكافئات', go: { sv: 1 }, lines: [
+          ['$N_{1} × V_{1} = N_{2} × V_{2}$ لأن ملي مكافئات المادتين **متساوية**.', 'عِيَارِيَّةُ الْأَوَّلِ فِي حَجْمِهِ تُسَاوِي عِيَارِيَّةَ الثَّانِي فِي حَجْمِهِ، لِأَنَّ مِلِّي مُكَافِئَاتِ الْمَادَّتَيْنِ مُتَسَاوِيَةْ.']] },
+        { k: 'ex', h: 'هيدروكسيد الباريوم مع حامض الهيدروكلوريك', hs: 'هِيدْرُوكْسِيدُ الْبَارْيُومِ مَعَ حَامِضِ الْهِيدْرُوكْلُورِيكْ', p: 223, kw: 'مثال هيدروكسيد الباريوم تسحيح المثيل الاحمر', go: { lab: 0 }, lines: [
+          ['$0.098 × 22.4 = N × 20$ إذن $N = 0.1097$ والكتلة $0.235 g$', 'الْعِيَارِيَّةُ عُشْرٌ تَقْرِيبًا، وَكُتْلَةُ هِيدْرُوكْسِيدِ الْبَارْيُومِ مِئَتَانِ وَخَمْسَةٌ وَثَلَاثُونَ مِنْ أَلْفٍ مِنَ الْغْرَامْ.']] }
+      ] }
+    ],
+    faq: [
+      { q: 'متى أستعمل العيارية ومتى المولارية؟', hs: 'مَتَى أَسْتَعْمِلُ الْعِيَارِيَّةَ وَمَتَى الْمُولَارِيَّةَ؟', p: 225, kw: 'العيارية المولارية المعادلة الموزونة', li: 7,
         a: [['بالعيارية تطبقين القانون مباشرة دون المعادلة، وبالمولارية تحتاجين نسبة المعاملات في المعادلة الموزونة.', 'بِالْعِيَارِيَّةِ تُطَبِّقِينَ الْقَانُونَ مُبَاشَرَةً دُونَ الْمُعَادَلَةِ، وَبِالْمُولَارِيَّةِ تَحْتَاجِينَ نِسْبَةَ الْمُعَامِلَاتِ فِي الْمُعَادَلَةِ الْمَوْزُونَةْ.']] },
       { q: 'كيف أختار أصغر عددين في المعامل الوزني؟', hs: 'كَيْفَ أَخْتَارُ أَصْغَرَ عَدَدَيْنِ فِي الْمُعَامِلِ الْوَزْنِيِّ؟', p: 210, kw: 'المعامل الوزني a b عدد الذرات', li: 4,
         a: [['اجعلي عدد ذرات المكون متساوياً في البسط والمقام، فللحديد في أوكسيده الثلاثي نضرب البسط في اثنين.', 'اجْعَلِي عَدَدَ ذَرَّاتِ الْمُكَوِّنِ مُتَسَاوِيًا فِي الْبَسْطِ وَالْمَقَامِ، فَلِلْحَدِيدِ فِي أُوكْسِيدِهِ الثُّلَاثِيِّ نَضْرِبُ الْبَسْطَ فِي اثْنَيْنْ.']] },
@@ -519,7 +527,7 @@ var __objRest = (source, exclude) => {
   const LET = ["أ", "ب", "ج", "د", "هـ", "و"];
   const ORD = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة"];
   const ORDM = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
-  const md = (s) => {
+  const mdB = (s) => {
     if (s == null) return "";
     let t = esc(s);
     t = t.replace(/==(.+?)==/g, "$1");
@@ -597,6 +605,11 @@ var __objRest = (source, exclude) => {
     if (lt) o += "</".concat(lt, ">");
     return o.replace(/<br>$/, "");
   };
+  const md = document.documentElement.getAttribute("data-g") === "c4" ? (s) => {
+    if (s == null) return mdB(s);
+    const O = [];
+    return mdB(String(s).replace(/⟦([^⟧]*)⟧/g, (m, a) => window.ORGC ? String.fromCharCode(57600 + O.push(ORGC.html(a)) - 1) : m).replace(/%/g, "ₜ")).replace(/\u209c/g, "%").replace(/[\uE100-\uE1FF]/g, (c) => O[c.charCodeAt(0) - 57600]);
+  } : mdB;
   const dTb = (x) => {
     if (!x || !x.tb) return "";
     const T = x.tb, A = T.r.some((r) => r[0]);
@@ -1248,7 +1261,7 @@ var __objRest = (source, exclude) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   addEventListener("hashchange", render);
-  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || document.documentElement.getAttribute("data-g") === "c6" ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
+  const NAV = [["dash", "dash", "لوحة التحكم"], ["units", "lesson", "المنهج", "unit,lesson,sheet"], ["acts", "act", "الأنشطة والألعاب", "act"], ["labs", "lab", "المختبرات التفاعلية", "lab,sketches,sketch"], ["tests", "quiz", "الاختبارات", "test,teams"], ...SUBJ === "phys" || ["c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["probs", "calc", "تحدّي المسائل", "probs"]] : [], ...SUBJ === "math" || ["p6", "c6", "c4"].includes(document.documentElement.getAttribute("data-g")) ? [["calc", "calc", "الحاسبة العلمية"]] : [], ["hard", "target", "مراجعتي الذكية"], ["glossary", "book", "قاموس المصطلحات"], ["certs", "cert", "إنجازاتي وشهاداتي", "cert"]];
   function shell() {
     document.body.insertAdjacentHTML("afterbegin", '<div class="app"><aside class="side" id="side"><div class="brand">'.concat(LOGO("sb"), "<div><b>منصة ").concat(esc(C.title), "</b><small>").concat(esc(C.grade), '</small></div></div><div class="sch-strip"><img src="').concat(SCHLG, '" alt=""><span>ثانوية الشهيدة بنت الهدى للبنات<br><small style="color:#cbd5e1;font-weight:400">ديوان الوقف الشيعي</small></span></div>\n  <div class="lvl" id="lvl"></div><nav class="nav" id="nav"></nav>\n  <div class="foot"><span>').concat(esc(C.role || "إعداد"), "</span><b>").concat(esc(C.author), "</b><span>").concat(esc(C.school || ""), '</span></div></aside><div class="scrim" id="scrim"></div>\n  <div class="main"><header class="top"><button class="ib menu-b" id="mb" aria-label="القائمة">').concat(ui("menu"), '</button>\n  <div class="srch">').concat(ui("search", 18), '<input id="gs" placeholder="ابحث عن درس أو مصطلح أو مختبر…" autocomplete="off"><div class="res" id="gsr"></div></div><span class="sp"></span>\n  <button class="ib" id="thm" title="الوضع الليلي">').concat(ui("moon"), '</button><button class="ib" id="snd" title="الأصوات">').concat(ui(MUTE ? "mute" : "sound"), '</button><button class="ib" id="vcb" title="إعدادات القراءة الصوتية">').concat(ui("voice"), '</button><button class="me" id="meb"><span id="mename"></span><i class="av" id="meav"></i></button></header>\n  <main id="view"></main><footer class="pfoot">').concat(esc(C.role || "إعداد"), ": <b>").concat(esc(C.author), "</b> · منصة ").concat(esc(C.title), " – ").concat(esc(C.grade), " · ").concat(n(esc(C.year)), "</footer></div></div>"));
     $("#mb").onclick = () => {
@@ -9560,7 +9573,4 @@ var __objRest = (source, exclude) => {
     };
     draw();
   };
-  const BIOMES = [["الصحاري", "🏜️", 30, 10, "نحو ١٨٪ من اليابسة، أكثر النظم جفافًا، الماء عامل محدد.", "الصبير، العاقول، الجربوع، الجمل"], ["التندرا", "🧊", -15, 25, "صحاري باردة في النصف الشمالي تصل إلى ٤٠° س تحت الصفر، تربة فقيرة.", "الأشنات، الصفصاف القزم، غزال الرنة، ثور المسك"], ["الغابات الاستوائية المطرية", "🌴", 27, 300, "مطر ١٥٠٠–٤٥٠٠ ملم، رطوبة ٧٥–٨٠٪، حرارة لا تقل عن ٢٠° س.", "أشجار كثيفة، برمائيات، زواحف، طيور ملونة"], ["التيجة (الغابات الشمالية)", "🌲", 0, 50, "شتاء قاسٍ بارد جاف وثلوج، صيف قصير ممطر.", "الصنوبريات، الدببة، الذئاب، القندس"], ["الغابات النفضية المعتدلة", "🍂", 12, 100, "دافئ صيفًا بارد شتاءً ومطر جيد.", "الزان، البلوط، الكستناء، البوم، نقار الخشب"], ["السفانا (السهوب)", "🦒", 25, 100, "انتقالية، أمطار موسمية ٧٥–١٢٥ سم وجفاف طويل.", "الفيلة، الزرافات، الأسود، أشجار نفضية لا تزيد على ١٠ م"], ["المراعي (أراضي الحشائش)", "🌾", 10, 40, "مفتوحة في المعتدلة الشمالية، حشائش تزيد على المتر.", "القمح والذرة، القوارض، دجاج المروج، الجراد"]];
-  LABS.b4biomes = (h) => tabbed(h, [["x", "استكشف", "map"], ["q", "تحدَّ: من الحرارة والمطر", "target"]], {
-    x: (b) => {
-      H(b, '<div class="b4-biomes">'.concat(BIOMES.map((x, i) => '<div class="panel b4-bio" data-i="'.concat(i, '"><div style="font-size:34px">').concat(x[1], "</div><b>").concat(x[0], '</b><div class="row" st
+  const BIOMES = 
