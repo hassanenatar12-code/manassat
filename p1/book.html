@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=6"><meta name="robots" content="noindex">
+<title>كتاب منصة الفيزياء – الأول المتوسط</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Geeza Pro",sans-serif;background:#e6ece9;color:#14251d}
+nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;background:#fff;border-bottom:1px solid #cddad3}
+button{font:700 16px "Segoe UI",Tahoma,sans-serif;min-height:42px;padding:6px 14px;border-radius:11px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer}button:disabled{opacity:.4}
+label{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}input{width:62px;height:42px;text-align:center;font-size:17px;border:1px solid #9db3a8;border-radius:10px}
+h1{font-size:15px;text-align:center;margin:10px 8px 4px;color:#0b4a30}#w{max-width:900px;margin:0 auto 20px;padding:4px}#w img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 6px #0003}
+#m{text-align:center;padding:14px;font-size:16px;line-height:1.8}[hidden]{display:none!important}
+</style></head><body>
+<nav><button id="pr">السابقة</button><label>صفحة <input id="n" type="number" inputmode="numeric" min="1" max="88" aria-label="رقم الصفحة"> من <span id="tt"></span></label><button id="nx">التالية</button></nav>
+<h1>كتاب منصة الفيزياء – الأول المتوسط</h1><div id="m" aria-live="polite"></div><div id="w"><img id="im" alt="" hidden></div>
+<script>
+/* الصفحات في حزم، ويُنزَّل جزء الصفحة المطلوبة فقط */
+const V='d2b294ecba33',O=[[0,0,24812],[0,24812,63556],[0,63556,147364],[0,147364,216284],[0,216284,303036],[0,303036,364586],[0,364586,470942],[0,470942,579296],[0,579296,662126],[0,662126,757604],[0,757604,851408],[0,851408,924548],[0,924548,997074],[0,997074,1079150],[0,1079150,1154708],[0,1154708,1240718],[0,1240718,1297748],[0,1297748,1378400],[0,1378400,1458906],[0,1458906,1515780],[0,1515780,1612722],[0,1612722,1670998],[0,1670998,1723174],[0,1723174,1806484],[0,1806484,1865378],[0,1865378,1925760],[1,0,123498],[1,123498,194736],[1,194736,304252],[1,304252,393236],[1,393236,467504],[1,467504,543972],[1,543972,628996],[1,628996,706514],[1,706514,773578],[1,773578,831620],[1,831620,905240],[1,905240,977914],[1,977914,1084640],[1,1084640,1147522],[1,1147522,1204838],[1,1204838,1301074],[1,1301074,1356462],[1,1356462,1449728],[1,1449728,1550668],[1,1550668,1603894],[1,1603894,1689300],[1,1689300,1764992],[1,1764992,1861244],[1,1861244,1961490],[2,0,66894],[2,66894,156832],[2,156832,248210],[2,248210,331976],[2,331976,420672],[2,420672,501388],[2,501388,554402],[2,554402,634732],[2,634732,673880],[2,673880,738398],[2,738398,825192],[2,825192,911318],[2,911318,1009698],[2,1009698,1087666],[2,1087666,1203642],[2,1203642,1316472],[2,1316472,1416566],[2,1416566,1512322],[2,1512322,1568814],[2,1568814,1649394],[2,1649394,1716824],[2,1716824,1777922],[2,1777922,1917166],[2,1917166,1970364],[3,0,119786],[3,119786,203900],[3,203900,293438],[3,293438,380088],[3,380088,430486],[3,430486,542444],[3,542444,667444],[3,667444,776690],[3,776690,859862],[3,859862,951426],[3,951426,1024428],[3,1024428,1139484],[3,1139484,1205558],[3,1205558,1267514]],N=O.length,C='manassat-p1-book';const $=s=>document.querySelector(s),dg=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+$('#tt').textContent=dg(N);let cur=0,url='';
+const key=p=>'page/'+V+'/'+p,store=async()=>{try{return await caches.open(C)}catch(e){return null}};
+async function get(p){const c=await store(),h=c&&await c.match(key(p)).catch(()=>null);if(h)return h.blob();const[f,a,b]=O[p-1];
+ const r=await fetch('b/'+String(f).padStart(2,'0')+'.bin?v='+V,{headers:{Range:'bytes='+a+'-'+(b-1)}});if(!r.ok)throw new Error(r.status);let d=await r.blob();if(r.status!==206)d=d.slice(a,b);if(d.size!==b-a)throw new Error('size');
+ d=new Blob([d],{type:'image/webp'});if(c)c.put(key(p),new Response(d)).catch(()=>{});return d}
+async function show(p){p=Math.min(N,Math.max(1,p||1));cur=p;$('#n').value=p;$('#pr').disabled=p<2;$('#nx').disabled=p>=N;history.replaceState(null,'','#page='+p);const im=$('#im');im.hidden=true;$('#m').hidden=false;$('#m').textContent='جارٍ تحميل الصفحة '+dg(p)+'…';
+ try{const d=await get(p);if(cur!==p)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(d);im.src=url;im.alt='صفحة '+dg(p)+' من الكتاب';await im.decode().catch(()=>{});if(cur!==p)return;im.hidden=false;$('#m').hidden=true;scrollTo(0,0);if(p<N)get(p+1).catch(()=>{})}
+ catch(e){console.warn('book',e);if(cur!==p)return;$('#m').textContent='تعذّر تحميل الصفحة. تأكدوا من الإنترنت ثم ';const b=document.createElement('button');b.textContent='إعادة المحاولة';b.onclick=()=>show(p);$('#m').append(b)}}
+const h=()=>+(/page=(\d+)/.exec(location.hash)||[])[1]||1;
+$('#pr').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);$('#n').onchange=e=>show(+e.target.value);addEventListener('hashchange',()=>{if(h()!==cur)show(h())});show(h());
+</script></body></html>
