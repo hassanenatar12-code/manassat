@@ -1,4 +1,18 @@
-� نطق مشكول hs. */
+َ الْحُيُودِ وَالتَّدَاخُلِ؟', p: 162, kw: 'فرق الحيود التداخل',
+        a: [['الحيود انحراف الضوء عن مساره عند حافة أو شق، والتداخل تراكب موجات متشاكهة يعيد توزيع الطاقة.', 'الْحُيُودُ انْحِرَافُ الضَّوْءِ عَنْ مَسَارِهِ عِنْدَ حَافَّةٍ أَوْ شَقٍّ، وَالتَّدَاخُلُ تَرَاكُبُ مَوْجَاتٍ مُتَشَاكِهَةٍ يُعِيدُ تَوْزِيعَ الطَّاقَةْ.']] },
+      { q: 'ماذا يحدث لو أجريت تجربة يونك تحت الماء؟', hs: 'مَاذَا يَحْدُثُ لَوْ أُجْرِيَتْ تَجْرِبَةُ يُونْغْ تَحْتَ الْمَاءِ؟', p: 174, kw: 'يونك تحت الماء',
+        a: [['يقل الطول الموجي في الماء فتقل فاصلة الهدب وتتقارب.', 'يَقِلُّ الطُّولُ الْمَوْجِيُّ فِي الْمَاءِ، فَتَقِلُّ فَاصِلَةُ الْهُدُبِ وَتَتَقَارَبْ.']] },
+      { q: 'كيف يظهر الضوء الأبيض في تجربة يونك؟', hs: 'كَيْفَ يَظْهَرُ الضَّوْءُ الْأَبْيَضُ فِي تَجْرِبَةِ يُونْغْ؟', p: 159, kw: 'ضوء ابيض يونك اطياف',
+        a: [['الهداب المركزي أبيض، وعلى جانبيه أطياف مستمرة من البنفسجي إلى الأحمر.', 'الْهُدَابُ الْمَرْكَزِيُّ أَبْيَضُ، وَعَلَى جَانِبَيْهِ أَطْيَافٌ مُسْتَمِرَّةٌ مِنَ الْبَنَفْسَجِيِّ إِلَى الْأَحْمَرْ.']] }
+    ]
+  };
+  window.FableTeacher = window.FableTeacher || {};
+  window.FableTeacher.ch5 = { cfg: cfg, init: function (el) { return TV.create(el, cfg); } };
+})();
+
+;
+/* ===== المدرّس الافتراضي — الفصل السادس: الفيزياء الحديثة (الكتاب ص ١٧٥–١٩٨) =====
+   كل سطر = [نص العرض، نص النطق مشكولاً]. العنوان h وله نطق مشكول hs. */
 (function () {
   'use strict';
   var cfg = {
@@ -1243,6 +1257,7 @@ var __objRest = (source, exclude) => {
   const qSay = (t) => String(t).replace(/\u200D/g, "").replace(/\u0671/g, "ا").replace(/جِا\u0652ي/g, "جِي").replace(/ا\u0652/g, "ا").replace(/أُو\u0652ل/g, "أُول").replace(/أ\u0653/g, "آ").replace(/\u064E\u06E2/g, "ً").replace(/\u064F\u06E2/g, "ٌ").replace(/\u0650[\u06E2\u06ED]/g, "ٍ").replace(/\u0657/g, "ً").replace(/\u065E/g, "ٌ").replace(/\u0656/g, "ٍ").replace(/ن\u06E2/g, "نْ").replace(/\u06E1/g, "ْ").replace(/ـ?\u06E7/g, "ي").replace(/([إي]\u0650)\u06E6/g, "$1ي").replace(/[\u0653\u06D6-\u06ED]/g, "").replace(/ـ([\u064B-\u0652\u0670]*)\u0654/g, "ئ$1").replace(/ـ/g, "").replace(/(^|[^\u0621-\u0670])([وف]\u064E)?ي\u064E\u0670/g, "$1$2يَا ").replace(/(ذ\u064E|ه\u064E(?=\u0670[ذؤ])|ل\u064E(?=\u0670ك\u0650ن)|أُول\u064E|[إل]\u0650ل\u064E(?=\u0670ه)|ح\u0652م\u064E(?=\u0670ن))\u0670/g, "$1").replace(/و\u0670/g, "ا").replace(/ى\u0670(?=[\u0621-\u064A])/g, "ا").replace(/ى\u0670/g, "ى").replace(/\u0670/g, "ا").replace(/(^|[^\u0621-\u0652]|[\u064B-\u0652])ء\u064Eا/g, "$1آ").replace(/(^|[^\u0621-\u0652]|[\u064E\u0652])ئ\u064Eا/g, "$1آ");
   const arSay = (t) => t.replace(/ـ\s*[…⁂]\s*ـ/g, "").replace(/ـ\(([^()]*)\)/g, "$1").replace(/(^|[^….])(?:…|\.{3})(?![….])/g, "$1، ").replace(/\(ص\)/g, "صلّى الله عليه وآله وسلّم").replace(/\(ع\)/g, "عليه السلام").replace(/(^|[\s.])س\s*\/\s*/g, "$1سؤال: ").replace(/(^|[^\u0621-\u0652])ص\s*(?=[٠-٩])/g, "$1صفحة ").replace(/\(ت\s+/g, "(المتوفّى ").replace(/ق\.\s*هـ/g, "قبل الهجرة").replace(/([٠-٩])\s*م(?![\u0621-\u0652])/g, "$1 ميلادية").replace(/([٠-٩\d])\s*–\s*(?=[٠-٩\d])/g, "$1 إلى ");
   function speak(text, btn) {
+    window.__chSp = 0;
     try {
       if (!VOS || !VOS.length) loadVO();
       if (speechSynthesis.speaking || speechSynthesis.pending) {
@@ -1289,6 +1304,7 @@ var __objRest = (source, exclude) => {
       toast("النطق غير مدعوم في هذا المتصفح");
     }
   }
+  const speakRaw = speak;
   function voiceBox() {
     loadVO();
     const o = document.createElement("div");
@@ -1412,7 +1428,7 @@ var __objRest = (source, exclude) => {
     else location.hash = "#/" + path;
   }
   function render() {
-    hush();
+    if (!window.__chSp) hush();
     const h = location.hash.split("?u=")[0].replace(/^#\/?/, "") || "dash";
     const [pg, ...rest] = h.split("/");
     CUR = pg;
@@ -10387,49 +10403,4 @@ var __objRest = (source, exclude) => {
     };
     const draw = () => {
       const s = st(), I = INFO[s];
-      H(h, '<div class="labbox"><p class="hint">حرّك منزلق درجة الحرارة أو استعمل أزرار التسخين والتبريد، وراقب حركة الجزيئات والمسافات بينها 🔬</p>\n  <div class="ch-row"><div class="ch-box"><canvas width="300" height="270" id="cv"></canvas><span class="ch-th" style="--t:'.concat(Math.min(100, Math.max(0, (T + 30) / 1.8)), '%"><i></i></span></div>\n  <div class="panel" style="flex:1;min-width:220px"><span class="pill" style="background:').concat(I[5], ';color:#fff">').concat(I[6], '</span><h3 style="margin:8px 0">').concat(I[0], '</h3>\n  <dl class="ch-dl"><dt>درجة الحرارة</dt><dd><b>').concat(n(T), " °س</b></dd><dt>نوع الحركة</dt><dd>").concat(I[1], "</dd><dt>المسافات البينية</dt><dd>").concat(I[2], "</dd><dt>طاقة الجزيئات</dt><dd>").concat(I[3], "</dd><dt>الشكل والحجم</dt><dd>").concat(I[4], '</dd></dl></div></div>\n  <label class="b4-sl"><span>❄️ −30</span><input type="range" id="tr" min="-30" max="150" value="').concat(T, '"><b>150 🔥</b></label>\n  <div class="row" style="justify-content:center"><button class="btn ghost" id="cool">❄️ تبريد</button><button class="btn c" id="heat">🔥 تسخين</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("bulb", 18), " <span>").concat(s === "s" ? "الجزيئات متراصة تهتز في أماكنها، لذا تحافظ المادة الصلبة على شكلها." : s === "l" ? "الجزيئات تنزلق فوق بعضها وتدور وتنتقل، فتأخذ المادة شكل الإناء." : "الجزيئات تتحرك بسرعة كبيرة في جميع الاتجاهات وتملأ الإناء كله.", "</span></div></div>"));
-      const tr = $("#tr", h);
-      tr.oninput = () => {
-        const o = st();
-        T = +tr.value;
-        if (st() !== o) {
-          S.pop();
-          draw();
-        } else upd();
-      };
-      $("#cool", h).onclick = () => {
-        T = Math.max(-30, T - 20);
-        draw();
-      };
-      $("#heat", h).onclick = () => {
-        T = Math.min(150, T + 20);
-        draw();
-      };
-      const cv = $("#cv", h), g = cv.getContext("2d");
-      if (stop) stop();
-      stop = animLoop(h, (t) => {
-        const s2 = st(), sp = s2 === "s" ? 0 : s2 === "l" ? 0.6 + T / 100 : 2.2 + T / 60;
-        g.clearRect(0, 0, 300, 270);
-        g.strokeStyle = "#94a3b8";
-        g.lineWidth = 3;
-        g.beginPath();
-        g.moveTo(40, 20);
-        g.lineTo(40, 262);
-        g.lineTo(260, 262);
-        g.lineTo(260, 20);
-        g.stroke();
-        if (s2 === "l") {
-          g.fillStyle = "rgba(56,189,248,.12)";
-          g.fillRect(42, 150, 216, 110);
-        }
-        P2.forEach((p, i) => {
-          if (s2 === "s") {
-            p.x += (p.hx - p.x) * 0.2;
-            p.y += (p.hy - p.y) * 0.2;
-            const a = (T + 31) / 40;
-            p.dx = Math.sin(t * 20 + i) * a;
-            p.dy = Math.cos(t * 17 + i * 1.3) * a;
-          } else {
-            p.dx = p.dy = 0;
-            p.x += p.vx * sp;
-            p.y += p.vy * sp;
+      H(h, '<div class="labbox"><p class="hint">حرّك منزلق درجة الحرارة أو استعمل أزرار التسخين والتبريد، وراقب حركة الجزيئات والمسافات بينها 🔬</p>\n  <div class="ch-row"><div class="ch-box"><canvas width="300" height="270" id="cv"></canvas><span class="ch-th" style="--t:'.concat(Math.min(100, Math.max(0, (T + 30) / 1.8)), '%"><i></i></span></div>\n  <div class="panel" style="flex:1;min-width:220px"><span class="pill" style="background:').concat(I[5], ';color:#fff">').concat(I[6], '</span><h3 style="margin:8px 0">').concat(I[0], '</h3>\n  <dl class="ch-dl"><dt>درجة الحرارة</dt><dd><b>').concat(n(T), " °س</b></dd><dt>نوع الحركة</dt><dd>").concat(I[1], "</dd><dt>المسافات البينية</dt><dd>").concat(I[2], "</dd><dt>طاقة الجزيئات</dt><dd>").concat(I[3], "</dd><dt>الشكل وال�

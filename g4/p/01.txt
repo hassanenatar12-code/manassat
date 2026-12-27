@@ -1,4 +1,9 @@
-=> {
+�رض</button><button class="btn ghost sm" id="nc" disabled>').concat(ui("pointer", 16), ' انقر للمتابعة</button><span class="hint" id="ah"></span></div>\n   <div class="panel"><h4>').concat(ui("list", 18), " Animation Pane — ترتيب الحركات</h4>").concat(O.map((x, i) => '<div class="row" style="padding:6px;border-radius:10px;cursor:pointer;'.concat(i === sel ? "background:var(--cbg)" : "", '" data-i="').concat(i, '"><b style="width:22px">').concat(n(nm[i]), "</b>").concat(x.st === "click" ? "🖱" : x.st === "with" ? "⇉" : "⏱", " <b>").concat(x.n, '</b><span class="pill c">').concat(x.ef, '</span><span class="sp"></span><span style="height:10px;background:var(--c);border-radius:4px;width:').concat(x.du * 40, "px;margin-inline-start:").concat(x.de * 40, 'px"></span><button class="mini-b" data-up="').concat(i, '" ').concat(i ? "" : "disabled", ">").concat(ui("up", 14), "</button></div>")).join(""), '</div></div>\n   <div class="panel labbox"><h4>').concat(ui("sparkle", 18), " حركة: ").concat(o.n, '</h4><div class="chips">').concat(Object.keys(EF).map((k) => '<button class="chip '.concat(o.ef === k ? "on" : "", '" data-e="').concat(k, '">').concat(k, "</button>")).join(""), '</div><button class="btn ghost sm" id="pr">').concat(ui("eye", 16), " Preview</button>\n   <h4>").concat(ui("clock", 18), ' Timing</h4><label class="f">Start<select class="sel" id="st">').concat(Object.entries(labels).map(([k, v]) => '<option value="'.concat(k, '" ').concat(o.st === k ? "selected" : "", ">").concat(v, "</option>")).join(""), '</select></label>\n   <label class="f">Duration: <b class="ltr">').concat(o.du.toFixed(2), 's</b><input type="range" id="du" min=".25" max="3" step=".25" value="').concat(o.du, '"></label><label class="f">Delay: <b class="ltr">').concat(o.de.toFixed(2), 's</b><input type="range" id="de" min="0" max="2" step=".25" value="').concat(o.de, '"></label>\n   <p class="hint">On Click: عند النقر · With Previous: مع السابق · After Previous: بعد انتهاء السابق.</p></div></div>'));
+      $$("[data-i]", h).forEach((e) => e.onclick = () => {
+        sel = +e.dataset.i;
+        draw();
+      });
+      $$("[data-up]", h).forEach((b) => b.onclick = (e) => {
         e.stopPropagation();
         const i = +b.dataset.up;
         [O[i - 1], O[i]] = [O[i], O[i - 1]];
@@ -17155,8 +17160,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     hp.title = GEN0 === "f" ? "انقري للنصيحة، واسحبيني إلى أي مكان" : "انقر للنصيحة، واسحبني إلى أي مكان";
     const place = (x, y) => {
@@ -17220,12 +17226,14 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 1500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? CHEER : ENC)[Math.random() * (ok ? CHEER : ENC).length | 0], 1800);
     };
     const so = S.ok, sb = S.bad;
@@ -17857,8 +17865,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     const place = (x, y) => {
       const w = hp.offsetWidth || 72, hh = hp.offsetHeight || 72;
@@ -17915,12 +17924,14 @@
       S.click();
       talk(TIPS(), 6500);
     };
-    setTimeout(() => talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
+    setTimeout(() => window.__chBack || talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 2500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? OK : NO)[Math.random() * (ok ? OK : NO).length | 0], 2200);
     };
     const so = S.ok, sb = S.bad;
@@ -20840,31 +20851,4 @@
           { t: "كل **قطعة عضلية** تأخذ شكل **الرقم ٤**، وتفصل بين القطع **حواجز عضلية** من نسيج ضام.", on: ["one"] },
           { t: "يقسم **الحاجز الجانبي** العضلات الجذعية إلى كتلة ظهرية **فوق محورية** وأخرى بطنية **تحت محورية**.", on: ["sept"] },
           { t: "**الحركة:** تبدأ حركة تموجية من المقدمة باتجاه المؤخرة. يدفع الذيل الماء (**دفع**) فيرد الماء بقوة معاكسة عمودية على سطح الذيل، تتحلل إلى **قوة دفع** نحو الأمام و**قوة جانبية**.", on: ["s1"] },
-          { t: "ثم تتبادل الحركة مع الجانب الآخر، فتلغي القوى الجانبية بعضها بعضًا وتبقى **محصلة قوة الدفع من الخلف إلى الأمام**. (شكل ٦-١٠ للحفظ، ص ٨٩)", on: ["s2"] }
-        ]
-      };
-    }
-    {
-      const vy = (x) => lin([[238, 214], [300, 206], [380, 206], [460, 216], [540, 234], [632, 253]], x), BN = "#fffaf0", BS = "#44403c";
-      DIA.b4fishsk = {
-        t: "الهيكل الداخلي في السمكة العظمية",
-        vb: [800, 480],
-        base: P2(FBODY, "#eef2f7", "#94a3b8", 2.2),
-        parts: {
-          skull: "".concat(P2(cr([[74, 268], [104, 232], [146, 198], [196, 172], [236, 178], [246, 206], [240, 236], [232, 250], [238, 284], [222, 314], [186, 326], [140, 306], [112, 300], [128, 284], [112, 276], [90, 280]]), BN, BS, 2.6)).concat(E(146, 232, 19, 19, "#cbd5e1", BS, 2.4)).concat(P2("M186 184C204 206 208 288 188 322M168 214C178 240 176 280 162 306M112 276L160 268M206 196C222 220 226 280 212 312", "none", BS, 2)).concat(P2("M82 280L118 318L172 324", "none", BS, 2.6)).concat(L(192, 190, 150, 110, "الجمجمة", "T")),
-          vert: "".concat(rng2(23, (i) => {
-            const x = 250 + i * 16.6, y = vy(x), w = 13 - i * 0.18, h = 13 - i * 0.26;
-            return P2("M".concat(r12(x - w / 2), " ").concat(r12(y - h / 2), "q").concat(r12(w / 2), " 4 ").concat(r12(w), " 0q-3 ").concat(r12(h / 2), " 0 ").concat(r12(h), "q").concat(r12(-w / 2), " -4 ").concat(r12(-w), " 0q3 ").concat(r12(-h / 2), " 0 ").concat(r12(-h), "z"), BN, BS, 1.7);
-          })).concat(L(330, 206, 250, 44, "عمود فقري", "T")),
-          spine: "".concat(rng2(23, (i) => {
-            const x = 250 + i * 16.6, y = vy(x);
-            return P2("M".concat(r12(x), " ").concat(r12(y - 6), "L").concat(r12(x + 13), " ").concat(r12(y - 6 - (i < 19 ? 38 - i * 1.05 : 20 - (i - 19) * 2))), "none", BS, 2.2);
-          })).concat(rng2(12, (i) => {
-            const x = 436 + i * 16.6, y = vy(x);
-            return P2("M".concat(r12(x), " ").concat(r12(y + 6), "L").concat(r12(x + 13), " ").concat(r12(y + 6 + 34 - i * 1.6)), "none", BS, 2.2);
-          })).concat(L(476, 190, 612, 96, "شوكة عصبية")),
-          ribs: "".concat(rng2(10, (i) => {
-            const x = 262 + i * 16.6, y = vy(x);
-            return P2("M".concat(r12(x), " ").concat(r12(y + 6), "Q").concat(r12(x + 22), " ").concat(r12(y + 46), " ").concat(r12(x + 12), " ").concat(r12(y + 98 - i * 3)), "none", BS, 2.2);
-          })).concat(L(362, 284, 380, 404, "أضلاع", "B")),
-          fd: "".concat(rng2(8, (i) => P2("M".concat(SPB[i][0], " ").concat(SPB[i][1] + 16, "L").concat(SPT[i]), "none", BS, 2.8))).concat(P2(FD1, "#e2e8f0", "#64748
+          { t: "ثم تتبادل الحركة مع الجانب الآخر، فتلغي القوى الجانبية بعضها بعضًا وتبقى **محصلة قوة الدفع من الخلف إلى الأمام**. (شكل ٦

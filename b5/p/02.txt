@@ -1,4 +1,54 @@
-  draw();
+�مة المرور 8 رموز فأكثر.</div><button class="btn ghost sm" id="rs">'.concat(ui("refresh", 14), " من جديد</button>") : "", "</div>"));
+        const V = (id) => {
+          const e = $("#" + id, b);
+          return e ? e.value.trim() : "";
+        };
+        const keep = () => {
+          ["fn", "ln", "id", "pw", "pw2", "ph", "bd", "g"].forEach((k) => {
+            const e = $("#" + k, b);
+            if (e) d[k] = e.value.trim();
+          });
+        };
+        const ca = $("#ca", b);
+        if (ca) ca.onclick = (e) => {
+          e.preventDefault();
+          st = 1;
+          err = "";
+          S.click();
+          draw();
+        };
+        const me = $("#me", b);
+        if (me) {
+          me.onclick = () => {
+            st = 2;
+            S.click();
+            draw();
+          };
+          $("#biz", b).onclick = () => {
+            err = "في الدرس نختار <b>For myself</b> للتسجيل الشخصي.";
+            S.bad();
+            draw();
+          };
+        }
+        const nx = $("#nx", b);
+        if (nx) nx.onclick = () => {
+          keep();
+          err = "";
+          if (st === 2) {
+            if (!d.fn || !d.ln) err = "املأ الاسم الأول (A) واسم العائلة (B) — يجوز بالعربية أو الإنكليزية.";
+            else if (!/^[A-Za-z0-9._]+$/.test(d.id)) err = "المعرّف (C) يجب أن يكون بالإنكليزية: أحرف وأرقام والنقطة والشارحة السفلى فقط.";
+            else if (TAKEN.includes(d.id.toLowerCase())) err = "That username is taken. المعرّف <b>".concat(esc(d.id), "</b> مستعمل سابقًا، جرّب مثل <b>").concat(esc(d.id), ".2008</b>");
+            else if (d.pw.length < 8) err = "كلمة المرور (D) يجب أن تكون 8 رموز على الأقل.";
+            else if (d.pw !== d.pw2) err = "كلمتا المرور غير متطابقتين.";
+            else st = 3;
+          } else if (st === 3) st = 4;
+          else if (st === 4) {
+            if (!d.bd || !d.g) err = "أدخل تاريخ الميلاد ونوع الجنس.";
+            else st = 5;
+          }
+          if (err) S.bad();
+          else S.ok();
+          draw();
         };
         const sk = $("#sk", b);
         if (sk) sk.onclick = () => {
@@ -11563,8 +11613,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     hp.title = GEN0 === "f" ? "انقري للنصيحة، واسحبيني إلى أي مكان" : "انقر للنصيحة، واسحبني إلى أي مكان";
     const place = (x, y) => {
@@ -11628,12 +11679,14 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 1500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? CHEER : ENC)[Math.random() * (ok ? CHEER : ENC).length | 0], 1800);
     };
     const so = S.ok, sb = S.bad;
@@ -12265,8 +12318,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     const place = (x, y) => {
       const w = hp.offsetWidth || 72, hh = hp.offsetHeight || 72;
@@ -12323,12 +12377,14 @@
       S.click();
       talk(TIPS(), 6500);
     };
-    setTimeout(() => talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
+    setTimeout(() => window.__chBack || talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 2500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? OK : NO)[Math.random() * (ok ? OK : NO).length | 0], 2200);
     };
     const so = S.ok, sb = S.bad;
@@ -18225,44 +18281,4 @@
         const a = +$("#pa", h).value, k = +$("#pn", h).value;
         const v = Math.pow(a, k);
         $("#pr", h).innerHTML = '<span class="ltr">'.concat(a < 0 ? "(" + MN(a) + ")" : a, "<sup>").concat(k, "</sup> = ").concat(k === 0 ? "1" : Array(k).fill(a < 0 ? "(" + MN(a) + ")" : a).join(" × ")).concat(k > 1 ? " = " : "").concat(k > 1 ? "<b>" + MN(v) + "</b>" : "", "</span>") + (k === 0 ? '<small class="muted"> — أي عدد (عدا الصفر) أسّه صفر يساوي ١</small>' : k === 1 ? '<small class="muted"> — أي عدد أسّه ١ يساوي نفسه</small>' : "");
-        $("#pc", h).innerHTML = Array.from({ length: Math.min(k, 8) }, (_, i) => '<span class="mchip" style="animation-delay:'.concat(i * 0.08, 's">').concat(a < 0 ? "(" + MN(a) + ")" : a, "</span>")).join("<i>×</i>") + (a < 0 && k > 1 ? '<p class="muted">'.concat(k % 2 ? "عدد الإشارات السالبة فردي ← الناتج سالب" : "عدد الإشارات السالبة زوجي ← الناتج موجب", "</p>") : "");
-      });
-    };
-    const Sx = () => {
-      $("#pw", h).innerHTML = '<div class="mrow"><label class="mr"><span>'.concat(mv("اكتب عددًا", "اكتبي عددًا"), '</span><input class="tin ltr" id="sx" value="45000000" inputmode="decimal"></label></div><div class="mres big" id="sr"></div><div class="mfig" id="sf"></div>');
-      const f = () => {
-        const t = $("#sx", h).value.replace(/[,\s]/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-        const v = +t;
-        if (!isFinite(v) || v <= 0) {
-          $("#sr", h).textContent = mv("اكتب عددًا موجبًا", "اكتبي عددًا موجبًا");
-          $("#sf", h).innerHTML = "";
-          return;
-        }
-        const e = Math.floor(Math.log10(v)), m = +(v / Math.pow(10, e)).toPrecision(6);
-        $("#sr", h).innerHTML = '<span class="ltr">'.concat(t, " = <b>").concat(m, " × 10<sup>").concat(MN(e), "</sup></b></span>");
-        $("#sf", h).innerHTML = "<p>".concat(ui("info", 15), " ").concat(e >= 0 ? "نحرّك الفاصلة <b>".concat(n(e), "</b> ").concat(e === 1 ? "مرتبة" : "مراتب", " إلى اليسار حتى يصبح العدد بين ١ و ١٠، فيكون الأس موجبًا ").concat(n(e), ".") : "نحرّك الفاصلة <b>".concat(n(-e), "</b> مراتب إلى اليمين، فيكون الأس سالبًا."), ' الشرط: <span class="ltr">1 ≤ a &lt; 10</span>.</p>');
-      };
-      $("#sx", h).oninput = f;
-      f();
-    };
-    $$(".mtab button", h).forEach((b) => b.onclick = () => {
-      $$(".mtab button", h).forEach((x) => x.classList.toggle("on", x === b));
-      (b.dataset.t === "p" ? P2 : Sx)();
-      S.click();
-    });
-    P2();
-  };
-  const OPS_EX = ["(32 - 9) * (14 - 8)^2", "88 / 11 + 7 * (-4)", "72 / 9 + 3 * (-7) - 3 * 12", "(5 * 22) - (6 * 15) + 10", "4^3 - 9 * 6 + |-14|", "-36 / |-6| + 13 * (-3)"];
-  function opTok(s) {
-    const T = [];
-    let i = 0;
-    s = s.replace(/\s+/g, "");
-    while (i < s.length) {
-      const c = s[i];
-      if (/\d/.test(c)) {
-        let j = i;
-        while (j < s.length && /[\d.]/.test(s[j])) j++;
-        T.push(+s.slice(i, j));
-        i = j;
-      } else if (c === "-" && (!T.length || typeof T[T.length - 1] === "string" && T[T.length - 1] !== ")" && T[T.length - 1] !== "|c")) {
-        l
+        $("#pc", h).innerHTML = Array.from({ length: Math.min(k, 8) }, (_, i) => '<span class="mchip" style="animation-delay:'.concat(i * 0.08, 's">').concat(a < 0 ? "(" + MN(a) + ")" : a, "</span>")).join("<i>×</i>") + (a < 0 && k 

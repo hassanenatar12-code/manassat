@@ -1,4 +1,4 @@
-direction:rtl;font-size:13.5px" class="dl-t">المكعبي: نبيبات الكلية، الغدد اللعابية ← الإفراز والامتصاص</text><text x="500" y="590" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">العمودي: بطانة الأمعاء وبعض الغدد ← الحماية والإفراز والامتصاص</text><text x="500" y="620" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">المطبق الكاذب: الرغامي وقنوات الغدد اللعابية الكبيرة ← الحماية والإفراز</text>' }, "steps": [{ "t": "**الحرشفي البسيط**: طبقة مفردة من خلايا **مسطحة** مضلعة **نواتها مسطحة مركزية**؛ يبطن **الأوعية الدموية والتجاويف الجسمية والحويصلات الرئوية وجسيمات مالبيجي**؛ وظيفته **الانتشار والترشيح**. وكل الظهاري يستقر على **غشاء قاعدي**.", "on": ["sq"] }, { "t": "**المكعبي البسيط**: خلايا مكعبة تبدو **مربعة** في مقاطعها و**نواتها كروية مركزية**؛ في **نبيبات الكلية والغدد اللعابية**؛ وظيفته **الإفراز والامتصاص**.", "on": ["cu"] }, { "t": "**العمودي البسيط**: خلايا بشكل **أعمدة طويلة** مستطيلة في مقاطعها، **نواتها بيضوية قرب القاعدة**؛ في **بطانة الأمعاء** وبعض الغدد؛ وظيفته **الحماية والإفراز والامتصاص**.", "on": ["co"] }, { "t": "**العمودي المطبق الكاذب**: أكثر من نوع من الخلايا **أنويتها بمستويات مختلفة** توحي بعدة طبقات لكن **جميعها تستند إلى الغشاء القاعدي**؛ إن كان مزودًا بأهداب سُمّي **المهدب**؛ في **بطانة الرغامي** وقنوات الغدد اللعابية الكبيرة؛ **الحماية والإفراز**.", "on": ["ps"] }, { "t": "ملخص المواقع والوظائف (جدول 2-4) — سؤال وزاري: **كيف نميّز مجهريًا بين بطانة الأوعية الدموية وبطانة الرغامي؟** الأولى حرشفي بسيط والثانية عمودي مطبق كاذب مهدب.", "on": ["tbl"] }] };
+34" stroke-width="2"/><ellipse cx="466" cy="370" rx="8" ry="10" fill="#7c3aed"/><path d="M450 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M458 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M466 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M474 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M482 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M492 400V310h40V400z" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="512" cy="345" rx="8" ry="10" fill="#7c3aed"/><path d="M496 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M504 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M512 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M520 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M528 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M538 400V324h40V400z" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="558" cy="370" rx="8" ry="10" fill="#7c3aed"/><path d="M542 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M550 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M558 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M566 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M574 324v-14" stroke="#166534" stroke-width="1.6"/><path d="M584 400V310h40V400z" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="604" cy="345" rx="8" ry="10" fill="#7c3aed"/><path d="M588 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M596 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M604 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M612 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M620 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M398 401h234" stroke="#7c2d12" stroke-width="4"/><g class="dl"><path d="M430 300L700 300" class="dl-l"/><circle cx="430" cy="300" r="2.6" class="dl-d"/><text x="705" y="305" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">أهداب</text></g><g class="dl"><path d="M560 370L700 360" class="dl-l"/><circle cx="560" cy="370" r="2.6" class="dl-d"/><text x="705" y="365" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">أنوية بمستويات مختلفة</text></g>', "tbl": '<text x="500" y="530" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">الحرشفي: الأوعية الدموية، التجاويف الجسمية، الحويصلات الرئوية ← الانتشار والترشيح</text><text x="500" y="560" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">المكعبي: نبيبات الكلية، الغدد اللعابية ← الإفراز والامتصاص</text><text x="500" y="590" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">العمودي: بطانة الأمعاء وبعض الغدد ← الحماية والإفراز والامتصاص</text><text x="500" y="620" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">المطبق الكاذب: الرغامي وقنوات الغدد اللعابية الكبيرة ← الحماية والإفراز</text>' }, "steps": [{ "t": "**الحرشفي البسيط**: طبقة مفردة من خلايا **مسطحة** مضلعة **نواتها مسطحة مركزية**؛ يبطن **الأوعية الدموية والتجاويف الجسمية والحويصلات الرئوية وجسيمات مالبيجي**؛ وظيفته **الانتشار والترشيح**. وكل الظهاري يستقر على **غشاء قاعدي**.", "on": ["sq"] }, { "t": "**المكعبي البسيط**: خلايا مكعبة تبدو **مربعة** في مقاطعها و**نواتها كروية مركزية**؛ في **نبيبات الكلية والغدد اللعابية**؛ وظيفته **الإفراز والامتصاص**.", "on": ["cu"] }, { "t": "**العمودي البسيط**: خلايا بشكل **أعمدة طويلة** مستطيلة في مقاطعها، **نواتها بيضوية قرب القاعدة**؛ في **بطانة الأمعاء** وبعض الغدد؛ وظيفته **الحماية والإفراز والامتصاص**.", "on": ["co"] }, { "t": "**العمودي المطبق الكاذب**: أكثر من نوع من الخلايا **أنويتها بمستويات مختلفة** توحي بعدة طبقات لكن **جميعها تستند إلى الغشاء القاعدي**؛ إن كان مزودًا بأهداب سُمّي **المهدب**؛ في **بطانة الرغامي** وقنوات الغدد اللعابية الكبيرة؛ **الحماية والإفراز**.", "on": ["ps"] }, { "t": "ملخص المواقع والوظائف (جدول 2-4) — سؤال وزاري: **كيف نميّز مجهريًا بين بطانة الأوعية الدموية وبطانة الرغامي؟** الأولى حرشفي بسيط والثانية عمودي مطبق كاذب مهدب.", "on": ["tbl"] }] };
   DIA.b5strat = { "t": "أنواع النسيج الظهاري المطبق", "vb": [1e3, 660], "base": "", "parts": { "sq": '<rect x="700" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="835" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">المطبق الحرشفي</text><rect x="715" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="763" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="811" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="859" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="907" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><polygon points="769.0,135.0 757.0,155.8 733.0,155.8 721.0,135.0 733.0,114.2 757.0,114.2" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="829.0,135.0 817.0,155.8 793.0,155.8 781.0,135.0 793.0,114.2 817.0,114.2" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="889.0,135.0 877.0,155.8 853.0,155.8 841.0,135.0 853.0,114.2 877.0,114.2" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="949.0,135.0 937.0,155.8 913.0,155.8 901.0,135.0 913.0,114.2 937.0,114.2" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><path d="M712 100q31-20 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><path d="M774 100q31-20 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><path d="M836 100q31-20 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><path d="M898 100q31-20 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><path d="M712 211h250" stroke="#7c2d12" stroke-width="4"/>', "cu": '<rect x="380" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="515" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">المطبق المكعبي</text><rect x="395" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="443" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="491" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="539" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="587" y="170" width="48" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="395" y="122" width="48" height="46" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="419" cy="145" r="7" fill="#7c3aed"/><rect x="443" y="122" width="48" height="46" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="467" cy="145" r="7" fill="#7c3aed"/><rect x="491" y="122" width="48" height="46" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="515" cy="145" r="7" fill="#7c3aed"/><rect x="539" y="122" width="48" height="46" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="563" cy="145" r="7" fill="#7c3aed"/><rect x="587" y="122" width="48" height="46" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="611" cy="145" r="7" fill="#7c3aed"/><path d="M392 211h250" stroke="#7c2d12" stroke-width="4"/>', "co": '<rect x="60" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="195" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">المطبق العمودي</text><polygon points="120.0,185.0 110.0,202.3 90.0,202.3 80.0,185.0 90.0,167.7 110.0,167.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><polygon points="168.0,185.0 158.0,202.3 138.0,202.3 128.0,185.0 138.0,167.7 158.0,167.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><polygon points="216.0,185.0 206.0,202.3 186.0,202.3 176.0,185.0 186.0,167.7 206.0,167.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><polygon points="264.0,185.0 254.0,202.3 234.0,202.3 224.0,185.0 234.0,167.7 254.0,167.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><polygon points="312.0,185.0 302.0,202.3 282.0,202.3 272.0,185.0 282.0,167.7 302.0,167.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="78" y="70" width="44" height="90" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="100" cy="140" rx="7" ry="10" fill="#7c3aed"/><rect x="126" y="70" width="44" height="90" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="148" cy="140" rx="7" ry="10" fill="#7c3aed"/><rect x="174" y="70" width="44" height="90" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="196" cy="140" rx="7" ry="10" fill="#7c3aed"/><rect x="222" y="70" width="44" height="90" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="244" cy="140" rx="7" ry="10" fill="#7c3aed"/><rect x="270" y="70" width="44" height="90" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="292" cy="140" rx="7" ry="10" fill="#7c3aed"/><path d="M72 211h250" stroke="#7c2d12" stroke-width="4"/>', "tr": '<rect x="380" y="290" width="270" height="170" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="515" y="480" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">المتحول (المثانة)</text><path d="M400 340q39-40 78 0v14h-78z" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/><circle cx="426" cy="336" r="6" fill="#7c3aed"/><circle cx="452" cy="336" r="6" fill="#7c3aed"/><path d="M478 340q39-40 78 0v14h-78z" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/><circle cx="504" cy="336" r="6" fill="#7c3aed"/><circle cx="530" cy="336" r="6" fill="#7c3aed"/><path d="M556 340q39-40 78 0v14h-78z" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/><circle cx="582" cy="336" r="6" fill="#7c3aed"/><circle cx="608" cy="336" r="6" fill="#7c3aed"/><polygon points="437.0,385.0 426.0,404.1 404.0,404.1 393.0,385.0 404.0,365.9 426.0,365.9" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="485.0,385.0 474.0,404.1 452.0,404.1 441.0,385.0 452.0,365.9 474.0,365.9" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="533.0,385.0 522.0,404.1 500.0,404.1 489.0,385.0 500.0,365.9 522.0,365.9" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="581.0,385.0 570.0,404.1 548.0,404.1 537.0,385.0 548.0,365.9 570.0,365.9" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><polygon points="629.0,385.0 618.0,404.1 596.0,404.1 585.0,385.0 596.0,365.9 618.0,365.9" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><rect x="395" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="435" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="475" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="515" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="555" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><rect x="595" y="410" width="40" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><path d="M392 445h250" stroke="#7c2d12" stroke-width="4"/><g class="dl"><path d="M480 325L700 320" class="dl-l"/><circle cx="480" cy="325" r="2.6" class="dl-d"/><text x="705" y="325" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">خلايا مظلية (نواة أو نواتان)</text></g>', "tbl": '<text x="500" y="530" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">الحرشفي: التجويف الفمي والمريء ← الحماية (قد يكون متقرنًا كبشرة الجلد)</text><text x="500" y="560" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">المكعبي: قنوات الغدد العرقية والنبيبات المنوية ← الحماية والإفراز</text><text x="500" y="590" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">العمودي: بطانة الإحليل ← الحماية</text><text x="500" y="620" text-anchor="middle" style="direction:rtl;font-size:13.5px" class="dl-t">المتحول: المثانة والحالب وحوض الكلية ← الحماية والتمدد والانكماش</text>' }, "steps": [{ "t": "**المطبق** أكثر من صف من الخلايا، في المناطق **المعرضة للاحتكاك**، ويُصنّف **تبعًا لشكل خلايا الطبقة السطحية**. **الحرشفي**: القاعدية عمودية أو مكعبة، الوسطى متعددة السطوح، السطحية **مسطحة حرشفية** (قد تكون **متقرنة** كبشرة الجلد).", "on": ["sq"] }, { "t": "**المطبق المكعبي**: الطبقة السطحية **مكعبة**؛ يبطن **قنوات الغدد العرقية والنبيبات المنوية**؛ **الحماية والإفراز**.", "on": ["cu"] }, { "t": "**المطبق العمودي**: السطحية **عمودية**، والمتوسطة والقاعدية متعددة السطوح وأصغر؛ في **بطانة الإحليل**؛ **الحماية**.", "on": ["co"] }, { "t": "**المتحول**: السطحية **كبيرة مظلية** بنواة أو نواتين، المتوسطة متعددة السطوح، القاعدية مكعبة؛ يغيّر شكله فيناسب الأعضاء القابلة **للتمدد والانكماش**: **المثانة والحالب وحوض الكلية**.", "on": ["tr"] }, { "t": "ملخص المواقع والوظائف (جدول 2-5).", "on": ["tbl"] }] };
   DIA.b5conn = { "t": "النسيج الضام الهللي: الخلايا والألياف", "vb": [1e3, 500], "base": '<rect x="230" y="40" width="540" height="420" rx="20" fill="#fffbeb"/>', "parts": { "wf": '<path d="M250 90C505 50 505 190 760 150" stroke="#f1f5f9" stroke-width="10" fill="none"/><path d="M250 90C505 50 505 190 760 150" stroke="#94a3b8" stroke-width="1.5" fill="none"/><path d="M260 300C505 260 505 300 750 260" stroke="#f1f5f9" stroke-width="10" fill="none"/><path d="M260 300C505 260 505 300 750 260" stroke="#94a3b8" stroke-width="1.5" fill="none"/><path d="M280 420C510 380 510 420 740 380" stroke="#f1f5f9" stroke-width="10" fill="none"/><path d="M280 420C510 380 510 420 740 380" stroke="#94a3b8" stroke-width="1.5" fill="none"/><g class="dl"><path d="M500 120L800 80" class="dl-l"/><circle cx="500" cy="120" r="2.6" class="dl-d"/><text x="805" y="85" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">ألياف بيض (مغراوية)</text></g>', "yf": '<path d="M300 60Q400 260 420 460" stroke="#eab308" stroke-width="2.5" fill="none"/><path d="M600 60Q600 260 520 460" stroke="#eab308" stroke-width="2.5" fill="none"/><path d="M700 200Q560 210 340 220" stroke="#eab308" stroke-width="2.5" fill="none"/><g class="dl"><path d="M560 140L800 150" class="dl-l"/><circle cx="560" cy="140" r="2.6" class="dl-d"/><text x="805" y="155" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">ألياف صفر (مرنة)</text></g>', "fib": '<path d="M330 200c20-20 60-10 80 0s50 10 60 0" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><ellipse cx="400" cy="200" rx="18" ry="9" fill="#7c3aed"/><g class="dl"><path d="M330 200L200 170" class="dl-l"/><circle cx="330" cy="200" r="2.6" class="dl-d"/><text x="195" y="175" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">أرومة ليفية</text></g>', "mac": '<path d="M620 300c20-20 50-10 50 10s20 30-10 40-60 0-50-20 0-20 10-30z" fill="#fecdd3" stroke="#be123c" stroke-width="2"/><circle cx="640" cy="320" r="8" fill="#7c3aed"/><g class="dl"><path d="M670 320L800 330" class="dl-l"/><circle cx="670" cy="320" r="2.6" class="dl-d"/><text x="805" y="335" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">بلعم كبير</text></g>', "adi": '<circle cx="360" cy="360" r="38" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/><circle cx="360" cy="360" r="31" fill="#fde68a"/><ellipse cx="333" cy="350" rx="5" ry="9" fill="#7c3aed"/><g class="dl"><path d="M360 380L200 420" class="dl-l"/><circle cx="360" cy="380" r="2.6" class="dl-d"/><text x="195" y="425" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">خلية دهنية</text></g>', "mast": '<circle cx="520" cy="250" r="26" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/><circle cx="508.4" cy="252.2" r="2" fill="#6d28d9"/><circle cx="514.9" cy="266.1" r="2" fill="#6d28d9"/><circle cx="526" cy="245.1" r="2" fill="#6d28d9"/><circle cx="504.9" cy="262.8" r="2" fill="#6d28d9"/><circle cx="522" cy="260.6" r="2" fill="#6d28d9"/><circle cx="505.4" cy="243.7" r="2" fill="#6d28d9"/><circle cx="510.3" cy="241.4" r="2" fill="#6d28d9"/><circle cx="524.3" cy="238.1" r="2" fill="#6d28d9"/><circle cx="516.1" cy="248.3" r="2" fill="#6d28d9"/><circle cx="514" cy="254" r="2" fill="#6d28d9"/><circle cx="502.7" cy="249.5" r="2" fill="#6d28d9"/><circle cx="509.5" cy="236.6" r="2" fill="#6d28d9"/><circle cx="506.1" cy="245.3" r="2" fill="#6d28d9"/><circle cx="505.9" cy="256.1" r="2" fill="#6d28d9"/><circle cx="516.6" cy="261.2" r="2" fill="#6d28d9"/><circle cx="510.1" cy="249.4" r="2" fill="#6d28d9"/><circle cx="510.6" cy="256.9" r="2" fill="#6d28d9"/><circle cx="506.3" cy="253.5" r="2" fill="#6d28d9"/><circle cx="529.5" cy="260.5" r="2" fill="#6d28d9"/><circle cx="516.3" cy="265.3" r="2" fill="#6d28d9"/><circle cx="511.8" cy="235.7" r="2" fill="#6d28d9"/><circle cx="502.6" cy="251.1" r="2" fill="#6d28d9"/><circle cx="512" cy="246" r="6" fill="#4c1d95"/><g class="dl"><path d="M520 250L800 250" class="dl-l"/><circle cx="520" cy="250" r="2.6" class="dl-d"/><text x="805" y="255" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">خلية بدينة (هستامين وهيبارين)</text></g>', "pla": '<circle cx="470" cy="400" r="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><circle cx="478" cy="398" r="9" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><circle cx="483.0" cy="398.0" r="1.6" fill="#1e3a8a"/><circle cx="480.5" cy="402.3" r="1.6" fill="#1e3a8a"/><circle cx="475.5" cy="402.3" r="1.6" fill="#1e3a8a"/><circle cx="473.0" cy="398.0" r="1.6" fill="#1e3a8a"/><circle cx="475.5" cy="393.7" r="1.6" fill="#1e3a8a"/><circle cx="480.5" cy="393.7" r="1.6" fill="#1e3a8a"/><g class="dl"><path d="M470 410L200 470" class="dl-l"/><circle cx="470" cy="410" r="2.6" class="dl-d"/><text x="195" y="475" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">خلية بلازمية (وجه الساعة)</text></g>', "mat": '<g class="dl"><path d="M640 420L800 440" class="dl-l"/><circle cx="640" cy="420" r="2.6" class="dl-d"/><text x="805" y="445" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">المادة بين الخلوية (القالب)</text></g>' }, "steps": [{ "t": "النسيج الضام **يربط أجزاء الجسم ويسندها**، ويتكون من **خلايا + ألياف + مادة بين خلوية (القالب)**. **الألياف البيض (المغراوية)**: بيض في الطراوة، **حزم**، تقاوم **السحب**.", "on": ["wf"] }, { "t": "**الألياف الصفر (المرنة)**: صفر في الطراوة، **مفردة لا تشكل حزمًا ومتفرعة**، مرنة سهلة التمدد لكن أقل قوة. (والثالثة **الشبكية** في العقد اللمفاوية).", "on": ["yf"] }, { "t": "**الأرومة الليفية**: أكثر الخلايا شيوعًا، كبيرة ببروزات طويلة متفرعة، **مغزلية** جانبيًا، نواة بيضوية كبيرة — **تكوّن جميع أنواع الألياف**.", "on": ["fib"] }, { "t": "**البلعم الكبير**: خلية **أميبية** ببروزات قصيرة ونواة غير مركزية — **تلتهم الأجسام الغريبة** (وظيفة دفاعية).", "on": ["mac"] }, { "t": "**الخلية الدهنية**: كروية فيها **قطيرة دهنية كبيرة** والنواة **مسطحة جانبية** — خزن الدهون لتوليد الطاقة والحماية من فقدان الحرارة.", "on": ["adi"] }, { "t": "**الخلية البدينة**: كروية كبيرة سايتوبلازمها **محبب** ونواتها صغيرة لامركزية — تحوي **الهستامين** (يقلّص العضلات الملساء في القصيبات الرئوية ويوسّع الشعيرات) و**الهيبارين** (يمنع تخثر الدم).", "on": ["mast"] }, { "t": "**الخلية البلازمية**: صغيرة، كروماتينها **مرتب شعاعيًا كوجه الساعة أو عجلة العربة** — تكوّن **الأجسام المضادة**.", "on": ["pla"] }, { "t": "**المادة بين الخلوية**: شفافة متجانسة بلا شكل معين، قوامها **سائل أو نصف سائل أو جيلاتيني أو صلب** تملأ الفراغ بين الخلايا والألياف.", "on": ["mat"] }] };
   DIA.b5bone = { "t": "العظم المصمت وجهاز هافرس", "vb": [1e3, 500], "base": "", "parts": { "per": '<rect x="140" y="60" width="720" height="380" rx="30" fill="#fafaf9" stroke="#78716c" stroke-width="3"/><path d="M150 80V420" stroke="#a8a29e" stroke-width="2"/><path d="M158 80V420" stroke="#a8a29e" stroke-width="2"/><path d="M166 80V420" stroke="#a8a29e" stroke-width="2"/><g class="dl"><path d="M160 250L120 470" class="dl-l"/><circle cx="160" cy="250" r="2.6" class="dl-d"/><text x="115" y="475" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">صفائح محيطية</text></g>', "hav": '<circle cx="360" cy="190" r="60" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="360" cy="190" r="48" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="360" cy="190" r="36" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="360" cy="190" r="24" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="360" cy="190" r="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><circle cx="600" cy="190" r="60" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="600" cy="190" r="48" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="600" cy="190" r="36" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="600" cy="190" r="24" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="600" cy="190" r="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><circle cx="480" cy="330" r="60" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="480" cy="330" r="48" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="480" cy="330" r="36" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="480" cy="330" r="24" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="480" cy="330" r="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><circle cx="720" cy="330" r="60" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="720" cy="330" r="48" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="720" cy="330" r="36" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="720" cy="330" r="24" fill="none" stroke="#a8a29e" stroke-width="2.4"/><circle cx="720" cy="330" r="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><g class="dl"><path d="M360 190L250 30" class="dl-l"/><circle cx="360" cy="190" r="2.6" class="dl-d"/><text x="245" y="35" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">قناة هافرس (أوعية وأعصاب)</text></g><g class="dl"><path d="M300 190L200 110" class="dl-l"/><circle cx="300" cy="190" r="2.6" class="dl-d"/><text x="195" y="115" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">صفائح متحدة المركز</text></g>', "ost": '<ellipse cx="402.0" cy="190.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(90 402.0 190.0)"/><ellipse cx="381.0" cy="226.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(150 381.0 226.4)"/><ellipse cx="339.0" cy="226.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(210 339.0 226.4)"/><ellipse cx="318.0" cy="190.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(270 318.0 190.0)"/><ellipse cx="339.0" cy="153.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(330 339.0 153.6)"/><ellipse cx="381.0" cy="153.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(390 381.0 153.6)"/><ellipse cx="642.0" cy="190.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(90 642.0 190.0)"/><ellipse cx="621.0" cy="226.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(150 621.0 226.4)"/><ellipse cx="579.0" cy="226.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(210 579.0 226.4)"/><ellipse cx="558.0" cy="190.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(270 558.0 190.0)"/><ellipse cx="579.0" cy="153.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(330 579.0 153.6)"/><ellipse cx="621.0" cy="153.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(390 621.0 153.6)"/><ellipse cx="522.0" cy="330.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(90 522.0 330.0)"/><ellipse cx="501.0" cy="366.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(150 501.0 366.4)"/><ellipse cx="459.0" cy="366.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(210 459.0 366.4)"/><ellipse cx="438.0" cy="330.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(270 438.0 330.0)"/><ellipse cx="459.0" cy="293.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(330 459.0 293.6)"/><ellipse cx="501.0" cy="293.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(390 501.0 293.6)"/><ellipse cx="762.0" cy="330.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(90 762.0 330.0)"/><ellipse cx="741.0" cy="366.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(150 741.0 366.4)"/><ellipse cx="699.0" cy="366.4" rx="6" ry="3.5" fill="#57534e" transform="rotate(210 699.0 366.4)"/><ellipse cx="678.0" cy="330.0" rx="6" ry="3.5" fill="#57534e" transform="rotate(270 678.0 330.0)"/><ellipse cx="699.0" cy="293.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(330 699.0 293.6)"/><ellipse cx="741.0" cy="293.6" rx="6" ry="3.5" fill="#57534e" transform="rotate(390 741.0 293.6)"/><g class="dl"><path d="M642 190L800 40" class="dl-l"/><circle cx="642" cy="190" r="2.6" class="dl-d"/><text x="805" y="45" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">خلايا عظمية في محافظ</text></g>', "volk": '<path d="M372 190H588M490 205V318" stroke="#b91c1c" stroke-width="5"/><g class="dl"><path d="M520 190L800 120" class="dl-l"/><circle cx="520" cy="190" r="2.6" class="dl-d"/><text x="805" y="125" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">قناة فولكمان (مستعرضة)</text></g>', "inter": '<g class="dl"><path d="M480 250L800 250" class="dl-l"/><circle cx="480" cy="250" r="2.6" class="dl-d"/><text x="805" y="255" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">صفائح بينية</text></g>' }, "steps": [{ "t": "العظم أصلب من الغضروف لاحتواء مادته بين الخلوية **أملاح الكالسيوم** (فوسفات وكاربونات) + ألياف بيض. المادة البينية بشكل **صفائح**: منها **صفائح محيطية** توازي السطحين الخارجي والداخلي.", "on": ["per"] }, { "t": "وصفائح **متحدة المركز** تحيط بـ**قناة هافرس** التي تمر فيها **الأوعية الدموية والأعصاب**؛ معًا تشكّل **جهاز هافرس**.", "on": ["hav"] }, { "t": "**الخلايا العظمية (Osteocytes)** داخل **محافظ** بين الصفائح.", "on": ["ost"] }, { "t": "ترتبط قنوات هافرس ببعضها بقنوات مستعرضة = **قنوات فولكمان**.", "on": ["volk"] }, { "t": "و**صفائح بينية** تملأ المسافات بين أجهزة هافرس. ✔ أما **العظم الإسفنجي** فصفائحه **غير مرتبة** بشكل عوارض تحصر فراغات يشغلها **نقي العظم**.", "on": ["inter"] }] };
@@ -11990,6 +11990,370 @@ direction:rtl;font-size:13.5px" class="dl-t">المكعبي: نبيبات الك
     }).observe(document.documentElement, { childList: true, subtree: true });
     addEventListener("hashchange", stop);
     window.__stt = () => $$(".mic-b").length;
+  })();
+  (() => {
+    const X = {
+      1: ["أهلًا بكِ يا @، #سعيد|سعيدة# بعودتكِ اليوم.", "أهلًا بكَ يا @، #سعيد|سعيدة# بعودتكَ اليوم."],
+      2: ["مرحبًا يا @، خطوة صغيرة اليوم تقرّبكِ من هدفكِ.", "مرحبًا يا @، خطوة صغيرة اليوم تقرّبكَ من هدفكَ."],
+      3: ["نوّرتِ منصتكِ يا @، من أين نبدأ؟", "نوّرتَ منصتكَ يا @، من أين نبدأ؟"],
+      4: ["حضوركِ اليوم يا @ دليل على جدّكِ.", "حضوركَ اليوم يا @ دليل على جدّكَ."],
+      5: ["بسم الله نبدأ يا @، وبالتوفيق في درس اليوم.", "بسم الله نبدأ يا @، وبالتوفيق في درس اليوم."],
+      7: ["اشتقنا إليكِ يا @، هيّا نكمل من حيث توقّفنا.", "اشتقنا إليكَ يا @، هيّا نكمل من حيث توقّفنا."],
+      8: ["قراءتكِ المتأنّية يا @ تصنع الفرق.", "قراءتكَ المتأنّية يا @ تصنع الفرق."],
+      9: ["أحسنتِ يا @، واصلي بالهمّة نفسها.", "أحسنتَ يا @، واصِل بالهمّة نفسها."],
+      10: ["تركيزكِ جميل يا @، أنتِ على الطريق الصحيح.", "تركيزكَ جميل يا @، أنتَ على الطريق الصحيح."],
+      11: ["إن صعبت عليكِ فقرة يا @ فأعيديها بهدوء، فالفهم يأتي بالتكرار.", "إن صعبت عليكَ فقرة يا @ فأعِدها بهدوء، فالفهم يأتي بالتكرار."],
+      13: ["كل صفحة تقرئينها يا @ رصيد لكِ يوم الامتحان.", "كل صفحة تقرؤها يا @ رصيد لكَ يوم الامتحان."],
+      14: ["لخّصي ما فهمتِه بكلماتكِ يا @، وسترين كم تعلّمتِ.", "لخّص ما فهمتَه بكلماتكَ يا @، وسترى كم تعلّمتَ."],
+      15: ["مبارك يا @، أكملتِ الدرس!", "مبارك يا @، أكملتَ الدرس!"],
+      16: ["درس آخر أُنجز يا @، أنا #فخور|فخورة# بكِ.", "درس آخر أُنجز يا @، أنا #فخور|فخورة# بكَ."],
+      17: ["عمل متقن يا @، استريحي قليلًا ثم أكملي.", "عمل متقن يا @، استرح قليلًا ثم أكمِل."],
+      18: ["ما أجمل الإنجاز يا @! سجّلي هذا اليوم في أيام نجاحكِ.", "ما أجمل الإنجاز يا @! سجّل هذا اليوم في أيام نجاحكَ."],
+      19: ["خطوة بخطوة يا @ تقتربين من إتمام المنهج.", "خطوة بخطوة يا @ تقترب من إتمام المنهج."],
+      20: ["اجتهادكِ يثمر يا @، والدرس القادم بانتظاركِ.", "اجتهادكَ يثمر يا @، والدرس القادم بانتظاركَ."],
+      21: ["أحسنتِ يا @، إجابة دقيقة.", "أحسنتَ يا @، إجابة دقيقة."],
+      22: ["ممتازة يا @!", "ممتاز يا @!"],
+      23: ["فهمكِ عميق يا @.", "فهمكَ عميق يا @."],
+      24: ["إجابة تدلّ على مذاكرة جادّة يا @.", "إجابة تدلّ على مذاكرة جادّة يا @."],
+      25: ["رائع يا @، زادكِ الله علمًا.", "رائع يا @، زادكَ الله علمًا."],
+      26: ["بارك الله فيكِ يا @.", "بارك الله فيكَ يا @."],
+      27: ["ثلاث إجابات صحيحة متتالية يا @، ما شاء الله!", "ثلاث إجابات صحيحة متتالية يا @، ما شاء الله!"],
+      28: ["لا بأس يا @، من الخطأ نتعلّم.", "لا بأس يا @، من الخطأ نتعلّم."],
+      29: ["اقرئي السؤال مرة ثانية يا @، أثق بأنكِ ستصلين.", "اقرأ السؤال مرة ثانية يا @، أثق بأنكَ ستصل."],
+      30: ["محاولتكِ محلّ تقدير يا @، راجعي الفكرة ثم أعيدي.", "محاولتكَ محلّ تقدير يا @، راجِع الفكرة ثم أعِد."],
+      31: ["هذا السؤال صعب على كثيرين يا @، فلا تيأسي.", "هذا السؤال صعب على كثيرين يا @، فلا تيأس."],
+      32: ["حفظتُ لكِ السؤال في المراجعة الذكية يا @، وستتقنينه.", "حفظتُ لكَ السؤال في المراجعة الذكية يا @، وستتقنه."],
+      33: ["الخطأ اليوم يا @ خير من الخطأ يوم الامتحان.", "الخطأ اليوم يا @ خير من الخطأ يوم الامتحان."],
+      34: ["توكّلي على الله يا @ وابدئي بهدوء.", "توكّل على الله يا @ وابدأ بهدوء."],
+      35: ["أنتِ مستعدّة يا @، ثقي بنفسكِ.", "أنتَ مستعدّ يا @، ثِق بنفسكَ."],
+      36: ["خذي نفسًا عميقًا يا @، واقرئي كل سؤال جيدًا.", "خذ نفسًا عميقًا يا @، واقرأ كل سؤال جيدًا.", "خذي نَفَسًا عميقًا يا @، واقرئي كل سؤال جيدًا.", "خذ نَفَسًا عميقًا يا @، واقرأ كل سؤال جيدًا."],
+      37: ["ابدئي بما تعرفينه يا @، ثم عودي إلى الأصعب.", "ابدأ بما تعرفه يا @، ثم عُد إلى الأصعب."],
+      38: ["وفّقكِ الله يا @ وسدّد خطاكِ.", "وفّقكَ الله يا @ وسدّد خطاكَ."],
+      39: ["أنتِ تتقدّمين جيدًا يا @، واصلي بهدوء.", "أنتَ تتقدّم جيدًا يا @، واصِل بهدوء."],
+      40: ["وصلتِ إلى نصف الامتحان يا @، أحسنتِ.", "وصلتَ إلى نصف الامتحان يا @، أحسنتَ."],
+      41: ["لا تستعجلي يا @، ما زال في الوقت متّسع.", "لا تستعجل يا @، ما زال في الوقت متّسع."],
+      42: ["إن توقّفتِ عند سؤال يا @ فانتقلي إلى غيره ثم عودي.", "إن توقّفتَ عند سؤال يا @ فانتقِل إلى غيره ثم عُد."],
+      43: ["بقي القليل يا @، حافظي على تركيزكِ.", "بقي القليل يا @، حافِظ على تركيزكَ."],
+      44: ["راجعي إجاباتكِ يا @ قبل التسليم.", "راجِع إجاباتكَ يا @ قبل التسليم."],
+      45: ["نتيجة مشرّفة يا @، هذا ثمر تعبكِ.", "نتيجة مشرّفة يا @، هذا ثمر تعبكَ."],
+      46: ["تفوّق مستحقّ يا @، حافظي عليه.", "تفوّق مستحقّ يا @، حافِظ عليه."],
+      47: ["تقدّمتِ على نتيجتكِ السابقة يا @، أحسنتِ!", "تقدّمتَ على نتيجتكَ السابقة يا @، أحسنتَ!"],
+      48: ["نتيجة جيدة يا @، وبمراجعة قصيرة تصير ممتازة.", "نتيجة جيدة يا @، وبمراجعة قصيرة تصير ممتازة."],
+      49: ["لا تحزني يا @، هذه بداية وليست النهاية.", "لا تحزن يا @، هذه بداية وليست النهاية."],
+      50: ["عرفنا الآن مواضع المراجعة يا @، لنبدأ بها معًا.", "عرفنا الآن مواضع المراجعة يا @، لنبدأ بها معًا."],
+      51: ["ثلاثة أيام متتالية يا @، همّتكِ عالية!", "ثلاثة أيام متتالية يا @، همّتكَ عالية!"],
+      52: ["أسبوع كامل من المثابرة يا @، ما شاء الله.", "أسبوع كامل من المثابرة يا @، ما شاء الله."],
+      53: ["درستِ طويلًا يا @، اشربي ماءً وأريحي عينيكِ قليلًا.", "درستَ طويلًا يا @، اشرب ماءً وأرِح عينيكَ قليلًا."],
+      54: ["تأخّر الوقت يا @، نامي جيدًا فالراحة تثبّت الحفظ.", "تأخّر الوقت يا @، نَم جيدًا فالراحة تثبّت الحفظ."],
+      55: ["أحسنتِ اليوم يا @، نلتقي غدًا بإذن الله.", "أحسنتَ اليوم يا @، نلتقي غدًا بإذن الله."],
+      56: ["يا @، قال أمير المؤمنين (ع): «قيمةُ كلِّ امرئٍ ما يُحسنه».", 0, "يا @، قال أمير المؤمنين عليه السلام: قيمةُ كلِّ امرئٍ ما يُحسِنُه."],
+      57: ["يا @، من جدّ وجد، ومن زرع حصد.", 0, "يا @، مَن جَدَّ وَجَد، ومَن زَرَعَ حَصَد."],
+      58: ["﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾، ردّديها معي يا @.", "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾، ردّدها معي يا @.", "وَقُلْ رَبِّ زِدْنِي عِلْمًا، ردّديها معي يا @.", "وَقُلْ رَبِّ زِدْنِي عِلْمًا، ردّدها معي يا @."],
+      59: ["أسأل الله لكِ التوفيق والنجاح يا @.", "أسأل الله لكَ التوفيق والنجاح يا @."],
+      60: ["والداكِ ومدرّساتكِ يفخرون بكِ يا @.", "والداكَ ومدرّسوكَ يفخرون بكَ يا @."],
+      61: ["متميّزة دائمًا يا @.", "متميّز دائمًا يا @."],
+      62: ["المهذّبة @.", "المهذّب @."],
+      63: ["الخلوقة @.", "الخلوق @."],
+      64: ["الذكيّة @.", "الذكيّ @."],
+      65: ["تذكّري قراءة سورة الفاتحة لأمّ البنين (عليها السلام) لتسهيل الأمور.", "تذكّر قراءة سورة الفاتحة لأمّ البنين (عليها السلام) لتسهيل الأمور."],
+      66: ["توكّلي على الله في كل أموركِ.", "توكّل على الله في كل أموركَ."]
+    };
+    const G = { hi: [1, 2, 3, 4, 5, 61, 62, 63], read: [8, 9, 10, 11, 13, 14, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], any: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], ls: [15, 16, 17, 18, 19, 20], ok: [21, 22, 23, 24, 25, 26, 61, 64], no: [28, 29, 30, 31, 32, 33], pre: [34, 35, 36, 37, 38, 65, 66], hiR: [45, 46], midR: [48], lowR: [49, 50] };
+    const hp = () => {
+      const h = document.querySelector(".helper");
+      return h && document.body.contains(h) ? h : null;
+    };
+    const FH = /رَحّالة|مِشكاة|وَمضة|نُوَيّة|ذُرَيْرة|زاوية|ضاد/;
+    const CMP = /^(عبد|عبدة|زين|نور|ضياء|علاء|بهاء|شمس|بدر|صلاح|عز|عزّ|سيف|تقي|محيي|محي|نجم|فخر|جمال|كمال|حسام|شرف|روح|بنت|أم|ام|أبو|ابو|آية|اية|أمة|عماد|ناصر|نصر|سعد|هبة|فاطمة|قمر|صدر|خير|زهرة|حب|ست|سيد|جعفر|حيدر)$/;
+    const nm = () => {
+      const w = String((prof() || {}).name || "").trim().split(/\s+/);
+      return w[1] && CMP.test(w[0]) && /^(ال|الله)/.test(w[1]) ? w[0] + " " + w[1] : w[0] || "";
+    };
+    const fill = (t, name) => t.replace(/#([^|#]+)\|([^#]+)#/g, (m, a, b) => FH.test(($(".hp-name", hp() || document) || {}).textContent || "") ? b : a).replace(/@/g, () => name);
+    const txtOf = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && x[1] ? x[1] : x[0], name);
+    };
+    const sayOf = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && (x[3] || x[1]) ? x[3] || x[1] : x[2] || x[0], name);
+    };
+    const pickOf = (a) => {
+      const u = LS.get("chU", []) || [];
+      const f = a.filter((k2) => !u.includes(k2));
+      const k = f.length ? f[Math.random() * f.length | 0] : a.slice().sort((x, y) => u.indexOf(y) - u.indexOf(x))[0];
+      LS.set("chU", [k, ...u.filter((x) => x !== k)].slice(0, 40));
+      return k;
+    };
+    const micOn = () => !!document.querySelector(".mic-b.on,#i1mc.on,.stt-live");
+    const busy = () => {
+      try {
+        return speechSynthesis.speaking || speechSynthesis.pending;
+      } catch (e) {
+        return false;
+      }
+    };
+    const act = () => {
+      const a = navigator.userActivation;
+      return a ? a.hasBeenActive : touched;
+    };
+    window.__bubFit = (h) => {
+      const b = $(".bub", h);
+      if (!b) return;
+      b.style.translate = "";
+      const r = h.getBoundingClientRect(), W = document.documentElement.clientWidth, w = b.offsetWidth, l = r.left + b.offsetLeft, d = l < 8 ? 8 - l : l + w > W - 8 ? W - 8 - l - w : 0;
+      if (d) b.style.translate = d + "px 0";
+      if (r.top - b.offsetHeight < 8 && innerHeight - r.bottom > b.offsetHeight) h.classList.add("downb");
+    };
+    let rAt = 0, touched = false, pend = null, last = 0, lastV = 0, tmV = 0;
+    const voice = (t) => {
+      try {
+        if (MUTE || !window.speechSynthesis || busy() || micOn() || !act()) return false;
+        loadVO();
+        if (!VOS.length && speechSynthesis.getVoices().length) return false;
+        speakRaw(t);
+        window.__chSp = 1;
+        lastV = Date.now();
+        const t02 = lastV;
+        clearInterval(tmV);
+        tmV = setInterval(() => {
+          if (Date.now() - t02 > 400 && !busy()) {
+            window.__chSp = 0;
+            clearInterval(tmV);
+          }
+        }, 250);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+    const hushMe = () => {
+      if (window.__chSp) {
+        window.__chSp = 0;
+        hush();
+      }
+    };
+    const LOG = [];
+    function say(k, v = true) {
+      if (!hp() || !window.__talk || !prof()) return false;
+      const name = nm();
+      if (!name) return false;
+      const t = txtOf(k, name);
+      last = Date.now();
+      window.__talk("<span data-nog>".concat(esc(t), "</span>"), Math.max(6500, t.length * 130));
+      const H2 = hp();
+      H2.classList.remove("hey");
+      void H2.offsetWidth;
+      H2.classList.add("hey");
+      if (Date.now() - rAt > 1500) {
+        tone(784, 0.16, "sine", 0.05);
+        tone(1175, 0.28, "sine", 0.045, 0.13);
+      }
+      const s = v ? voice(sayOf(k, name)) : false;
+      LOG.push([k, t, s, CUR]);
+      return true;
+    }
+    const from = (g, v) => say(pickOf(g), v);
+    const tc = () => (prof() || {}).role === "tc";
+    const flt = (a) => tc() ? a.filter((k) => k !== 60) : a;
+    const d0 = P && P.streak && P.streak.d || "", back2 = !!(prof() && ((P.hist || []).length || P.xp > 0 || d0 && d0 !== today() || LS.get("chIn", 0)));
+    window.__chBack = back2;
+    const away = (() => {
+      const m = d0.split("-").map(Number);
+      if (m.length < 3 || !m[0]) return 0;
+      const a = new Date(m[0], m[1] - 1, m[2]), b = /* @__PURE__ */ new Date();
+      b.setHours(0, 0, 0, 0);
+      return Math.round((b - a) / 864e5);
+    })();
+    let greeted = 0, gAt = 0;
+    const t0 = Date.now();
+    const greet = () => {
+      greeted = 1;
+      LS.set("chIn", 1);
+      gAt = Date.now();
+      const k = back2 && away >= 4 ? 7 : pickOf(back2 ? G.hi : G.hi.filter((x) => x !== 1));
+      if (!act()) pend = k;
+      say(k);
+    };
+    const first = (e) => {
+      touched = true;
+      removeEventListener("click", first, true);
+      const s = e.target && e.target.closest && e.target.closest("[data-say],.mic-b,#i1mc,.helper,#snd");
+      try {
+        if (!s && window.speechSynthesis && !busy() && !MUTE) {
+          const u = new SpeechSynthesisUtterance(" ");
+          u.volume = 0;
+          speechSynthesis.speak(u);
+        }
+      } catch (x) {
+      }
+      if (pend != null) {
+        const k = pend;
+        pend = null;
+        if (!s) setTimeout(() => {
+          if (!inEx() && !busy()) say(k);
+        }, 900);
+      }
+    };
+    addEventListener("click", first, true);
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest && e.target.closest(".mic-b,#i1mc")) hushMe();
+    }, true);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("#snd") && MUTE) hushMe();
+    });
+    let alive = Date.now();
+    ["pointerdown", "keydown", "scroll", "touchmove"].forEach((x) => addEventListener(x, () => {
+      alive = Date.now();
+    }, { passive: true, capture: true }));
+    const nOf = (t) => +String(t || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[^\d.]/g, "") || 0;
+    const nDone = () => LESSONS.filter(lessonDone).length;
+    const hKey = () => {
+      const h = (P.hist || [])[0];
+      return h ? h.d + h.k : "";
+    };
+    let hk = hKey(), dn = nDone(), run = 0, resAt = 0;
+    const wOf = () => Object.values(P.hard || {}).reduce((a, h) => a + (h.w || 0), 0);
+    const result = (p, prev) => {
+      resAt = Date.now();
+      setTimeout(() => {
+        if (prev != null && p > prev) say(47);
+        else from(p >= 85 ? G.hiR : p >= 50 ? G.midR : G.lowR);
+      }, 1500);
+    };
+    const check = () => {
+      const d = nDone(), h = hKey();
+      let r = false;
+      if (d > dn) {
+        r = true;
+        resAt = Date.now();
+        setTimeout(() => from(d >= LESSONS.length ? G.ls.filter((k) => k !== 19 && k !== 20) : d === 1 ? G.ls.filter((k) => k !== 16) : G.ls), 1900);
+      } else if (h && h !== hk) {
+        r = true;
+        const x = P.hist[0], o = P.hist.slice(1).find((y) => y.k === x.k);
+        result(x.p, o ? o.p : null);
+      }
+      dn = d;
+      hk = h;
+      return r;
+    };
+    const inEx = () => (CUR === "exam" || CUR === "test") && !!$("#clk");
+    const OFFP = /^(welcome|accounts|teacher|results|exam|exampaper|links|guide|qbank)$/;
+    let wAt = wOf();
+    window.__cheer = (ok) => {
+      if (CUR === "teams" || !prof()) return false;
+      const pre = wAt;
+      rAt = Date.now();
+      setTimeout(() => {
+        const w = wOf();
+        wAt = w;
+        if (check() || Date.now() - resAt < 2500 || OFFP.test(CUR) || inEx()) return;
+        const ts = $(".toast.on");
+        if (ts && /النسخ/.test(ts.textContent)) return;
+        if (CUR === "test" && $("#view .result")) {
+          const r = $("#view .result .ring text");
+          return r ? result(nOf(r.textContent), null) : 0;
+        }
+        const v = Date.now() - lastV > 2e4;
+        if (ok) {
+          run++;
+          if (run === 3) {
+            run = 0;
+            return say(27, Date.now() - lastV > 6e3);
+          }
+          return from(flt(G.ok), v);
+        }
+        run = 0;
+        from(G.no.filter((k) => k === 32 ? w > pre : k === 29 ? CUR !== "test" : true), v);
+      }, 70);
+      return true;
+    };
+    let ex = null;
+    const exTick = () => {
+      const c = $("#clk span:last-child") || $("#clk");
+      const [m, s] = String(c ? c.textContent : "").split(":").map(nOf);
+      const left = (m || 0) * 60 + (s || 0);
+      const e = $("#exc");
+      let a = 0, N = 0;
+      if (e) {
+        [a, N] = e.textContent.split("/").map(nOf);
+      } else {
+        N = $$(".qdots i").length;
+        a = $$(".qdots i.ans").length + ($(".opt.sel") ? 1 : 0);
+      }
+      const now = Date.now();
+      if (!ex) ex = { tot: left || 1, a, t: now, st: {}, at: now };
+      if (left > ex.tot) ex.tot = left;
+      if (a !== ex.a) {
+        ex.a = a;
+        ex.t = now;
+      }
+      if (!N) return;
+      const pr = a / N, wide = left / ex.tot >= Math.max(0.35, 1 - pr);
+      const z = pr < 0.5 ? 1 : pr < 0.85 ? 2 : 3;
+      if (ex.st[z] || now - ex.at < 25e3 || busy() || micOn() || document.querySelector(".ovl")) return;
+      let k = 0;
+      if (now - ex.t > 1e5 && pr < 1) k = 42;
+      else if (z === 1 && pr >= 0.2) k = pickOf(wide ? [39, 41] : [39]);
+      else if (z === 2) k = pr <= 0.62 ? 40 : pickOf(wide ? [39, 41] : [39]);
+      else if (z === 3) k = pr >= 1 ? 44 : 43;
+      if (k && say(k)) {
+        ex.st[z] = 1;
+        ex.at = now;
+      }
+    };
+    const BR2 = /^(dash|units|unit|lesson|sheet|sheets|atlas|glossary|infos|dias|dia|certs|trophies|hard|acts|labs|tests|exams)$/;
+    let once = {}, next = 0, preAt = 0, preH = "", h0 = "", hT = 0;
+    const quiet = () => document.hidden || !!document.querySelector(".ovl") || busy() || micOn();
+    setInterval(() => {
+      if (!prof() || OFFP.test(CUR) && CUR !== "exam") return;
+      const now = Date.now();
+      if (!greeted) {
+        if (now - t0 > (back2 ? 2e3 : 8e3) && !quiet() && !inEx()) greet();
+        return;
+      }
+      if (inEx()) {
+        exTick();
+        return;
+      }
+      ex = null;
+      check();
+      if (quiet() || now - last < 9e3 || now - resAt < 9e3) return;
+      if (location.hash !== h0) {
+        h0 = location.hash;
+        hT = now;
+      }
+      if ((CUR === "exam" || CUR === "test") && $("#st") && preH !== h0 && now - hT > 1200 && now - preAt > 6e4) {
+        preH = h0;
+        preAt = now;
+        return from(G.pre);
+      }
+      if (!BR2.test(CUR) || now - alive > 12e4) return;
+      const D = today(), sn = (P.streak || {}).n || 0;
+      if (now - gAt > 3e4 && now - last > 25e3 && (sn === 3 || sn === 7) && LS.get("chS", "") !== D) {
+        LS.set("chS", D);
+        return say(sn === 3 ? 51 : 52);
+      }
+      const mn = (now - t0) / 6e4, hr = (/* @__PURE__ */ new Date()).getHours();
+      if (!once.r && mn >= 45) {
+        once.r = 1;
+        return say(53);
+      }
+      if (!once.n && mn >= 10 && (hr >= 23 || hr < 4)) {
+        once.n = 1;
+        return say(54);
+      }
+      if (!once.b && mn >= 75) {
+        once.b = 1;
+        return say(55);
+      }
+      if (!next) next = gAt + 8e4;
+      if (now >= next && now - last > 45e3 && now - hT > (CUR === "lesson" ? 2e4 : 4e3)) {
+        next = now + 18e4 + Math.random() * 9e4;
+        from(flt(CUR === "lesson" ? G.read : G.any));
+      }
+    }, 1e3);
+    window.__ch = { X, G, LOG, say, txtOf, sayOf, nm, CMP };
   })();
   window.__booted = 1;
   window.__mem = (ch) => gMemPairs(ch);

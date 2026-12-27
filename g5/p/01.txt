@@ -1,4 +1,21 @@
-لتلكرام", e: "notify@telegram.org", b: "تم تسجيل الدخول إلى حسابك من جهاز جديد. إذا لم تكن أنت، افتح التطبيق مباشرة وأنهِ الجلسة من الإعدادات.", a: 0, w: "تنبيه أمني يطلب منك فتح التطبيق بنفسك ولا يطلب كلمة مرورك." },
+t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="f">rowspan للخلية الأولى<input type="range" min="0" max="').concat(st.r, '" value="').concat(st.rs, '" data-k="rs"><b>').concat(st.rs || "—", "</b></label></div></div></div>"));
+      $$("[data-k]", h).forEach((e) => e.oninput = e.onchange = () => {
+        const k = e.dataset.k;
+        st[k] = e.type === "range" ? +e.value : e.value.toUpperCase ? e.value.toUpperCase() : e.value;
+        if (st.cs > st.c) st.cs = st.c;
+        if (st.rs > st.r) st.rs = st.r;
+        draw();
+      });
+    };
+    draw();
+  };
+  LABS.phish = (h) => {
+    const M = shuffle([
+      { f: "مصرف الرافدين", e: "rafidain-bank-iq@gmail-support.com", b: 'عزيزي العميل، تم <span class="flag">إيقاف حسابك</span>! أرسل <span class="flag">رقم البطاقة وكلمة المرور</span> خلال <span class="flag">24 ساعة</span> عبر الرابط: <span class="flag ltr">http://rafldain-bank.xyz</span>', a: 1, w: "اسم نطاق مزيف، طلب معلومات سرية، تهديد وضغط بالوقت." },
+      { f: "إدارة المدرسة", e: "school@edu.iq", b: "نذكّركم بأن الامتحانات الشهرية تبدأ يوم الأحد القادم. نتمنى لكم التوفيق.", a: 0, w: "رسالة إعلامية لا تطلب أي معلومات سرية ولا روابط مشبوهة." },
+      { f: "فريق الجوائز", e: "winner@free-prize-now.top", b: '<span class="flag">مبروك!! ربحت ايفون</span> 🎁 اضغط هنا وادفع <span class="flag">رسوم الشحن ببطاقتك</span> للحصول عليه فورًا!', a: 1, w: "جائزة مفاجئة لم تشارك فيها، وطلب بيانات بطاقة مصرفية." },
+      { f: "المدير العام", e: "manager.office@outlook-mail.co", b: 'أنا <span class="flag">مديرك</span> وأحتاج <span class="flag">كلمة مرور حسابك في الشبكة</span> الآن لأمر عاجل، <span class="flag">لا تخبر أحدًا</span>.', a: 1, w: "هجوم مكان العمل: انتحال شخص أعلى مرتبة لكسب الثقة." },
+      { f: "تطبيق التلكرام", e: "notify@telegram.org", b: "تم تسجيل الدخول إلى حسابك من جهاز جديد. إذا لم تكن أنت، افتح التطبيق مباشرة وأنهِ الجلسة من الإعدادات.", a: 0, w: "تنبيه أمني يطلب منك فتح التطبيق بنفسك ولا يطلب كلمة مرورك." },
       { f: "الدعم الفني", e: "support@microsoft-security-alert.info", b: 'جهازك <span class="flag">مصاب بـ 37 فايروس</span>! <span class="flag">نزّل هذا الملف</span> <span class="flag ltr">cleaner.exe</span> فورًا لحماية بياناتك.', a: 1, w: "تخويف وطلب تنزيل ملف تنفيذي من مصدر غير موثوق." }
     ]);
     let i = 0, sc = 0;
@@ -16163,8 +16180,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     hp.title = GEN0 === "f" ? "انقري للنصيحة، واسحبيني إلى أي مكان" : "انقر للنصيحة، واسحبني إلى أي مكان";
     const place = (x, y) => {
@@ -16228,12 +16246,14 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 1500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? CHEER : ENC)[Math.random() * (ok ? CHEER : ENC).length | 0], 1800);
     };
     const so = S.ok, sb = S.bad;
@@ -16865,8 +16885,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     const place = (x, y) => {
       const w = hp.offsetWidth || 72, hh = hp.offsetHeight || 72;
@@ -16923,12 +16944,14 @@
       S.click();
       talk(TIPS(), 6500);
     };
-    setTimeout(() => talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
+    setTimeout(() => window.__chBack || talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 2500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? OK : NO)[Math.random() * (ok ? OK : NO).length | 0], 2200);
     };
     const so = S.ok, sb = S.bad;
@@ -20269,15 +20292,4 @@
         vb: [800, 600],
         base: "".concat(P2("M530 20V580M262 20V580", "none", "#cbd5e1", 1.6, 'stroke-dasharray="6 6"')).concat(T(664, 588, "هيكل الطرف الأمامي (الجناح)", "middle", 17, "#0f766e")).concat(T(396, 588, "هيكل الطرف الخلفي", "middle", 17, "#0f766e")).concat(T(132, 588, "حزام الحوض", "middle", 17, "#0f766e")),
         parts: {
-          gird: "".concat(P2("M700 440L560 478C552 482 554 490 564 490L704 462z", F, S2, 2.2)).concat(P2("M706 446L666 556C662 566 676 570 682 562L722 460z", F, S2, 2.4), '<circle cx="704" cy="452" r="12" fill="#e7e5e4" stroke="').concat(S2, '" stroke-width="2.4"/>').concat(L(706, 446, 744, 410, "حُق|الكتف", "T", 16)),
-          hum: "".concat(bone(700, 444, 590, 356, 17)).concat(L(644, 398, 592, 430, "العضد", "L")),
-          arm: "".concat(bone(590, 352, 694, 212, 12)).concat(bone(580, 338, 680, 200, 7)).concat(LM([[650, 270], [632, 264]], 712, 300, "عظام الساعد:|الزند والكعبرة", "B", 17)),
-          wrist: "".concat(E(690, 196, 11, 9, F, S2, 2.2)).concat(E(676, 186, 9, 8, F, S2, 2.2)).concat(bone(684, 184, 640, 96, 9)).concat(bone(694, 176, 656, 96, 5)).concat(L(692, 190, 744, 214, "الرسغ", "R", 16)).concat(L(668, 132, 734, 146, "المشط", "R", 16)),
-          dig: "".concat(bone(686, 166, 716, 120, 5)).concat(bone(642, 90, 618, 54, 7)).concat(bone(618, 54, 604, 24, 4.6)).concat(bone(656, 88, 662, 56, 4.6)).concat(L(712, 126, 744, 92, "إصبع ١", "R", 16)).concat(L(612, 40, 594, 70, "إصبع ٢", "L", 16)).concat(L(661, 62, 706, 36, "إصبع ٣", "R", 16)),
-          fem: "".concat(bone(330, 46, 424, 176, 16)).concat(L(378, 112, 442, 82, "الفخذ")),
-          leg: "".concat(bone(424, 180, 350, 356, 14)).concat(bone(410, 200, 370, 300, 4.6)).concat(LM([[392, 262], [391, 250]], 430, 292, "عظام الساق:|القصبة|والشظية", "R", 16)),
-          tars: "".concat(bone(348, 360, 400, 486, 12)).concat(L(372, 418, 322, 430, "العظم|الرسغي|المشطي", "L", 16)),
-          toe: "".concat(bone(402, 488, 494, 500, 6)).concat(bone(402, 488, 480, 524, 6)).concat(bone(402, 488, 452, 546, 6)).concat(bone(400, 488, 346, 508, 5)).concat([[494, 500, 1], [480, 524, 1], [452, 546, 1], [346, 508, -1]].map(([x, y, k]) => P2("M".concat(x, " ").concat(y, "q").concat(10 * k, " 0 ").concat(15 * k, " 8"), "none", "#1f2937", 4)).join("")).concat(LM([[462, 496], [454, 512]], 470, 446, "أصابع", "T", 17)),
-          ili: "".concat(P2(cr([[30, 216], [70, 176], [130, 170], [190, 152], [236, 160], [246, 196], [220, 226], [170, 232], [140, 252], [100, 244], [60, 238]], 1, 0.9), "#f5ead2", S2, 2.8)).concat(L(200, 184, 196, 110, "عظم الحرقفة", "T")),
-          isc: "".concat(P2(cr([[34, 222], [70, 238], [104, 246], [132, 256], [128, 282], [100, 306], [62, 320], [30, 306], [22, 262]], 1, 0.9), "#e9d8b4", S2, 2.8)).concat(E(84, 270, 13, 9, "#fffdf7", S2, 2)).concat(L(60, 292, 64, 400, "عظم الورك", "B")),
-          pub: "".concat(P2("M150 268C130 300 96 322 60 334C40 340 24 342 14 344", "none", S2, 11)).concat(P2("M150 268C130 300 96 322 60 334C40 340 24 342 14 344", "none", "#f5ead2", 6.4)).concat(L(118, 308, 184, 386, "عظم ال
+          gird: "".concat(P2("M700 440L560 478C552 482 554 490 564 490L704 462z", F, S2, 2.2)).concat(P2("M706 446L666 556C662 566 676 570 682 562L722 460z", F, S2, 2.4), '<circle cx="704" cy="452" r="12" fill="#e7e5e4" stroke="').concat(S2, '" stroke-width="2.4"/>').concat(L(706, 446, 744, 410, "حُق|الكتف", "

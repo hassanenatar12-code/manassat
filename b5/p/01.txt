@@ -1,4 +1,28 @@
- 'U', U: 'A', C: 'G', G: 'C' }, CMP = { A: 'T', T: 'A', C: 'G', G: 'C' };
+�لتتابع: <input class="gs-in" data-k="seq" dir="ltr" value="' + esc(st.seq) + '"></label>' + sel('mode', [['dna', 'سلسلة قالب DNA'], ['mrna', 'نسخة mRNA']], st.mode);
+      out = dnaSolve(st);
+    }
+    return { f: f, out: out };
+  };
+
+  var inverse = function (st) {
+    var G = BLOOD.genes, cand = [], ag = pairs(3), rg = pairs(2);
+    var okP = function (p, a, r) { return BLOOD.abo(p[0]) === a && BLOOD.rh(p[1]) === r; };
+    ag.forEach(function (fa) { rg.forEach(function (fr) { ag.forEach(function (ma) { rg.forEach(function (mr) {
+      var F = [fa, fr], M = [ma, mr]; if (!okP(F, st.fa, st.fr) || !okP(M, st.ma, st.mr)) return;
+      var R = cross(G, F, M, BLOOD.ph), w = R.cls.filter(function (c) { return okP(c.gt, st.ca, st.cr); }).reduce(function (a, c) { return a + c.w; }, 0);
+      if (w > 0) cand.push({ F: F, M: M, w: w });
+    }); }); }); });
+    var s = step(1, 'الفكرة', 'نجرّب كل الطرز الوراثية الممكنة للأبوين بحسب فصيلتيهما، ونُبقي التي يمكن أن تعطي الطفل المذكور.');
+    if (!cand.length) return s + step(2, 'النتيجة', '<b>لا يمكن</b> لهذين الأبوين إنجاب هذا الطفل.');
+    s += step(2, 'الطرز الممكنة للأبوين', '<div class="gs-scroll"><table class="gs-tab"><tr><th>الأب ♂</th><th>الأم ♀</th><th>احتمال هذا الطفل</th></tr>' + cand.map(function (c) { return '<tr><td>' + L(gk(G, c.F)) + '</td><td>' + L(gk(G, c.M)) + '</td><td>' + frac(c.w) + '</td></tr>'; }).join('') + '</table></div>');
+    var need = [];
+    if (st.ca === 'O') need.push('الطفل ' + L('ii') + ' فكل من الأبوين يحمل الأليل ' + L('i'));
+    if (st.cr === '−') need.push('الطفل ' + L('rhrh') + ' فكل من الأبوين يحمل الأليل ' + L('rh'));
+    if (need.length) s += step(3, 'الاستنتاج', need.join('؛ ') + '. ' + (cand.length === 1 ? 'إذن الطرازان محددان: الأب ' + L(gk(G, cand[0].F)) + ' والأم ' + L(gk(G, cand[0].M)) + '.' : ''));
+    return s;
+  };
+
+  var D2R = { T: 'A', A: 'U', C: 'G', G: 'C' }, R2A = { A: 'U', U: 'A', C: 'G', G: 'C' }, CMP = { A: 'T', T: 'A', C: 'G', G: 'C' };
   var dnaSolve = function (st) {
     var raw = String(st.seq || '').toUpperCase().replace(/[^ACGTU]/g, ''), s = '';
     if (!raw) return '<div class="gs-note">أدخلي حروفًا من A وT وC وG (وU في mRNA).</div>';
@@ -870,6 +894,7 @@ var __objRest = (source, exclude) => {
   const qSay = (t) => String(t).replace(/\u200D/g, "").replace(/\u0671/g, "ا").replace(/جِا\u0652ي/g, "جِي").replace(/ا\u0652/g, "ا").replace(/أُو\u0652ل/g, "أُول").replace(/أ\u0653/g, "آ").replace(/\u064E\u06E2/g, "ً").replace(/\u064F\u06E2/g, "ٌ").replace(/\u0650[\u06E2\u06ED]/g, "ٍ").replace(/\u0657/g, "ً").replace(/\u065E/g, "ٌ").replace(/\u0656/g, "ٍ").replace(/ن\u06E2/g, "نْ").replace(/\u06E1/g, "ْ").replace(/ـ?\u06E7/g, "ي").replace(/([إي]\u0650)\u06E6/g, "$1ي").replace(/[\u0653\u06D6-\u06ED]/g, "").replace(/ـ([\u064B-\u0652\u0670]*)\u0654/g, "ئ$1").replace(/ـ/g, "").replace(/(^|[^\u0621-\u0670])([وف]\u064E)?ي\u064E\u0670/g, "$1$2يَا ").replace(/(ذ\u064E|ه\u064E(?=\u0670[ذؤ])|ل\u064E(?=\u0670ك\u0650ن)|أُول\u064E|[إل]\u0650ل\u064E(?=\u0670ه)|ح\u0652م\u064E(?=\u0670ن))\u0670/g, "$1").replace(/و\u0670/g, "ا").replace(/ى\u0670(?=[\u0621-\u064A])/g, "ا").replace(/ى\u0670/g, "ى").replace(/\u0670/g, "ا").replace(/(^|[^\u0621-\u0652]|[\u064B-\u0652])ء\u064Eا/g, "$1آ").replace(/(^|[^\u0621-\u0652]|[\u064E\u0652])ئ\u064Eا/g, "$1آ");
   const arSay = (t) => t.replace(/ـ\s*[…⁂]\s*ـ/g, "").replace(/ـ\(([^()]*)\)/g, "$1").replace(/(^|[^….])(?:…|\.{3})(?![….])/g, "$1، ").replace(/\(ص\)/g, "صلّى الله عليه وآله وسلّم").replace(/\(ع\)/g, "عليه السلام").replace(/(^|[\s.])س\s*\/\s*/g, "$1سؤال: ").replace(/(^|[^\u0621-\u0652])ص\s*(?=[٠-٩])/g, "$1صفحة ").replace(/\(ت\s+/g, "(المتوفّى ").replace(/ق\.\s*هـ/g, "قبل الهجرة").replace(/([٠-٩])\s*م(?![\u0621-\u0652])/g, "$1 ميلادية").replace(/([٠-٩\d])\s*–\s*(?=[٠-٩\d])/g, "$1 إلى ");
   function speak(text, btn) {
+    window.__chSp = 0;
     try {
       if (!VOS || !VOS.length) loadVO();
       if (speechSynthesis.speaking || speechSynthesis.pending) {
@@ -916,6 +941,7 @@ var __objRest = (source, exclude) => {
       toast("النطق غير مدعوم في هذا المتصفح");
     }
   }
+  const speakRaw = speak;
   function voiceBox() {
     loadVO();
     const o = document.createElement("div");
@@ -1039,7 +1065,7 @@ var __objRest = (source, exclude) => {
     else location.hash = "#/" + path;
   }
   function render() {
-    hush();
+    if (!window.__chSp) hush();
     const h = location.hash.split("?u=")[0].replace(/^#\/?/, "") || "dash";
     const [pg, ...rest] = h.split("/");
     CUR = pg;
@@ -7455,54 +7481,4 @@ var __objRest = (source, exclude) => {
       let st = 0, d = { fn: "", ln: "", id: "", pw: "", pw2: "", ph: "", bd: "", g: "" }, err = "";
       const steps = ["Sign in", "Create account", "بيانات الحساب", "الهاتف والاسترجاع", "تاريخ الميلاد والجنس", "الشروط", "تم!"];
       const draw = () => {
-        H(b, '<div class="labbox"><div class="x5-steps">'.concat(steps.map((s, i) => '<span class="'.concat(i < st ? "ok" : i === st ? "on" : "", '">').concat(n(i + 1), "</span>")).join(""), '</div><div class="x5-gacc" dir="ltr">\n   <div class="x5-glogo"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></div>\n   ').concat(st === 0 ? '<h3>Sign in</h3><p>Use your Google Account</p><input class="tin" placeholder="Email or phone" disabled><div class="row"><a href="#" id="ca" class="x5-link">Create account</a><span class="sp"></span><button class="btn c sm" disabled>Next</button></div>' : st === 1 ? '<h3>Create account</h3><button class="btn ghost" id="me">For myself</button> <button class="btn ghost" id="biz">To manage my business</button>' : st === 2 ? '<h3>Create your Google Account</h3><div class="row"><input class="tin" id="fn" placeholder="(A) First name" value="'.concat(esc(d.fn), '"><input class="tin" id="ln" placeholder="(B) Last name" value="').concat(esc(d.ln), '"></div><div class="row"><input class="tin" id="id" placeholder="(C) Username" value="').concat(esc(d.id), '"><span>@gmail.com</span></div><small>You can use letters, numbers & periods</small><div class="row"><input class="tin" type="password" id="pw" placeholder="(D) Password" value="').concat(esc(d.pw), '"><input class="tin" type="password" id="pw2" placeholder="Confirm" value="').concat(esc(d.pw2), '"></div><div class="row"><span class="sp"></span><button class="btn c sm" id="nx">(E) Next</button></div>') : st === 3 ? '<h3>Verify / Recovery</h3><input class="tin" id="ph" placeholder="Phone number (optional)" value="'.concat(esc(d.ph), '"><input class="tin" placeholder="Recovery email address (optional)" style="margin-top:6px"><div class="row"><button class="btn ghost sm" id="sk">Skip</button><span class="sp"></span><button class="btn c sm" id="nx">Next</button></div>') : st === 4 ? '<h3>Basic information</h3><input class="tin" id="bd" type="date" value="'.concat(esc(d.bd), '"><select class="tin" id="g" style="margin-top:6px"><option value="">Gender</option><option ').concat(d.g === "Female" ? "selected" : "", ">Female</option><option ").concat(d.g === "Male" ? "selected" : "", '>Male</option></select><div class="row"><span class="sp"></span><button class="btn c sm" id="nx">Next</button></div>') : st === 5 ? '<h3>Privacy and Terms</h3><div class="x5-terms">To create a Google Account, you\'ll need to agree to the Terms of Service… Your phone number will not be visible to others without your permission…</div><div class="row"><span class="sp"></span><button class="btn c sm" id="ag">I agree</button></div>' : "<h3>🎉 Welcome, ".concat(esc(d.fn), "!</h3><p>Your new address: <b>").concat(esc(d.id), "@gmail.com</b></p>"), "</div>").concat(err ? '<div class="fb bad" dir="rtl">'.concat(err, "</div>") : "", "\n   ").concat(st === 6 ? '<div class="fb ok">✓ أنشأت حسابًا تجريبيًا. تذكّر: الاسم يجوز بالعربية، أما <b>المعرّف</b> فبالإنكليزية وغير مستعمل، وكلمة المرور 8 رموز فأكثر.</div><button class="btn ghost sm" id="rs">'.concat(ui("refresh", 14), " من جديد</button>") : "", "</div>"));
-        const V = (id) => {
-          const e = $("#" + id, b);
-          return e ? e.value.trim() : "";
-        };
-        const keep = () => {
-          ["fn", "ln", "id", "pw", "pw2", "ph", "bd", "g"].forEach((k) => {
-            const e = $("#" + k, b);
-            if (e) d[k] = e.value.trim();
-          });
-        };
-        const ca = $("#ca", b);
-        if (ca) ca.onclick = (e) => {
-          e.preventDefault();
-          st = 1;
-          err = "";
-          S.click();
-          draw();
-        };
-        const me = $("#me", b);
-        if (me) {
-          me.onclick = () => {
-            st = 2;
-            S.click();
-            draw();
-          };
-          $("#biz", b).onclick = () => {
-            err = "في الدرس نختار <b>For myself</b> للتسجيل الشخصي.";
-            S.bad();
-            draw();
-          };
-        }
-        const nx = $("#nx", b);
-        if (nx) nx.onclick = () => {
-          keep();
-          err = "";
-          if (st === 2) {
-            if (!d.fn || !d.ln) err = "املأ الاسم الأول (A) واسم العائلة (B) — يجوز بالعربية أو الإنكليزية.";
-            else if (!/^[A-Za-z0-9._]+$/.test(d.id)) err = "المعرّف (C) يجب أن يكون بالإنكليزية: أحرف وأرقام والنقطة والشارحة السفلى فقط.";
-            else if (TAKEN.includes(d.id.toLowerCase())) err = "That username is taken. المعرّف <b>".concat(esc(d.id), "</b> مستعمل سابقًا، جرّب مثل <b>").concat(esc(d.id), ".2008</b>");
-            else if (d.pw.length < 8) err = "كلمة المرور (D) يجب أن تكون 8 رموز على الأقل.";
-            else if (d.pw !== d.pw2) err = "كلمتا المرور غير متطابقتين.";
-            else st = 3;
-          } else if (st === 3) st = 4;
-          else if (st === 4) {
-            if (!d.bd || !d.g) err = "أدخل تاريخ الميلاد ونوع الجنس.";
-            else st = 5;
-          }
-          if (err) S.bad();
-          else S.ok();
-        
+        H(b, '<div class="labbox"><div class="x5-steps">'.concat(steps.map((s, i) => '<span class="'.concat(i < st ? "ok" : i === st ? "on" : "", '">').concat(n(i + 1), "</span>")).join(""), '</div><div class="x5-gacc" dir="ltr">\n   <div class="x5-glogo"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></div>\n   ').concat(st === 0 ? '<h3>Sign in</h3><p>Use your Google Account</p><input class="tin" placeholder="Email or phone" disabled><div class="row"><a href="#" id="ca" class="x5-link">Create account</a><span class="sp"></span><button class="btn c sm" disabled>Next</button></div>' : st === 1 ? '<h3>Create account</h3><button class="btn ghost" id="me">For myself</button> <button class="btn ghost" id="biz">To manage my business</button>' : st === 2 ? '<h3>Create your Google Account</h3><div class="row"><input class="tin" id="fn" placeholder="(A) First name" value="'.concat(esc(d.fn), '"><input class="tin" id="ln" placeholder="(B) Last name" value="').concat(esc(d.ln), '"></div><div class="row"><input class="tin" id="id" placeholder="(C) Username" value="').concat(esc(d.id), '"><span>@gmail.com</span></div><small>You can use letters, numbers & periods</small><div class="row"><input class="tin" type="password" id="pw" placeholder="(D) Password" value="').concat(esc(d.pw), '"><input class="tin" type="password" id="pw2" placeholder="Confirm" value="').concat(esc(d.pw2), '"></div><div class="row"><span class="sp"></span><button class="btn c sm" id="nx">(E) Next</button></div>') : st === 3 ? '<h3>Verify / Recovery</h3><input class="tin" id="ph" placeholder="Phone number (optional)" value="'.concat(esc(d.ph), '"><input class="tin" placeholder="Recovery email address (optional)" style="margin-top:6px"><div class="row"><button class="btn ghost sm" id="sk">Skip</button><span class="sp"></span><button class="btn c sm" id="nx">Next</button></div>') : st === 4 ? '<h3>Basic information</h3><input class="tin" id="bd" type="date" value="'.concat(esc(d.bd), '"><select class="tin" id="g" style="margin-top:6px"><option value="">Gender</option><option ').concat(d.g === "Female" ? "selected" : "", ">Female</option><option ").concat(d.g === "Male" ? "selected" : "", '>Male</option></select><div class="row"><span class="sp"></span><button class="btn c sm" id="nx">Next</button></div>') : st === 5 ? '<h3>Privacy and Terms</h3><div class="x5-terms">To create a Google Account, you\'ll need to agree to the Terms of Service… Your phone number will not be visible to others without your permission…</div><div class="row"><span class="sp"></span><button class="btn c sm" id="ag">I agree</button></div>' : "<h3>🎉 Welcome, ".concat(esc(d.fn), "!</h3><p>Your new address: <b>").concat(esc(d.id), "@gmail.com</b></p>"), "</div>").concat(err ? '<div class="fb bad" dir="rtl">'.concat(err, "</div>") : "", "\n   ").concat(st === 6 ? '<div class="fb ok">✓ أنشأت حسابًا تجريبيًا. تذكّر: الاسم يجوز بالعربية، أما <b>المعرّف</b> فبالإنكليزية وغير مستعمل، وك�

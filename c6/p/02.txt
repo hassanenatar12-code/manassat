@@ -1,4 +1,17 @@
-[["الصحاري", "🏜️", 30, 10, "نحو ١٨٪ من اليابسة، أكثر النظم جفافًا، الماء عامل محدد.", "الصبير، العاقول، الجربوع، الجمل"], ["التندرا", "🧊", -15, 25, "صحاري باردة في النصف الشمالي تصل إلى ٤٠° س تحت الصفر، تربة فقيرة.", "الأشنات، الصفصاف القزم، غزال الرنة، ثور المسك"], ["الغابات الاستوائية المطرية", "🌴", 27, 300, "مطر ١٥٠٠–٤٥٠٠ ملم، رطوبة ٧٥–٨٠٪، حرارة لا تقل عن ٢٠° س.", "أشجار كثيفة، برمائيات، زواحف، طيور ملونة"], ["التيجة (الغابات الشمالية)", "🌲", 0, 50, "شتاء قاسٍ بارد جاف وثلوج، صيف قصير ممطر.", "الصنوبريات، الدببة، الذئاب، القندس"], ["الغابات النفضية المعتدلة", "🍂", 12, 100, "دافئ صيفًا بارد شتاءً ومطر جيد.", "الزان، البلوط، الكستناء، البوم، نقار الخشب"], ["السفانا (السهوب)", "🦒", 25, 100, "انتقالية، أمطار موسمية ٧٥–١٢٥ سم وجفاف طويل.", "الفيلة، الزرافات، الأسود، أشجار نفضية لا تزيد على ١٠ م"], ["المراعي (أراضي الحشائش)", "🌾", 10, 40, "مفتوحة في المعتدلة الشمالية، حشائش تزيد على المتر.", "القمح والذرة، القوارض، دجاج المروج، الجراد"]];
+ (d2) => d2 <= 10 ? ["منطقة المد والجزر (الساحلية)", "#7dd3fc", "مكشوفة ومغمورة بالتعاقب؛ أحياء تتحمل الجفاف والرطوبة.", "🦀 🐚 🌿"] : d2 <= 200 ? ["الجرف القاري (الساحلية)", "#38bdf8", "أغنى المناطق بالأنواع والإنتاجية، وفيها الشعاب المرجانية.", "🐠 🪸 ⭐ 🦐"] : d2 < 300 ? ["أعالي البحار (السطحية المفتوحة)", "#0284c7", "إضاءة جيدة وإنتاجية واطئة لكن مساحتها تجعل إجمالي إنتاجها أكثر من ٥٠٪.", "🐬 🐟 🪼"] : ["المنطقة الأعماقية (Abyssal)", "#0c2d48", "لا ضوء، وحرارة منخفضة، وثبات العوامل يزداد مع العمق.", "🐡 🦑 🐙"];
+    const draw = () => {
+      const z = Z(d);
+      const light = Math.max(0, Math.round(100 * Math.exp(-d / 60)));
+      const temp = d < 200 ? Math.round(25 - d / 20) : d < 1e3 ? Math.round(15 - (d - 200) / 90) : Math.max(1, Math.round(6 - (d - 1e3) / 700));
+      H(h, '<div class="labbox"><p class="hint">حرّك الغواصة إلى الأعماق وراقب الضوء والحرارة والأحياء 🌊</p><div class="b4-ocean" style="background:linear-gradient('.concat(z[1], ',#020617)"><div class="b4-sub" style="top:').concat(Math.min(85, d / 4e3 * 85 + 3), '%">🛸</div><div class="b4-oinfo"><b>').concat(z[0], "</b><small>").concat(z[2], '</small><span style="font-size:26px">').concat(z[3], '</span></div></div>\n  <label class="b4-sl"><span>العمق</span><input type="range" min="0" max="4000" step="10" value="').concat(d, '" id="dp"><b>').concat(n(d), ' م</b></label>\n  <div class="b4-kpis"><div><small>الضوء</small><b>').concat(n(light), '٪</b><div class="meter"><i style="width:').concat(light, '%;background:#facc15"></i></div></div><div><small>الحرارة التقريبية</small><b>').concat(n(temp), "° س</b></div><div><small>المنتجات</small><b>").concat(light > 1 ? "موجودة" : "معدومة", "</b></div></div></div>"));
+      $("#dp", h).oninput = (x) => {
+        d = +x.target.value;
+        draw();
+      };
+    };
+    draw();
+  };
+  const BIOMES = [["الصحاري", "🏜️", 30, 10, "نحو ١٨٪ من اليابسة، أكثر النظم جفافًا، الماء عامل محدد.", "الصبير، العاقول، الجربوع، الجمل"], ["التندرا", "🧊", -15, 25, "صحاري باردة في النصف الشمالي تصل إلى ٤٠° س تحت الصفر، تربة فقيرة.", "الأشنات، الصفصاف القزم، غزال الرنة، ثور المسك"], ["الغابات الاستوائية المطرية", "🌴", 27, 300, "مطر ١٥٠٠–٤٥٠٠ ملم، رطوبة ٧٥–٨٠٪، حرارة لا تقل عن ٢٠° س.", "أشجار كثيفة، برمائيات، زواحف، طيور ملونة"], ["التيجة (الغابات الشمالية)", "🌲", 0, 50, "شتاء قاسٍ بارد جاف وثلوج، صيف قصير ممطر.", "الصنوبريات، الدببة، الذئاب، القندس"], ["الغابات النفضية المعتدلة", "🍂", 12, 100, "دافئ صيفًا بارد شتاءً ومطر جيد.", "الزان، البلوط، الكستناء، البوم، نقار الخشب"], ["السفانا (السهوب)", "🦒", 25, 100, "انتقالية، أمطار موسمية ٧٥–١٢٥ سم وجفاف طويل.", "الفيلة، الزرافات، الأسود، أشجار نفضية لا تزيد على ١٠ م"], ["المراعي (أراضي الحشائش)", "🌾", 10, 40, "مفتوحة في المعتدلة الشمالية، حشائش تزيد على المتر.", "القمح والذرة، القوارض، دجاج المروج، الجراد"]];
   LABS.b4biomes = (h) => tabbed(h, [["x", "استكشف", "map"], ["q", "تحدَّ: من الحرارة والمطر", "target"]], {
     x: (b) => {
       H(b, '<div class="b4-biomes">'.concat(BIOMES.map((x, i) => '<div class="panel b4-bio" data-i="'.concat(i, '"><div style="font-size:34px">').concat(x[1], "</div><b>").concat(x[0], '</b><div class="row" style="gap:4px;flex-wrap:wrap"><span class="pill">🌡️ ').concat(n(x[2]), '° س</span><span class="pill">🌧️ ').concat(n(x[3]), " سم/سنة</span></div><small>").concat(x[4], '</small><small class="muted">').concat(x[5], "</small></div>")).join(""), '</div>\n  <div class="panel"><b>مخطط المناخ</b> <small class="muted">(قيم الحرارة والمطر تقريبية للتوضيح)</small><svg viewBox="0 0 360 220" class="b4-clim"><line x1="40" y1="190" x2="350" y2="190" stroke="#94a3b8"/><line x1="40" y1="10" x2="40" y2="190" stroke="#94a3b8"/><text x="195" y="214" font-size="10" text-anchor="middle" fill="#64748b">متوسط الحرارة (° س) →</text><text x="12" y="100" font-size="10" fill="#64748b" transform="rotate(-90 12 100)" text-anchor="middle">المطر (سم/سنة) →</text>').concat(BIOMES.map((x) => {
@@ -9672,8 +9685,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     hp.title = GEN0 === "f" ? "انقري للنصيحة، واسحبيني إلى أي مكان" : "انقر للنصيحة، واسحبني إلى أي مكان";
     const place = (x, y) => {
@@ -9737,12 +9751,14 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 1500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? CHEER : ENC)[Math.random() * (ok ? CHEER : ENC).length | 0], 1800);
     };
     const so = S.ok, sb = S.bad;
@@ -10374,8 +10390,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     const place = (x, y) => {
       const w = hp.offsetWidth || 72, hh = hp.offsetHeight || 72;
@@ -10432,12 +10449,14 @@
       S.click();
       talk(TIPS(), 6500);
     };
-    setTimeout(() => talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
+    setTimeout(() => window.__chBack || talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 2500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? OK : NO)[Math.random() * (ok ? OK : NO).length | 0], 2200);
     };
     const so = S.ok, sb = S.bad;
@@ -18855,34 +18874,4 @@
     const draw = () => {
       const f = +$("#pf", h).value, P2 = f / A, dep = Math.min(70, P2 * 0.9), w = 30 + A * 9;
       F.st.innerHTML = p1S('<rect x="60" y="170" width="300" height="100" rx="8" fill="#d6a05c"/><rect x="'.concat(210 - w / 2, '" y="170" width="').concat(w, '" height="').concat(dep, '" fill="#f7f9fc"/><rect x="').concat(210 - w / 2, '" y="').concat(170 + dep - 12, '" width="').concat(w, '" height="12" fill="#475569"/><rect x="204" y="').concat(70 + dep, '" width="12" height="').concat(88, '" fill="#475569"/>').concat(p1Ar(210, 20, 210, 64 + dep, "#dc2626", 6)).concat(p1T(260, 44, f + " N", "#dc2626", 15), '<line x1="').concat(210 + w / 2 + 8, '" y1="170" x2="').concat(210 + w / 2 + 8, '" y2="').concat(170 + dep, '" stroke="#1f3a93" stroke-width="2"/>').concat(p1A(210 + w / 2 + 60, 170 + dep / 2 + 5, "العمق", "#1f3a93", 12)));
-      F.inf.innerHTML = '<span class="ltr">P = F ÷ A = '.concat(f, " ÷ ").concat(A, " = <b>").concat(p1f(P2, 1), " N/cm²</b></span> — ").concat(A <= 4 ? "مساحة صغيرة ⟵ ضغط كبير وعمق كبير." : A >= 16 ? "مساحة كبيرة ⟵ ضغط صغير وعمق قليل." : "كلما كبرت المساحة قلّ الضغط.");
-    };
-    p1On(h, ["pf"], draw);
-    $$("[data-a]", h).forEach((b) => b.onclick = () => {
-      A = +b.dataset.a;
-      $$("[data-a]", h).forEach((x) => x.classList.toggle("on", x === b));
-      S.click();
-      draw();
-    });
-    draw();
-    const Q = [["جسم وزنه 200 N يستند إلى سطح مساحته 0.01 m². احسبي الضغط.", 2e4, "Pa", "P = 200 ÷ 0.01 = 20000 Pa"], ["قوة 50 N أثرت في مساحة 2 m². ما الضغط؟", 25, "Pa", "P = 50 ÷ 2 = 25 Pa"], ["شاب وزنه 585 N يقف على أطراف أصابع قدميه (20 cm²). ما الضغط؟", 29.25, "N/cm²", "P = 585 ÷ 20 = 29.25 N/cm²"]];
-    const q = pick(Q, 1)[0];
-    p1ask(h, F.q, q[0], q[1], null, q[2], "p1press", '<span class="ltr">'.concat(q[3], "</span>"));
-  };
-  LABS.p1holes = (h) => {
-    const F = p1Fr(h, "العلبة المثقوبة: ضغط السائل والعمق", "drop", '<div class="mrow">'.concat(p1Sl("ارتفاع السائل (cm)", "hl", 10, 30, 30, 2), '<label class="mr"><span>السائل</span><select class="tin" id="hq"><option value="800">النفط (800)</option><option value="1000" selected>الماء (1000)</option><option value="1030">ماء البحر (1030)</option></select></label></div>'), "الثقبان c و d في مستوٍ أفقي واحد فيتساوى الضغط عندهما. الكثافة بوحدة kg/m³.");
-    let t = 0;
-    const step = () => {
-      if (!document.body.contains(h)) return;
-      t += 0.03;
-      const H2 = +$("#hl", h).value, ro = +$("#hq", h).value, by = 210, sc = 5.2, top = by - H2 * sc, col = ro < 900 ? "#a16207" : "#38bdf8";
-      const HO = [["a", 24], ["b", 14], ["c", 4]];
-      let s = '<rect x="150" y="'.concat(top, '" width="90" height="').concat(H2 * sc, '" fill="').concat(col, '" opacity=".7"/><path d="M150 40V').concat(by, 'H240V40" fill="none" stroke="#334155" stroke-width="3"/><rect x="120" y="').concat(by, '" width="150" height="70" fill="#94a3b8"/><rect x="20" y="280" width="390" height="8" fill="#475569"/>');
-      let tx = "";
-      const jet = (hy, dir, lab) => {
-        const d = H2 - hy;
-        if (d <= 0) return p1T(dir > 0 ? 252 : 138, by - hy * sc + 4, lab, "#64748b", 12);
-        const v = Math.sqrt(d) * 1.55, y0 = by - hy * sc, P2 = ro * 10 * d / 100;
-        let p = "M".concat(dir > 0 ? 240 : 150, " ").concat(y0);
-        for (let i = 1; i <= 22; i++) {
-   
+      F.inf.innerHTML = '<span class="ltr">P = F ÷ A = '.concat(f, " ÷ ").concat(A, " = <b>").concat(p1f(P2, 1), " N/cm²</b></span> — ").concat(A <= 4 ? "مساحة صغيرة ⟵ ضغط كبير وعمق كبير." :

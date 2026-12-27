@@ -1,4 +1,24 @@
-    <div class="pscene ').concat(done ? "done" : "", '">').concat(S0.art || "", '<div class="pslots">').concat(S0.slots.map((s) => '<div class="pslot '.concat(placed[s.k] ? "ok" : "", '" data-s="').concat(s.k, '"><small>').concat(esc(s.l), "</small><b>").concat(placed[s.k] ? esc(s.v) : "؟", "</b></div>")).join(""), '</div></div>\n    <div class="row"><span class="pill ok">').concat(n(Object.keys(placed).length), " / ").concat(n(S0.slots.length), '</span><span class="pill" style="background:var(--badbg);color:var(--bad)">أخطاء: ').concat(n(mist), '</span><span class="sp"></span><button class="btn ghost sm" id="rs">').concat(ui("refresh", 16), " من جديد</button></div>").concat(msg ? '<div class="fb '.concat(bad ? "bad" : "ok", '">').concat(msg, "</div>") : "", "</div>"));
+�ن التحقق منها." },
+      { html: card("رسالة متداولة على تطبيق المحادثة", "💬", "غدًا عطلة رسمية في كل المدارس! (منقول)", "<span>«منقول»</span><span>بلا جهة رسمية</span>"), a: 1, why: "كلمة «منقول» بلا جهة رسمية؛ تحققي من موقع الوزارة." },
+      { html: card("هيئة الأنواء الجوية – الحساب الرسمي", "🌦", "توقعات بهطول أمطار متوسطة على بغداد مساء الخميس.", "<span>حساب رسمي موثّق</span>"), a: 0 },
+      { html: card("مدوّن غير معروف", "👤", "العلماء اكتشفوا أن الحواسيب ستتوقف عن العمل نهائيًا في عام 2030!", "<span>ادعاء غريب</span><span>بلا دليل</span>"), a: 1, why: "ادعاء مبالغ فيه بلا دليل علمي." },
+      { html: card("موقع جامعة بغداد", "🎓", "فتح باب التسجيل في الدورة الصيفية للحاسوب للطلبة.", "<span>موقع رسمي .edu.iq</span>"), a: 0 }
+    ] });
+  };
+  function placeGame(h, cfg) {
+    let sc = 0, si = 0, mist;
+    const run = () => {
+      const S0 = cfg.scenes[si];
+      let placed = {}, sel = null;
+      mist = 0;
+      const draw = (msg, bad) => {
+        const done = S0.slots.every((s) => placed[s.k]);
+        const pool = shuffle(S0.slots.map((s) => s.k).concat(S0.extra ? S0.extra.map((x, i) => "x" + i) : []).filter((k) => !placed[k]));
+        H(h, '<div class="labbox">'.concat(cfg.scenes.length > 1 ? '<div class="chips">'.concat(cfg.scenes.map((s, i) => '<button class="chip '.concat(i === si ? "on" : "", '" data-sc="').concat(i, '">').concat(s.t, "</button>")).join(""), "</div>") : "").concat(S0.intro ? '<p class="hint">'.concat(S0.intro, "</p>") : "", '\n    <div class="pool">').concat(pool.map((k) => {
+          const s = S0.slots.find((x) => x.k === k);
+          const t = s ? s.v : S0.extra[+k.slice(1)];
+          return '<button class="chip pc2 '.concat(sel === k ? "on" : "", '" data-p="').concat(k, '">').concat(esc(t), "</button>");
+        }).join("") || "<b>".concat(ui("check", 18), " اكتملت!</b>"), '</div>\n    <div class="pscene ').concat(done ? "done" : "", '">').concat(S0.art || "", '<div class="pslots">').concat(S0.slots.map((s) => '<div class="pslot '.concat(placed[s.k] ? "ok" : "", '" data-s="').concat(s.k, '"><small>').concat(esc(s.l), "</small><b>").concat(placed[s.k] ? esc(s.v) : "؟", "</b></div>")).join(""), '</div></div>\n    <div class="row"><span class="pill ok">').concat(n(Object.keys(placed).length), " / ").concat(n(S0.slots.length), '</span><span class="pill" style="background:var(--badbg);color:var(--bad)">أخطاء: ').concat(n(mist), '</span><span class="sp"></span><button class="btn ghost sm" id="rs">').concat(ui("refresh", 16), " من جديد</button></div>").concat(msg ? '<div class="fb '.concat(bad ? "bad" : "ok", '">').concat(msg, "</div>") : "", "</div>"));
         $$("[data-sc]", h).forEach((b) => b.onclick = () => {
           si = +b.dataset.sc;
           run();
@@ -13997,8 +14017,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     hp.title = GEN0 === "f" ? "انقري للنصيحة، واسحبيني إلى أي مكان" : "انقر للنصيحة، واسحبني إلى أي مكان";
     const place = (x, y) => {
@@ -14062,12 +14083,14 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 1500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? CHEER : ENC)[Math.random() * (ok ? CHEER : ENC).length | 0], 1800);
     };
     const so = S.ok, sb = S.bad;
@@ -14699,8 +14722,9 @@
       b.classList.remove("jump");
       void b.offsetWidth;
       b.classList.add("jump");
+      if (window.__bubFit) __bubFit(hp);
       clearTimeout(ht);
-      ht = setTimeout(() => hp.classList.remove("talk"), ms);
+      ht = setTimeout(() => hp.classList.remove("talk", "hey"), ms);
     };
     const place = (x, y) => {
       const w = hp.offsetWidth || 72, hh = hp.offsetHeight || 72;
@@ -14757,12 +14781,14 @@
       S.click();
       talk(TIPS(), 6500);
     };
-    setTimeout(() => talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
+    setTimeout(() => window.__chBack || talk("مرحبًا، أنا ".concat(FM_.n, "، ").concat(FM_.role, ". ").concat(T("انقري عليّ متى احتجتِ إلى نصيحة.", "انقر عليّ متى احتجت إلى نصيحة.")), 5200), 2e3);
     let lastR = 0;
+    window.__talk = talk;
     const react = (ok) => {
       const t = Date.now();
       if (t - lastR < 2500) return;
       lastR = t;
+      if (window.__cheer && __cheer(ok)) return;
       talk((ok ? OK : NO)[Math.random() * (ok ? OK : NO).length | 0], 2200);
     };
     const so = S.ok, sb = S.bad;
@@ -19147,28 +19173,4 @@
         { t: "**القرص الدوار** قرص معدني متحرك يحمل **العدسات الشيئية** (القريبة من العينة) مرتبة بحسب قوة تكبيرها: ١٠x، ٤٠x، ١٠٠x (العدسة الزيتية).", on: ["nose"] },
         { t: "**المنظم الكبير والصغير** لإظهار الصورة وزيادة توضيحها.<br>**قوة تكبير المجهر = قوة تكبير العدسة العينية × قوة تكبير العدسة الشيئية**", on: ["knob"] }
       ]
-    };
-    const ring = (r0, r12, a0, a1, c) => {
-      const p = (r, a) => [500 + r * Math.cos(a), 250 + r * Math.sin(a)].map((v) => v.toFixed(1)).join(" ");
-      const lg = a1 - a0 > Math.PI ? 1 : 0;
-      return '<path d="M'.concat(p(r12, a0), "A").concat(r12, " ").concat(r12, " 0 ").concat(lg, " 1 ").concat(p(r12, a1), "L").concat(p(r0, a1), "A").concat(r0, " ").concat(r0, " 0 ").concat(lg, " 0 ").concat(p(r0, a0), 'z" fill="').concat(c, '" stroke="#fff" stroke-width="3"/>');
-    };
-    const R = Math.PI / 180;
-    DIA.b1cycle = {
-      t: "مراحل دورة الخلية",
-      vb: [1e3, 500],
-      base: '<circle cx="500" cy="250" r="190" fill="none" stroke="#e2e8f0" stroke-width="2"/>',
-      parts: {
-        inter: "".concat(ring(110, 190, -90 * R, 234 * R, "#93c5fd")).concat(T(500, 450, "١ – الطور البيني (≈ ٩٠٪ من زمن الدورة)", "middle", 16, "dl-t")).concat(L(400, 380, 250, 420, "الطور البيني", "R", 15)),
-        divn: "".concat(ring(110, 190, 234 * R, 252 * R, "#fca5a5")).concat(L(410, 90, 300, 60, "انقسام النواة", "R", 15)),
-        cyto: "".concat(ring(110, 190, 252 * R, 270 * R, "#fdba74")).concat(L(470, 75, 620, 40, "انشطار السايتوبلازم", "L", 15)),
-        arrow: "<path d='M545 45A207 207 0 0 1 705 230' stroke='#0f766e' stroke-width='3' fill='none'/>".concat(arr(705, 220, 706, 240, "#0f766e", 3)).concat(T(820, 140, "دورة جديدة", "middle", 15, "dl-t")).concat(T(200, 130, "٢ – طور الانقسام الخلوي", "middle", 15, "dl-t"), '<circle cx="500" cy="250" r="60" fill="#fff" stroke="#94a3b8" stroke-width="2"/>').concat(T(500, 256, "دورة الخلية", "middle", 16, "dl-t"))
-      },
-      steps: [
-        { t: "تتكون دورة الخلية من مرحلتين؛ أطولهما **الطور البيني**: تتضاعف فيه أعداد العضيات ويزداد حجم الخلية وتنمو، و**تتضاعف المادة الوراثية**؛ ويستغرق نحو **٩٠٪** من زمن الدورة. [ص ٤٠]", on: ["inter"] },
-        { t: "ثم **طور الانقسام الخلوي** الذي يبدأ **بانقسام النواة**…", on: ["divn"] },
-        { t: "…ثم **انشطار السايتوبلازم**.", on: ["cyto"] },
-        { t: "وعند نضج الخلية الناتجة تبدأ **دورة جديدة**؛ فدورة الخلية لا تتوقف على عكس دورة حياة الإنسان.", on: ["arrow"] }
-      ]
-    };
-    const cell = (x, y, r,
+    }
