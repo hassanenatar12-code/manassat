@@ -1,0 +1,1571 @@
+ow" style="justify-content:center"><input class="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px;text-align:center" aria-label="الكلمة"><button class="btn c" data-c>').concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), '</button></div><div class="e1fb" hidden></div><div class="row" style="justify-content:center"><button class="btn ghost" data-n>التالية ').concat(ui("next", 17), "</button></div></div>");
+        const I = $("input", h), c = () => {
+          if (!I.value.trim()) return;
+          const ok = e1Same(I.value, e), f = $(".e1fb", h);
+          if (!I._d && ok) sc++;
+          I._d = 1;
+          f.hidden = false;
+          f.className = "e1fb " + (ok ? "ok" : "bad");
+          f.innerHTML = ok ? "✓ أحسنت" : '✗ الصواب: <b dir="ltr">'.concat(esc(e), "</b>");
+          ok ? S.ok() : S.bad();
+        };
+        $("[data-c]", h).onclick = c;
+        I.onkeydown = (ev) => {
+          if (ev.key === "Enter") c();
+        };
+        $("[data-n]", h).onclick = () => {
+          i++;
+          S.click();
+          d();
+        };
+      };
+      d();
+    },
+    eopp: (h, u) => {
+      const nw = () => {
+        const O = pick(E1D.op[u] || [], 6), seen = /* @__PURE__ */ new Set(), P2 = O.filter((o) => {
+          const k = [o[0], o[1]].some((x) => seen.has(x));
+          seen.add(o[0]);
+          seen.add(o[1]);
+          return !k;
+        });
+        h.innerHTML = '<div class="row"><b>'.concat(e1G("صلي كل كلمة بمعاكسها", "صِل كل كلمة بمعاكسها"), '</b><span class="sp"></span><div class="sc" id="sc"></div></div><div class="board" dir="ltr"></div>');
+        matchGame($(".board", h), { pairs: P2.map((o) => [o[0], o[1]]) }, "eopp/" + u);
+      };
+      nw();
+    },
+    etense: (h, k) => {
+      const D = { ps: { t: "المضارع والماضي", o: [["every day", "They play football every day.", "عادة تتكرر: المضارع البسيط"], ["now", "They are playing football now.", "حدث يجري الآن: المضارع المستمر"], ["yesterday", "They played football yesterday.", "حدث انتهى: الماضي البسيط"]] }, pp: { t: "المضارع التام", o: [["yesterday", "She cooked the rice yesterday.", "وقت محدد انتهى: الماضي البسيط"], ["just now", "She has just cooked the rice.", "انتهى قبل قليل وأثره باقٍ: المضارع التام"], ["not yet", "She hasn't cooked the rice yet.", "لم يحدث حتى الآن: المضارع التام المنفي"]] }, fc: { t: "المستقبل المستمر", o: [["now", "I am wearing a blue shirt now.", "يحدث الآن: المضارع المستمر"], ["tomorrow at 5", "I will be wearing a blue shirt tomorrow at 5.", "سيكون جاريًا في وقت محدد: المستقبل المستمر"]] }, if: { t: "الجملة الشرطية الأولى", o: [["touch the fire", "If you touch the fire, you will burn your hand.", "الشرط مضارع بسيط والجواب will"], ["don't look", "If you don't look, you might fall.", "might: النتيجة ممكنة غير مؤكدة"], ["study", "If you study, you will pass.", "نتيجة متوقعة: will"]] } }[k];
+      let i = 0;
+      const d = () => {
+        const o = D.o[i];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("clock", 18), " ").concat(D.t, '</div><p class="hint">').concat(e1G("اختاري الموقف ولاحظي تغيّر الفعل.", "اختر الموقف ولاحظ تغيّر الفعل."), '</p><div class="e1tl" dir="ltr">').concat(D.o.map((x, j) => '<button class="'.concat(j === i ? "on" : "", '" data-j="').concat(j, '"><i></i>').concat(esc(x[0]), "</button>")).join(""), '</div><div class="e1big" dir="ltr">').concat(esc(o[1]), " ").concat(e1Sp(o[1]), '</div><p style="text-align:center"><b>').concat(esc(o[2]), "</b></p></div>");
+        $$("[data-j]", h).forEach((b) => b.onclick = () => {
+          i = +b.dataset.j;
+          S.pop();
+          d();
+        });
+      };
+      d();
+    }
+  });
+  const SHK = { def: "التعاريف", why: "التعليلات", diff: "المقارنات" };
+  if (SUBJ === "arb") Object.assign(SHK, { mean: "معاني المفردات", rule: "القواعد المختصرة", shw: "الشواهد" });
+  const SHX = { rule: 1, shw: 1 };
+  const shLs = (ch) => LESSONS.filter((L) => L.ch === ch);
+  let SHM = null;
+  function shLsOf(q) {
+    if (!SHM) {
+      SHM = {};
+      const tk = (s) => new Set(exToks(s));
+      const per = CHS.map((ch) => shLs(ch).map((L) => tk(JSON.stringify([L.l.t, L.l.idea, L.l.vocab, L.l.slides, L.l.check]).replace(/[{}"\[\]:,]/g, " "))));
+      const df = per.map((ls) => {
+        const m = {};
+        ls.forEach((S2) => S2.forEach((t) => m[t] = (m[t] || 0) + 1));
+        return m;
+      });
+      QB().forEach((x) => {
+        const ci = x.c - 1, ch = CHS[ci];
+        if (!ch || !SHK[x.k]) return;
+        const Ls = shLs(ch);
+        let i = -1;
+        if (x.ls) {
+          const p = String(x.ls).split("-").map(Number);
+          const id = p.length === 3 ? x.ls : "".concat(p[0], "-1-").concat(p[1]);
+          i = Ls.findIndex((L) => L.id === id);
+          if (i < 0 && p.length === 2) i = p[1] - 1;
+        }
+        if (i < 0 && x.pg && !x.bk && typeof lsPg === "function") i = Ls.findIndex((L) => {
+          const r = lsPg(L);
+          return r && x.pg >= r[0] && x.pg <= r[1];
+        });
+        if (i < 0 && Ls.length) {
+          let bs = -1;
+          const T = tk([x.q, x.a].join(" "));
+          (per[ci] || []).forEach((S2, j) => {
+            let sc = 0;
+            T.forEach((t) => {
+              if (S2.has(t)) sc += 1 / (df[ci][t] || 1);
+            });
+            if (sc > bs) {
+              bs = sc;
+              i = j;
+            }
+          });
+        }
+        SHM[x.id] = i < Ls.length ? i : -1;
+      });
+    }
+    return SHM[q.id] == null ? -1 : SHM[q.id];
+  }
+  function shTb(q) {
+    if (q.tb) return q;
+    const a = String(q.a || "").split("|").length > 1 && /:\s/.test(q.a) ? q.a : String(q.a || "").split("|")[0];
+    if (a.includes(" | ")) {
+      const R = a.split(" | ").map((r) => r.split(/\s+—\s+/).map((c) => {
+        const m4 = c.match(/^([^:]{1,30}):\s*(.+)$/);
+        return m4 ? [m4[1].trim(), m4[2].trim()] : null;
+      }));
+      if (R.length > 1 && R.every((r) => r.every(Boolean) && r.length === R[0].length && r.every((c, j) => c[0] === R[0][j][0])))
+        return { tb: { h: R[0].map((c) => c[0]), r: R.map((r) => [""].concat(r.map((c) => c[1]))) } };
+    }
+    const P2 = [];
+    const re = /(^|[.؛]\s+)([^:.،؛\n]{2,45}?):\s+/g;
+    let m;
+    while (m = re.exec(a)) P2.push({ n: m[2].trim(), s: m.index + m[1].length, e: re.lastIndex });
+    if (P2.length >= 2 && P2.length <= 3 && P2[0].s === 0) {
+      const c = P2.map((p, i) => a.slice(p.e, i + 1 < P2.length ? P2[i + 1].s : a.length).trim().replace(/[.؛]\s*$/, ""));
+      if (c.every((x) => x.length > 1)) return { tb: { h: P2.map((p) => p.n), r: [[""].concat(c)] } };
+    }
+    const m2 = a.match(/^(ال\S+[^،؛]*?.*?)[،؛]\s*(?:أما\s+|و)(ال\S+.*)$/);
+    if (m2) {
+      const A = m2[1].trim(), B = m2[2].trim().replace(/[.]\s*$/, "");
+      const wa = A.split(/\s+/), wb = B.split(/\s+/);
+      const Q = " " + String(q.q || "").replace(/[.؟?:]/g, " ") + " ";
+      const pre = (w) => {
+        for (let k = Math.min(4, w.length - 2); k >= 1; k--) {
+          if (Q.includes(w.slice(0, k).join(" "))) return k;
+        }
+        return 0;
+      };
+      let ka = pre(wa), kb = pre(wb);
+      if (!ka || !kb) {
+        ka = kb = wa[0] === wb[0] ? 2 : 1;
+      }
+      if (wa.length > ka + 1 && wb.length > kb + 1 && wa.slice(0, ka).join(" ") !== wb.slice(0, kb).join(" ")) return { tb: { h: [wa.slice(0, ka).join(" "), wb.slice(0, kb).join(" ")], r: [["", wa.slice(ka).join(" "), wb.slice(kb).join(" ")]] } };
+    }
+    return null;
+  }
+  if (typeof QB === "function" && QB().some((q) => SHK[q.k])) {
+    const NI = NAV.findIndex((x) => x[0] === "glossary");
+    NAV.splice(NI < 0 ? NAV.length : NI, 0, ["sheets", "print", "ملخصات للطباعة"]);
+    const items = (c, li, k) => SHX[k] ? ((CHS[c - 1].c.sheet || {})[k] || []).filter((x) => li < 0 || x[0] === li + 1).map((x, i) => ({ id: k + c + "-" + i, k, c, q: x[1], a: x[2] || "" })) : QB().filter((q) => q.c === c && q.k === k && (li < 0 || shLsOf(q) === li));
+    const body = (c, li, ks, A) => {
+      const F = GEN0 === "f";
+      const V = { def: F ? "عرّفي" : "عرّف", why: F ? "علّلي" : "علّل" };
+      const LSN = SUBJ === "arb" ? LESSONS.filter((L) => L.ch === CHS[c - 1]).map((L) => L.l.t.split(":")[0]) : [];
+      return ks.map((k) => {
+        const Q = items(c, li, k);
+        if (!Q.length) return "";
+        if (k === "mean") return '<section class="shs-sec"><h3>'.concat(SHK[k], " <small>(").concat(n(Q.length), ')</small></h3><table class="cmp shs-mn"><tr><th>المفردة</th><th>معناها</th><th>المفردة</th><th>معناها</th></tr>').concat(Q.map((q, i) => i % 2 ? "" : "<tr>".concat([q, Q[i + 1]].map((z) => z ? "<td><b>".concat(esc(z.q), "</b></td><td>").concat(A ? esc(z.a) : "", "</td>") : "<td></td><td></td>").join(""), "</tr>")).join(""), "</table></section>");
+        if (SHX[k]) return '<section class="shs-sec"><h3>'.concat(SHK[k], " <small>(").concat(n(Q.length), ')</small></h3><ol class="shs-ol">').concat(Q.map((q, i) => "<li>".concat(q.a && (!i || Q[i - 1].a !== q.a) ? '<small class="muted">'.concat(esc(q.a), "</small>") : "").concat(md(q.q), "</li>")).join(""), "</ol></section>");
+        return '<section class="shs-sec"><h3>'.concat(SHK[k], " <small>(").concat(n(Q.length), ')</small></h3><ol class="shs-ol">').concat(Q.map((q) => {
+          const qt = k === "diff" ? md(q.q) : "<b>".concat(md(q.q), "</b>");
+          let a;
+          if (!A) a = '<div class="shs-blank"></div>';
+          else if (k === "diff") {
+            const t = shTb(q);
+            a = t ? dTb(t) : '<div class="shs-a">'.concat(md(String(q.a || "").split("|")[0]), "</div>");
+          } else a = '<div class="shs-a">'.concat(md(String(q.a || "").split("|")[0]), "</div>");
+          return "<li>".concat(V[k] ? '<span class="shs-v">'.concat(V[k], ":</span> ") : "").concat(qt).concat(q.bk ? ' <span class="shs-bk">من أسئلة الكتاب</span>' : "").concat(a, "</li>");
+        }).join(""), "</ol></section>");
+      }).join("");
+    };
+    PAGES.sheets = (c0, l0) => {
+      const chs = CHS.map((ch, i) => i + 1).filter((c2) => QB().some((q) => q.c === c2 && SHK[q.k]));
+      if (!chs.length) return go("dash");
+      const F = GEN0 === "f";
+      let c = chs.includes(+c0) ? +c0 : chs[0], li = l0 == null || l0 === "" ? -1 : +l0, ks = LS.get("shK", Object.keys(SHK)), A = LS.get("shA", true);
+      const v = $("#view");
+      const draw = () => {
+        const ch = CHS[c - 1], Ls = shLs(ch);
+        if (li >= Ls.length) li = -1;
+        const tt = "".concat(ch.c.t || ch.u.t) + (li >= 0 ? " — الدرس: ".concat(Ls[li].l.t) : "");
+        const b = body(c, li, ks, A);
+        v.innerHTML = '<div class="page-h"><h2>'.concat(ui("print", 24), ' ملخصات للطباعة</h2><p class="muted">').concat(SUBJ === "arb" ? "التعاريف والتعليلات والمقارنات والمعاني والقواعد المختصرة والشواهد" : "التعاريف والتعليلات والمقارنات (جداول) من بنك الأسئلة", " — ").concat(F ? "اختاري" : "اختر", " ").concat(CW, " أو الدرس ثم ").concat(F ? "اطبعي" : "اطبع", '.</p></div>\n   <div class="card pad shs-ctl">\n    <div class="row" style="flex-wrap:wrap;gap:6px">').concat(chs.map((x) => '<button type="button" class="chip '.concat(x === c ? "on" : "", '" data-c="').concat(x, '" title="').concat(esc(CHS[x - 1].c.t || ""), '">').concat(ONEU ? esc(UL(CHS[x - 1].u)) : "الفصل ".concat(n(x)), "</button>")).join(""), '</div>\n    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><label>النطاق: <select class="tin" id="shl"><option value="-1">').concat(CW, " ").concat(ONEU ? "كاملة" : "كاملًا", "</option>").concat(Ls.map((L, i) => '<option value="'.concat(i, '" ').concat(i === li ? "selected" : "", ">").concat(n(i + 1), ". ").concat(esc(L.l.t), "</option>")).join(""), "</select></label>\n     ").concat(Object.keys(SHK).map((k) => '<label class="chk"><input type="checkbox" data-k="'.concat(k, '" ').concat(ks.includes(k) ? "checked" : "", "> ").concat(SHK[k], "</label>")).join(""), '\n     <label class="chk"><input type="checkbox" id="sha" ').concat(A ? "checked" : "", '> مع الأجوبة</label>\n     <span class="sp"></span><button class="btn c" id="shp">').concat(ui("print", 17), ' طباعة</button></div></div>\n   <div class="card pad shs" id="shdoc"><div class="shs-h"><b>').concat(esc(C.title), " — ").concat(esc(C.grade), "</b><span>").concat(esc(tt), "</span></div>").concat(b || '<p class="muted">لا توجد أسئلة من هذه الأنواع في هذا النطاق.</p>', "</div>");
+        $$("[data-c]", v).forEach((x) => x.onclick = () => {
+          S.click && S.click();
+          c = +x.dataset.c;
+          li = -1;
+          draw();
+        });
+        $("#shl", v).onchange = (e) => {
+          li = +e.target.value;
+          draw();
+        };
+        $$("[data-k]", v).forEach((x) => x.onchange = () => {
+          ks = Object.keys(SHK).filter((k) => $("[data-k=".concat(k, "]"), v).checked);
+          LS.set("shK", ks);
+          draw();
+        });
+        $("#sha", v).onchange = (e) => {
+          A = e.target.checked;
+          LS.set("shA", A);
+          draw();
+        };
+        $("#shp", v).onclick = () => {
+          let w = document.getElementById("shpr");
+          if (w) w.remove();
+          w = document.createElement("div");
+          w.id = "shpr";
+          w.dir = "rtl";
+          w.innerHTML = $("#shdoc", v).innerHTML;
+          document.body.appendChild(w);
+          document.body.classList.add("print-sh");
+          const done = () => {
+            document.body.classList.remove("print-sh");
+            w.remove();
+            removeEventListener("afterprint", done);
+          };
+          addEventListener("afterprint", done);
+          setTimeout(() => {
+            print();
+            setTimeout(() => {
+              if (document.body.contains(w)) done();
+            }, 1500);
+          }, 100);
+        };
+      };
+      draw();
+    };
+    PAGES.b3sum = (...a) => PAGES.sheets(...a);
+    const L0 = PAGES.lesson;
+    PAGES.lesson = (...a) => {
+      L0(...a);
+      const L = LESSONS.find((x) => x.id === a[0]);
+      const v = $("#view");
+      if (!L || !v || $(".shs-go", v)) return;
+      const c = CHS.indexOf(L.ch) + 1;
+      if (!Object.keys(SHK).some((k) => items(c, L.i, k).length)) return;
+      const host = $(".lesson-h,.page-h,h1,h2", v);
+      if (!host) return;
+      host.insertAdjacentHTML("afterend", '<a class="btn ghost sm shs-go noprint" href="#/sheets/'.concat(c, "/").concat(L.i, '" style="margin:6px 0">').concat(ui("print", 15), " تعاريف وتعليلات ومقارنات هذا الدرس للطباعة</a>"));
+    };
+  }
+  const BD_LRI = "⁦", BD_PDI = "⁩", BD_RX = /[⁦⁩]/g, BD_AR = /[ء-ي]/;
+  const BD_RUN = /[0-9A-Za-z²³¹⁰-₟′″√∛π∞°%=+\-−×÷*\/^<>≤≥≠≈±()\[\]{}|.,∩∪∈∉⊂⊆∅⟹⟸⇒⇐→←↔∠△⊥∥ ]+/g;
+  const BD_KEY = /[0-9A-Za-z√∛π]/;
+  function bdTrim(s, a) {
+    let b = a + s.length;
+    const cnt = (t, o, c) => t.split(o).length - 1 - (t.split(c).length - 1);
+    for (let k = 0; k < 8; k++) {
+      let t = s, ch = false;
+      const m1 = t.match(/^[\s.,]+/);
+      if (m1) {
+        a += m1[0].length;
+        t = t.slice(m1[0].length);
+        ch = true;
+      }
+      const m2 = t.match(/[\s.,]+$/);
+      if (m2) {
+        t = t.slice(0, t.length - m2[0].length);
+        ch = true;
+      }
+      for (const [o, c] of [["(", ")"], ["[", "]"], ["{", "}"]]) {
+        const d = cnt(t, o, c);
+        if (d > 0) {
+          if (t.endsWith(o)) {
+            t = t.slice(0, -1);
+            ch = true;
+          } else if (t.startsWith(o)) {
+            a += 1;
+            t = t.slice(1);
+            ch = true;
+          }
+        } else if (d < 0) {
+          if (t.startsWith(c)) {
+            a += 1;
+            t = t.slice(1);
+            ch = true;
+          } else if (t.endsWith(c)) {
+            t = t.slice(0, -1);
+            ch = true;
+          }
+        }
+      }
+      s = t;
+      if (!ch) break;
+    }
+    for (const [o, c] of [["(", ")"], ["[", "]"], ["{", "}"]]) if (cnt(s, o, c)) return [a, a, ""];
+    return [a, a + s.length, s];
+  }
+  function bdBlock(el) {
+    const nodes = [];
+    let dirty = false;
+    const walk = (e) => {
+      for (const c of e.childNodes) {
+        if (c.nodeType === 3) {
+          if (BD_RX.test(c.data)) {
+            c.data = c.data.replace(BD_RX, "");
+            dirty = true;
+          }
+          BD_RX.lastIndex = 0;
+          nodes.push(c);
+        } else if (c.nodeType === 1) {
+          const tg = c.tagName;
+          if (tg === "BR") {
+            nodes.push(null);
+            continue;
+          }
+          if (c.hasAttribute("data-nobd")) continue;
+          if (/^(svg|SVG|SCRIPT|STYLE|INPUT|SELECT|TEXTAREA|CANVAS)$/.test(tg)) continue;
+          if (getComputedStyle(c).display === "inline") walk(c);
+          else nodes.push(null);
+        }
+      }
+    };
+    walk(el);
+    let segs = [[]];
+    nodes.forEach((n2) => {
+      if (n2) segs[segs.length - 1].push(n2);
+      else segs.push([]);
+    });
+    for (const sg of segs) {
+      if (!sg.length) continue;
+      let S2 = "";
+      const off = [];
+      sg.forEach((t) => {
+        off.push(S2.length);
+        S2 += t.data;
+      });
+      if (!/\S/.test(S2)) continue;
+      const ins = [];
+      BD_RUN.lastIndex = 0;
+      let m;
+      while (m = BD_RUN.exec(S2)) {
+        const [a, b, t] = bdTrim(m[0], m.index);
+        if (!t || !BD_KEY.test(t) || /^[\s٠-٩.,]+$/.test(t)) continue;
+        ins.push([a, b]);
+      }
+      for (let i = ins.length - 1; i >= 0; i--) {
+        const [a, b] = ins[i];
+        const at = (p, end) => {
+          for (let j = 0; j < sg.length; j++) {
+            const L = sg[j].data.length;
+            if (end ? p > off[j] && p <= off[j] + L : p >= off[j] && p < off[j] + L) return [sg[j], p - off[j]];
+          }
+          return [sg[end ? sg.length - 1 : 0], end ? sg[sg.length - 1].data.length : 0];
+        };
+        const [nb, ob] = at(b, true);
+        nb.data = nb.data.slice(0, ob) + BD_PDI + nb.data.slice(ob);
+        const [na, oa] = at(a, false);
+        na.data = na.data.slice(0, oa) + BD_LRI + na.data.slice(oa);
+      }
+    }
+  }
+  function bdSvg(root) {
+    root.querySelectorAll("svg text,svg tspan").forEach((t) => {
+      if (t.children.length) return;
+      const s = t.textContent.replace(BD_RX, "");
+      if (!s.trim() || BD_AR.test(s) || !/[−\-+=<>()]/.test(s)) {
+        if (s !== t.textContent) t.textContent = s;
+        return;
+      }
+      const w = BD_LRI + s + BD_PDI;
+      if (t.textContent !== w) t.textContent = w;
+    });
+  }
+  function bdSel(root) {
+    root.querySelectorAll("select").forEach((s) => {
+      if (s.dataset.bd) return;
+      s.dataset.bd = 1;
+      const tx = [...s.options].map((o) => o.textContent).join(" ");
+      if (tx && !BD_AR.test(tx) && /[0-9A-Za-z]/.test(tx)) {
+        s.dir = "ltr";
+        s.style.textAlign = "left";
+      }
+    });
+  }
+  function bidiFix(root) {
+    if (!root) return;
+    bdSvg(root);
+    bdSel(root);
+    for (const e of [root, ...root.querySelectorAll("*")]) {
+      if (e.closest("svg,[data-nobd]") || /^(SCRIPT|STYLE|INPUT|SELECT|OPTION|TEXTAREA|CANVAS)$/.test(e.tagName)) continue;
+      const cs = getComputedStyle(e);
+      if (cs.display === "inline" || cs.direction !== "rtl") continue;
+      const has = [...e.childNodes].some((c) => c.nodeType === 3 ? /\S/.test(c.data) : c.nodeType === 1 && c.tagName !== "svg" && getComputedStyle(c).display === "inline" && /\S/.test(c.textContent));
+      if (has) bdBlock(e);
+    }
+  }
+  {
+    let q = null, busy = false;
+    const obs = new MutationObserver(() => {
+      if (busy || q) return;
+      q = requestAnimationFrame(() => {
+        q = null;
+        busy = true;
+        try {
+          document.querySelectorAll(".labhost,.mem2,.g-info").forEach(bidiFix);
+        } catch (e) {
+          console.warn(e);
+        }
+        obs.takeRecords();
+        busy = false;
+      });
+    });
+    const go2 = () => obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    if (document.body) go2();
+    else addEventListener("DOMContentLoaded", go2);
+  }
+  const CALC_P6 = document.documentElement.getAttribute("data-g") === "p6";
+  const CALC_C6 = document.documentElement.getAttribute("data-g") === "c6";
+  const CALC_C4 = document.documentElement.getAttribute("data-g") === "c4";
+  const CALC_ON = SUBJ === "math" || CALC_P6 || CALC_C6 || CALC_C4;
+  function calcEval(src, deg, ans) {
+    let s = String(src).replace(/\s+/g, "").replace(/−/g, "-").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/،|٫/g, ".");
+    const op = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+    if (op > 0) s += ")".repeat(op);
+    const FN = ["sin⁻¹", "cos⁻¹", "tan⁻¹", "sin", "cos", "tan", "log", "ln", "√", "∛", "abs"];
+    const T = [];
+    let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      const m = s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);
+      if (m) {
+        T.push({ t: "n", v: parseFloat(m[1]) });
+        i += m[1].length;
+        continue;
+      }
+      const f = FN.find((f2) => s.startsWith(f2, i));
+      if (f) {
+        T.push({ t: "f", v: f });
+        i += f.length;
+        continue;
+      }
+      if (s.startsWith("Ans", i)) {
+        T.push({ t: "n", v: ans || 0 });
+        i += 3;
+        continue;
+      }
+      if (c === "π") {
+        T.push({ t: "n", v: Math.PI });
+        i++;
+        continue;
+      }
+      if (c === "e") {
+        T.push({ t: "n", v: Math.E });
+        i++;
+        continue;
+      }
+      if ("+-×÷*/^()!%²³".includes(c)) {
+        T.push({ t: "o", v: { "*": "×", "/": "÷" }[c] || c });
+        i++;
+        continue;
+      }
+      throw new Error("syntax");
+    }
+    let p = 0;
+    const pk = () => T[p], nx = () => T[p++];
+    const isO = (v2) => pk() && pk().t === "o" && pk().v === v2;
+    const startsPrim = () => {
+      const k = pk();
+      return k && (k.t === "n" || k.t === "f" || k.t === "o" && k.v === "(");
+    };
+    const toR = (x) => deg ? x * Math.PI / 180 : x, frR = (x) => deg ? x * 180 / Math.PI : x;
+    const r12 = (x) => Math.abs(x) < 1e-12 ? 0 : +x.toPrecision(13);
+    const apply = (f, x) => {
+      switch (f) {
+        case "sin":
+          return r12(Math.sin(toR(x)));
+        case "cos":
+          return r12(Math.cos(toR(x)));
+        case "tan": {
+          const c = r12(Math.cos(toR(x)));
+          if (c === 0) throw new Error("math");
+          return r12(Math.tan(toR(x)));
+        }
+        case "sin⁻¹":
+          if (x < -1 || x > 1) throw new Error("math");
+          return frR(Math.asin(x));
+        case "cos⁻¹":
+          if (x < -1 || x > 1) throw new Error("math");
+          return frR(Math.acos(x));
+        case "tan⁻¹":
+          return frR(Math.atan(x));
+        case "log":
+          if (x <= 0) throw new Error("math");
+          return Math.log10(x);
+        case "ln":
+          if (x <= 0) throw new Error("math");
+          return Math.log(x);
+        case "√":
+          if (x < 0) throw new Error("math");
+          return Math.sqrt(x);
+        case "∛":
+          return Math.cbrt(x);
+        case "abs":
+          return Math.abs(x);
+      }
+    };
+    const fact = (x) => {
+      if (x < 0 || !Number.isInteger(x) || x > 170) throw new Error("math");
+      let r = 1;
+      for (let k = 2; k <= x; k++) r *= k;
+      return r;
+    };
+    function expr() {
+      let v2 = term();
+      while (isO("+") || isO("-")) {
+        const o = nx().v, b = term();
+        v2 = o === "+" ? v2 + b : v2 - b;
+      }
+      return v2;
+    }
+    function term() {
+      let v2 = unary();
+      for (; ; ) {
+        if (isO("×") || isO("÷")) {
+          const o = nx().v, b = unary();
+          if (o === "÷" && b === 0) throw new Error("div");
+          v2 = o === "×" ? v2 * b : v2 / b;
+        } else if (startsPrim()) v2 *= unary();
+        else break;
+      }
+      return v2;
+    }
+    function unary() {
+      if (isO("-")) {
+        nx();
+        return -unary();
+      }
+      if (isO("+")) {
+        nx();
+        return unary();
+      }
+      return power();
+    }
+    function power() {
+      const b = post();
+      if (isO("^")) {
+        nx();
+        const e = unary();
+        const r = Math.pow(b, e);
+        if (!isFinite(r) || isNaN(r)) throw new Error("math");
+        return r;
+      }
+      return b;
+    }
+    function post() {
+      let v2 = prim();
+      for (; ; ) {
+        if (isO("!")) {
+          nx();
+          v2 = fact(v2);
+        } else if (isO("%")) {
+          nx();
+          v2 = v2 / 100;
+        } else if (isO("²")) {
+          nx();
+          v2 = v2 * v2;
+        } else if (isO("³")) {
+          nx();
+          v2 = v2 * v2 * v2;
+        } else break;
+      }
+      return v2;
+    }
+    function prim() {
+      const k = nx();
+      if (!k) throw new Error("syntax");
+      if (k.t === "n") return k.v;
+      if (k.t === "f") {
+        const a = isO("(") ? (nx(), (() => {
+          const v2 = expr();
+          if (!isO(")")) throw new Error("syntax");
+          nx();
+          return v2;
+        })()) : post();
+        return apply(k.v, a);
+      }
+      if (k.v === "(") {
+        const v2 = expr();
+        if (!isO(")")) throw new Error("syntax");
+        nx();
+        return v2;
+      }
+      throw new Error("syntax");
+    }
+    if (!T.length) return null;
+    const v = expr();
+    if (p < T.length) throw new Error("syntax");
+    if (!isFinite(v) || isNaN(v)) throw new Error("math");
+    return v;
+  }
+  const calcFmt = (v) => {
+    if (v == null) return "";
+    if (Math.abs(v) >= 1e15 || Math.abs(v) < 1e-9 && v !== 0) {
+      const [m, e] = v.toExponential(9).split("e");
+      return "".concat(+m, " × 10^").concat(+e);
+    }
+    return String(+v.toPrecision(12)).replace("-", "−");
+  };
+  const calcFrac = (v) => {
+    if (v == null || Number.isInteger(v) || Math.abs(v) > 1e7) return null;
+    let h1 = 1, h0 = 0, k1 = 0, k0 = 1, x = v;
+    for (let i = 0; i < 25; i++) {
+      const a = Math.floor(x);
+      [h1, h0] = [a * h1 + h0, h1];
+      [k1, k0] = [a * k1 + k0, k1];
+      if (k1 > 1e4) return null;
+      if (Math.abs(v - h1 / k1) < 1e-11) break;
+      const f = x - a;
+      if (f < 1e-12) break;
+      x = 1 / f;
+    }
+    if (k1 > 1e4 || Math.abs(v - h1 / k1) > 1e-9) return null;
+    const p = h1, q = k1;
+    let mix = "";
+    if (Math.abs(p) > q) {
+      const w = Math.trunc(p / q), r = Math.abs(p % q);
+      mix = " = ".concat(w < 0 ? "−" : "").concat(Math.abs(w), " ").concat(r, "/").concat(q);
+    }
+    return "".concat(p < 0 ? "−" : "").concat(Math.abs(p), "/").concat(q).concat(mix);
+  };
+  function calcUI(host, mini) {
+    const st = { E: [], deg: LS.get("calcDeg", true), inv: false, ans: 0, H: LS.get("calcH", []), done: false, ar: false };
+    const SCI = [["2nd", "inv"], ["DEG", "deg"], ["x²", "²"], ["xʸ", "^"], ["sin", "sin("], ["cos", "cos("], ["tan", "tan("], ["√", "√("], ["log", "log("], ["ln", "ln("], ["x³", "³"], ["∛", "∛("], ["π", "π"], ["e", "e"], ["n!", "!"], ["|x|", "abs("], ["(", "("], [")", ")"], ["1/x", "^(−1)"], ["%", "%"]];
+    if (CALC_C6) {
+      SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);
+      SCI.push(["R", "(8.314)"], ["R(atm)", "(0.082)"], ["Nₐ", "(6.02×10^23)"], ["F", "(96500)"], ["273", "(273)"], ["1/x", "^(−1)"]);
+    }
+    if (CALC_C4) {
+      SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);
+      SCI.push(["Nₐ", "(6.023×10^23)"], ["R(atm)", "(0.082)"], ["1/x", "^(−1)"], ["273", "(273)"]);
+    }
+    if (CALC_P6) {
+      SCI.splice(18, 2, ["×10ˣ", "×10^("], ["%", "%"]);
+      SCI.push(["ε₀", "(8.85×10^(−12))"], ["qₑ", "(1.6×10^(−19))"], ["h", "(6.63×10^(−34))"], ["c", "(3×10^8)"], ["mₑ", "(9.11×10^(−31))"], ["1/x", "^(−1)"]);
+    }
+    const NUM = [["7"], ["8"], ["9"], ["÷", "÷", "op"], ["4"], ["5"], ["6"], ["×", "×", "op"], ["1"], ["2"], ["3"], ["−", "−", "op"], ["0"], ["."], ["(−)", "−"], ["+", "+", "op"], ["Ans", "Ans", "fn"], ["DEL", "del", "fn"], ["AC", "ac", "fn"], ["=", "eq", "eq"]];
+    const INV = { "sin(": ["sin⁻¹", "sin⁻¹("], "cos(": ["cos⁻¹", "cos⁻¹("], "tan(": ["tan⁻¹", "tan⁻¹("], "log(": ["10ˣ", "10^("], "ln(": ["eˣ", "e^("], "²": ["√", "√("], "³": ["∛", "∛("] };
+    host.innerHTML = '<div class="calc '.concat(mini ? "cmini" : "", '" dir="ltr"><div class="calc-scr"><div class="calc-st"><span id="cdg">').concat(st.deg ? "DEG" : "RAD", '</span><span id="cin"></span><span class="sp"></span><button class="calc-ar" id="car" title="الأرقام العربية">١٢٣</button></div><div class="calc-ex" id="cex">&nbsp;</div><div class="calc-rs" id="crs">0</div><div class="calc-fr" id="cfr"></div></div>\n  <div class="calc-keys"><div class="calc-sci">').concat(SCI.map(([l, v]) => '<button data-k="'.concat(esc(v), '" data-l="').concat(esc(l), '" class="ck sci">').concat(l, "</button>")).join(""), '</div><div class="calc-num">').concat(NUM.map(([l, v, c]) => '<button data-k="'.concat(esc(v || l), '" class="ck ').concat(c || "d", '">').concat(l, "</button>")).join(""), "</div></div>\n  ").concat(mini ? "" : '<div class="calc-h" dir="rtl"><h3>'.concat(ui("list", 16), ' السجل</h3><ol id="chs"></ol><button class="btn ghost sm" id="chc">').concat(ui("refresh", 14), " مسح السجل</button></div>"), "</div>");
+    const D = (x) => st.ar ? String(x).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) : x;
+    const show = () => {
+      const ex = st.E.join("");
+      $("#cex", host).textContent = D(ex) || " ";
+      let v = null, err = "";
+      try {
+        v = calcEval(ex, st.deg, st.ans);
+      } catch (e) {
+        err = e.message;
+      }
+      const r = $("#crs", host);
+      r.classList.toggle("pre", !st.done);
+      if (st.done && err) {
+        r.textContent = err === "div" ? "لا يمكن القسمة على صفر" : err === "math" ? "خطأ رياضي" : "خطأ في الصيغة";
+        r.classList.add("err");
+      } else {
+        r.classList.remove("err");
+        r.textContent = v == null ? st.done ? "0" : " " : D(calcFmt(v));
+      }
+      const fr = v != null && !err ? calcFrac(v) : null;
+      $("#cfr", host).textContent = fr ? D("= " + fr) : "";
+      $("#cin", host).textContent = st.inv ? "2nd" : "";
+      $$(".ck.sci", host).forEach((b) => {
+        const k = b.dataset.k;
+        const iv = st.inv && INV[k];
+        b.textContent = iv ? iv[0] : b.dataset.l;
+        b.classList.toggle("iv", !!iv);
+      });
+      $('[data-k="inv"]', host).classList.toggle("on", st.inv);
+      const hs = $("#chs", host);
+      if (hs) hs.innerHTML = st.H.length ? st.H.map((x, i) => '<li data-i="'.concat(i, '"><span dir="ltr">').concat(esc(D(x[0])), '</span><b dir="ltr">= ').concat(esc(D(x[1])), "</b></li>")).join("") : '<li class="muted">لا عمليات بعد</li>';
+      if (hs) $$("li[data-i]", hs).forEach((li) => li.onclick = () => {
+        st.E = [st.H[+li.dataset.i][0]];
+        st.done = false;
+        show();
+      });
+    };
+    const press = (k) => {
+      S.click && S.click();
+      if (k === "inv") {
+        st.inv = !st.inv;
+        return show();
+      }
+      if (k === "deg") {
+        st.deg = !st.deg;
+        LS.set("calcDeg", st.deg);
+        $("#cdg", host).textContent = st.deg ? "DEG" : "RAD";
+        $('[data-k="deg"]', host).textContent = st.deg ? "DEG" : "RAD";
+        return show();
+      }
+      if (k === "ac") {
+        st.E = [];
+        st.done = false;
+        return show();
+      }
+      if (k === "del") {
+        if (st.done) {
+          st.done = false;
+        } else st.E.pop();
+        return show();
+      }
+      if (k === "eq") {
+        const ex = st.E.join("");
+        if (!ex) return;
+        st.done = true;
+        try {
+          const v = calcEval(ex, st.deg, st.ans);
+          st.ans = v;
+          st.H.unshift([ex, calcFmt(v)]);
+          st.H = st.H.slice(0, 12);
+          LS.set("calcH", st.H);
+        } catch (e) {
+        }
+        return show();
+      }
+      if (st.inv && INV[k]) {
+        k = INV[k][1];
+        st.inv = false;
+      }
+      if (st.done) {
+        const ok = /^[+\-−×÷^²³!%]/.test(k) || k === "^(−1)";
+        st.E = ok ? ["Ans"] : [];
+        st.done = false;
+      }
+      st.E.push(k);
+      show();
+    };
+    $$(".ck", host).forEach((b) => b.onclick = () => press(b.dataset.k));
+    $("#car", host).onclick = () => {
+      st.ar = !st.ar;
+      $("#car", host).classList.toggle("on", st.ar);
+      show();
+    };
+    const chc = $("#chc", host);
+    if (chc) chc.onclick = () => {
+      st.H = [];
+      LS.set("calcH", []);
+      show();
+    };
+    const kd = (e) => {
+      var _a;
+      if (!document.body.contains(host)) {
+        removeEventListener("keydown", kd);
+        return;
+      }
+      if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+      if (mini && ((_a = host.closest(".calc-fl")) == null ? void 0 : _a.hidden)) return;
+      const K = { Enter: "eq", "=": "eq", Backspace: "del", Escape: "ac", "*": "×", "/": "÷", "-": "−", "+": "+", "^": "^", "(": "(", ")": ")", ".": ".", "!": "!", "%": "%", p: "π", s: "sin(", c: "cos(", t: "tan(", r: "√(", l: "log(" };
+      let k = /^\d$/.test(e.key) ? e.key : K[e.key];
+      if (!k) return;
+      e.preventDefault();
+      press(k);
+    };
+    addEventListener("keydown", kd);
+    show();
+    return { set: (ex) => {
+      st.E = [ex];
+      st.done = false;
+      press("eq");
+    } };
+  }
+  PAGES.calc = () => {
+    $("#view").innerHTML = '<div class="u1"><div class="sec-h"><h2>'.concat(ui("calc", 22), " الحاسبة العلمية</h2><small>").concat(mv("استعمل", "استعملي"), ' لوحة المفاتيح أيضًا: الأرقام والعمليات، Enter للنتيجة، Backspace للحذف. وتظهر النتيجة كسرًا عاديًا عند الإمكان.</small></div><div class="card pad" id="calcp"></div>\n <div class="card pad calc-help"><h3>').concat(ui("bulb", 18), " أمثلة ").concat(mv("جرّبها", "جرّبيها"), '</h3><div class="calc-ex2">').concat(["(−3)² + 4 × 5", "2^10", "√(144) + ∛(27)", "3/4 + 5/6", "sin(30) + cos(60)", "5! ÷ 3!", "25% × 80", "1.25 × 10^3"].map((x) => '<button class="btn ghost sm" data-x="'.concat(esc(x), '" dir="ltr">').concat(esc(x), "</button>")).join(""), "</div></div></div>");
+    const api = calcUI($("#calcp"), false);
+    $$("[data-x]").forEach((b) => b.onclick = () => api.set(b.dataset.x.replace(/\//g, "÷")));
+  };
+  function calcFloat() {
+    let w = $(".calc-fl");
+    if (w) {
+      w.hidden = !w.hidden;
+      return;
+    }
+    w = document.createElement("div");
+    w.className = "calc-fl";
+    w.innerHTML = '<div class="calc-flh">'.concat(ui("calc", 16), ' <b>الحاسبة العلمية</b><span class="sp"></span><a href="#/calc" class="ib sm" title="فتح في صفحة كاملة">').concat(ui("full", 15), '</a><button class="ib sm" id="cflx" title="إغلاق">').concat(ui("x", 15), '</button></div><div class="calc-flb"></div>');
+    document.body.appendChild(w);
+    calcUI($(".calc-flb", w), true);
+    $("#cflx", w).onclick = () => w.hidden = true;
+    $("a", w).onclick = () => w.hidden = true;
+    const hd = $(".calc-flh", w);
+    let d = null;
+    hd.onpointerdown = (e) => {
+      if (e.target.closest("button,a")) return;
+      const r = w.getBoundingClientRect();
+      d = [e.clientX - r.left, e.clientY - r.top];
+      hd.setPointerCapture(e.pointerId);
+    };
+    hd.onpointermove = (e) => {
+      if (!d) return;
+      w.style.left = Math.max(0, Math.min(innerWidth - w.offsetWidth, e.clientX - d[0])) + "px";
+      w.style.top = Math.max(0, Math.min(innerHeight - 60, e.clientY - d[1])) + "px";
+      w.style.right = "auto";
+      w.style.bottom = "auto";
+    };
+    hd.onpointerup = () => d = null;
+  }
+  if (CALC_ON) {
+    const SH0 = shell;
+    shell = function(...a) {
+      const r = SH0.apply(this, a);
+      const th = $("#thm");
+      if (th && !$("#calcb")) th.insertAdjacentHTML("beforebegin", '<button class="ib" id="calcb" title="الحاسبة العلمية">'.concat(ui("calc"), "</button>"));
+      const b = $("#calcb");
+      if (b) b.onclick = () => {
+        S.click();
+        calcFloat();
+      };
+      return r;
+    };
+  }
+  (function() {
+    const H2 = document.documentElement, SJ = H2.getAttribute("data-subj");
+    if (SJ !== "chem" && SJ !== "math") return;
+    if (window.__spad) return;
+    window.__spad = 1;
+    const SUB = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉", "+": "₊", "-": "₋", "(": "₍", ")": "₎" }, SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻", "(": "⁽", ")": "⁾", "n": "ⁿ", "x": "ˣ", "=": "⁼" }, AR2 = "٠١٢٣٤٥٦٧٨٩";
+    const T = {
+      chem: ["كيمياء", [["أدلة سفلية", "₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉"], ["أسس وشحنات", "⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁻ ²⁺ ³⁺ ²⁻ ³⁻"], ["أسهم التفاعل", "→ ⇌ ← ↑ ↓"], ["الحالات والظروف", ["(s)", "(l)", "(g)", "(aq)", "Δ", "°C", "·", "[ ]"]], ["أيونات شائعة", ["OH⁻", "H⁺", "H₃O⁺", "NH₄⁺", "NO₃⁻", "SO₄²⁻", "CO₃²⁻", "PO₄³⁻", "HCO₃⁻", "Cl⁻", "e⁻"]], ["ثوابت ورموز", ["Kc", "Kp", "Ka", "Kb", "Kw", "Ksp", "pH", "pOH", "Nₐ", "R", "F", "ΔH", "ΔS", "ΔG", "E°"]]]],
+      el: ["العناصر", [["لا فلزات", ["H", "He", "C", "N", "O", "F", "Ne", "P", "S", "Cl", "Ar", "Se", "Br", "Kr", "I", "Xe"], "n"], ["أشباه فلزات", ["B", "Si", "Ge", "As", "Sb", "Te"], "g"], ["فلزات", ["Li", "Be", "Na", "Mg", "Al", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Rb", "Sr", "Ag", "Sn", "Ba", "Pt", "Au", "Hg", "Pb", "U"], "m"]]],
+      unit: ["وحدات", [["وحدات", ["g", "kg", "mg", "L", "mL", "cm³", "mol", "M", "m", "g/mol", "mol/L", "atm", "K", "°C", "J", "kJ", "kJ/mol", "J/K·mol", "J/g·°C", "s", "V", "A", "C"]]]],
+      math: ["رياضيات", [["عمليات وعلاقات", "+ − × ÷ ± = ≠ ≈ < > ≤ ≥ ∝"], ["أسس وجذور", ["x²", "x³", "xⁿ", "⁻¹", "√", "∛", "|x|", "( )/( )", "×10"]], ["دوال", ["sin", "cos", "tan", "log", "ln", "f(x)", "∑", "∫"]], ["هندسة", ["°", "∠", "△", "⊥", "∥", "≅", "∼", "π", "′", "″"]], ["مجموعات ومنطق", "∈ ∉ ⊂ ⊆ ∪ ∩ ∅ ℕ ℤ ℚ ℝ ∞ ⇒ ⇔ ∴"]]],
+      gr: ["يونانية", [["حروف يونانية", "α β γ δ Δ ε θ λ μ ν π ρ σ Σ τ φ ω Ω"]]],
+      num: ["أرقام", [["أرقام هندية", "٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٫"], ["أرقام لاتينية", "0 1 2 3 4 5 6 7 8 9 ."], ["أقواس", "( ) [ ] { }"]]]
+    };
+    const TABS = SJ === "chem" ? ["chem", "el", "unit", "math", "gr", "num"] : ["math", "gr", "num"];
+    const INS = { "( )/( )": "()/()", "|x|": "||", "[ ]": "[]", "x²": "²", "x³": "³", "xⁿ": "ⁿ", "f(x)": "f()", "×10": "×10^" }, BK = { "()/()": 4, "||": 1, "[]": 1, "f()": 1 };
+    const SEL = ".ex-in,.ex-ta,#pa,.labbox input.tin:not([type=number]):not([type=range]),.labbox textarea";
+    const LG = (k, d) => {
+      var _a;
+      try {
+        return (_a = localStorage.getItem("spad:" + k)) != null ? _a : d;
+      } catch (e) {
+        return d;
+      }
+    }, LSV = (k, v) => {
+      try {
+        localStorage.setItem("spad:" + k, v);
+      } catch (e) {
+      }
+    };
+    let pad, cur = null, tab = LG(SJ + "T", TABS[0]), fm = LG(SJ + "F", SJ === "chem" ? "1" : "0") === "1", su = 0, sp = 0, run = false;
+    if (!TABS.includes(tab)) tab = TABS[0];
+    const st = document.createElement("style");
+    st.textContent = '\n.spd{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#fff;border-top:3px solid var(--primary,#1e2a5a);box-shadow:0 -6px 22px rgba(15,23,61,.2);direction:rtl;display:flex;flex-direction:column;max-height:44vh;font-family:"Plex","Segoe UI",Tahoma,sans-serif}\n.spd[hidden]{display:none}.spd .sb{display:flex;align-items:center;gap:4px;padding:5px 6px;background:var(--navy,#141c3d);color:#fff}\n.spd .sb{flex-wrap:nowrap!important}.spd .sx{flex:none!important;width:auto!important}.spd,.spd *{box-sizing:border-box;max-width:100%}.spd .st{display:flex;gap:3px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.spd .st::-webkit-scrollbar{display:none}\n.spd .st button{background:none;border:0;color:#cdd5f0;border-radius:8px;padding:5px 9px;min-height:0;box-shadow:none;font:700 13px inherit;white-space:nowrap;cursor:pointer}.spd .st button.on{background:#fff;color:var(--navy,#141c3d)}\n.spd .sx{background:#c9a227;color:#141c3d;border:0;border-radius:8px;padding:5px 9px;font-weight:800;cursor:pointer}\n.spd .sm{display:flex;gap:5px;align-items:center;padding:5px 6px;border-bottom:1px solid #dfe4ef;flex-wrap:wrap}\n.spd .sm button{border:1.5px solid #d4dae8;background:#fff;color:#1e2a5a;border-radius:999px;padding:3px 9px;font:700 12.5px inherit;cursor:pointer}.spd .sm button.on{background:#00A6A6;border-color:#00A6A6;color:#fff}\n.spd .sk{overflow-y:auto;padding:6px 7px 8px;display:flex;flex-direction:column;gap:6px}.spd .sk small{display:block;color:#5b6475;font-weight:700;font-size:12px;margin:0 2px 3px}\n.spd .sr{display:flex;flex-wrap:wrap;gap:4px;direction:ltr}\n.spd .k{min-width:42px;height:40px;padding:0 7px;border:1px solid #d4dae8;border-bottom-width:3px;background:#eef1f8;border-radius:9px;font:600 18px "Cambria Math","Segoe UI Symbol","Times New Roman",serif;color:#1f2433;cursor:pointer;touch-action:manipulation;user-select:none}\n.spd .k:active{transform:translateY(2px);border-bottom-width:1px}.spd .k.w{font-size:14.5px}.spd .k.fn{background:#e6eaf6;color:#1e2a5a;font:700 13.5px "Plex","Segoe UI",sans-serif}.spd .k.dl{background:#fde8e8;color:#C62828;font:700 14px "Plex",sans-serif}\n.spd .k.el{min-width:44px;font:700 16px "Segoe UI",sans-serif}.spd .k.m{background:#fdf3d8}.spd .k.n{background:#e6f6f6}.spd .k.g{background:#f3e8f6}\nhtml[data-theme=dark] .spd{background:#151b2e}html[data-theme=dark] .spd .k{background:#232b45;color:#e8ecf7;border-color:#36405e}html[data-theme=dark] .spd .sm{border-color:#2a3350}html[data-theme=dark] .spd .sm button{background:#1d243a;color:#dfe5f6;border-color:#36405e}html[data-theme=dark] .spd .k.m{background:#3a3320}html[data-theme=dark] .spd .k.n{background:#173535}html[data-theme=dark] .spd .k.g{background:#33243a}\nbody.spd-on{padding-bottom:46vh}.c6kb{display:none!important}\n@media(max-width:520px){.spd .k{min-width:36px;height:38px;font-size:16.5px;padding:0 5px}.spd .k.el{min-width:39px;font-size:14.5px}}\n@media print{.spd{display:none!important}body.spd-on{padding-bottom:0}}';
+    document.head.appendChild(st);
+    const fire = () => {
+      cur.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const ok = () => cur && document.body.contains(cur);
+    const put = (s) => {
+      var _a, _b;
+      if (!ok()) return;
+      cur.focus();
+      const a = (_a = cur.selectionStart) != null ? _a : cur.value.length, b = (_b = cur.selectionEnd) != null ? _b : a;
+      cur.value = cur.value.slice(0, a) + s + cur.value.slice(b);
+      const p = a + s.length - (BK[s] || 0);
+      try {
+        cur.setSelectionRange(p, p);
+      } catch (e) {
+      }
+      fire();
+    };
+    const del = () => {
+      if (!ok()) return;
+      cur.focus();
+      let a = cur.selectionStart, b = cur.selectionEnd;
+      if (a === b && a > 0) a--;
+      cur.value = cur.value.slice(0, a) + cur.value.slice(b);
+      try {
+        cur.setSelectionRange(a, a);
+      } catch (e) {
+      }
+      fire();
+    };
+    const mv2 = (d) => {
+      if (!ok()) return;
+      cur.focus();
+      const p = Math.max(0, Math.min(cur.value.length, cur.selectionStart + d));
+      try {
+        cur.setSelectionRange(p, p);
+      } catch (e) {
+      }
+    };
+    const conv = (f) => {
+      if (!ok()) return;
+      const a = cur.selectionStart, b = cur.selectionEnd, all = a === b, x = all ? 0 : a, y = all ? cur.value.length : b, r = [...cur.value.slice(x, y)].map(f).join("");
+      cur.value = cur.value.slice(0, x) + r + cur.value.slice(y);
+      fire();
+    };
+    const ex = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    function draw() {
+      pad.innerHTML = '<div class="sb"><div class="st">'.concat(TABS.map((t) => '<button type="button" data-t="'.concat(t, '" class="').concat(t === tab ? "on" : "", '">').concat(T[t][0], "</button>")).join(""), '</div><button type="button" class="sx" data-x="1" title="إخفاء اللوحة">✕</button></div>\n  <div class="sm"><button type="button" data-m="f" class="').concat(fm ? "on" : "", '" title="').concat(SJ === "chem" ? "الأرقام بعد الحروف تصير أدلة سفلية: H2O ← H₂O، و-> ← →" : "الأرقام بعد الحروف تصير أدلة سفلية: x1 ← x₁", '">تحويل الصيغ</button><button type="button" data-m="s" class="').concat(sp ? "on" : "", '">₂ سفلي</button><button type="button" data-m="u" class="').concat(su ? "on" : "", '">² علوي</button><button type="button" data-c="ar" title="تحويل الأرقام إلى هندية">١٢٣</button><button type="button" data-c="en" title="تحويل الأرقام إلى لاتينية">123</button><small style="color:#5b6475">للأس: <bdi dir="ltr">x^2 → x²</bdi></small></div>\n  <div class="sk">').concat(T[tab][1].map(([n2, ks, cl]) => {
+        const a = Array.isArray(ks) ? ks : ks.split(" ");
+        return "<div><small>".concat(n2, '</small><div class="sr">').concat(a.map((k) => '<button type="button" class="k'.concat(tab === "el" ? " el " + (cl || "") : k.length > 2 ? " w" : "", '" data-k="').concat(ex(k), '">').concat(ex(k), "</button>")).join(""), "</div></div>");
+      }).join(""), '\n  <div class="sr"><button type="button" class="k fn" data-f="l">◀</button><button type="button" class="k fn" data-f="r">▶</button><button type="button" class="k fn" data-f="sp" style="min-width:96px">مسافة</button><button type="button" class="k dl" data-f="bs">⌫ حذف</button></div></div>');
+    }
+    function pos() {
+      if (!pad || pad.hidden) return;
+      const v = window.visualViewport;
+      pad.style.bottom = v ? Math.max(0, innerHeight - v.height - v.offsetTop) + "px" : "0";
+    }
+    function make() {
+      pad = document.createElement("div");
+      pad.className = "spd noprint";
+      pad.hidden = true;
+      pad.setAttribute("role", "toolbar");
+      pad.setAttribute("aria-label", "لوحة الرموز");
+      document.body.appendChild(pad);
+      draw();
+      pad.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) e.preventDefault();
+      });
+      pad.addEventListener("mousedown", (e) => {
+        if (e.target.closest("button")) e.preventDefault();
+      });
+      pad.addEventListener("click", (e) => {
+        var _a;
+        const b = e.target.closest("button");
+        if (!b) return;
+        const d = b.dataset;
+        if (d.t) {
+          tab = d.t;
+          LSV(SJ + "T", tab);
+          draw();
+          return;
+        }
+        if (d.x) {
+          hide();
+          return;
+        }
+        if (d.m) {
+          if (d.m === "f") {
+            fm = !fm;
+            LSV(SJ + "F", fm ? "1" : "0");
+          } else if (d.m === "s") {
+            sp = !sp;
+            if (sp) su = 0;
+          } else {
+            su = !su;
+            if (su) sp = 0;
+          }
+          draw();
+          if (ok()) cur.focus();
+          return;
+        }
+        if (d.c === "ar") {
+          conv((c) => /[0-9]/.test(c) ? AR2[c] : c);
+          return;
+        }
+        if (d.c === "en") {
+          conv((c) => {
+            const i = AR2.indexOf(c);
+            return i >= 0 ? String(i) : c === "٫" ? "." : c;
+          });
+          return;
+        }
+        if (d.k != null) {
+          try {
+            S.click();
+          } catch (_) {
+          }
+          put((_a = INS[d.k]) != null ? _a : d.k);
+          return;
+        }
+        if (d.f === "bs") del();
+        else if (d.f === "sp") put(" ");
+        else if (d.f === "l") mv2(-1);
+        else if (d.f === "r") mv2(1);
+      });
+    }
+    function show(t) {
+      cur = t;
+      if (!pad) make();
+      pad.hidden = false;
+      document.body.classList.add("spd-on");
+      pos();
+      setTimeout(() => {
+        try {
+          t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+          scrollTo({ left: 0 });
+        } catch (e) {
+        }
+      }, 250);
+    }
+    function hide() {
+      if (pad) pad.hidden = true;
+      document.body.classList.remove("spd-on");
+      cur = null;
+    }
+    document.addEventListener("focusin", (e) => {
+      const t = e.target;
+      if (t && t.matches && t.matches(SEL)) show(t);
+    });
+    document.addEventListener("click", (e) => {
+      const t = e.target;
+      if (t && t.matches && t.matches(SEL) && (!pad || pad.hidden)) show(t);
+    });
+    addEventListener("hashchange", hide);
+    if (window.visualViewport) {
+      visualViewport.addEventListener("resize", pos);
+      visualViewport.addEventListener("scroll", pos);
+    }
+    document.addEventListener("keydown", (e) => {
+      var _a;
+      const t = e.target;
+      if (!(t && t.matches && t.matches(SEL)) || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.key.length !== 1) return;
+      const k = e.key, a = (_a = t.selectionStart) != null ? _a : 0, pv = t.value.slice(0, a).slice(-1);
+      cur = t;
+      if (k === "^") {
+        e.preventDefault();
+        run = true;
+        return;
+      }
+      if (run) {
+        if (SUP[k]) {
+          e.preventDefault();
+          put(SUP[k]);
+          return;
+        }
+        run = false;
+      }
+      if (su && SUP[k]) {
+        e.preventDefault();
+        put(SUP[k]);
+        return;
+      }
+      if (sp && SUB[k]) {
+        e.preventDefault();
+        put(SUB[k]);
+        return;
+      }
+      if (fm && /[0-9]/.test(k) && /[A-Za-z)\]₀-₉]/.test(pv)) {
+        e.preventDefault();
+        put(SUB[k]);
+        return;
+      }
+      if (SJ === "chem" && k === ">" && pv === "-") {
+        e.preventDefault();
+        try {
+          t.setSelectionRange(a - 1, a);
+        } catch (_) {
+        }
+        put("→");
+        return;
+      }
+      if (SJ === "chem" && k === "=" && pv === "<") {
+        e.preventDefault();
+        try {
+          t.setSelectionRange(a - 1, a);
+        } catch (_) {
+        }
+        put("⇌");
+      }
+    });
+  })();
+  if (QB().some((x) => x.ex || x.bk) && EXAMS().some((e) => e.only)) {
+    const WZ = /^(سابق|ورد في)/.test(C.exLabel || "");
+    const i = NAV.findIndex((x) => x[0] === "exams");
+    NAV.splice(i + 1, 0, ["wiz", "trophy", WZ ? "أسئلة امتحانات سابقة" : "الأسئلة الوزارية", ""]);
+    PAGES.wiz = () => {
+      const B = QB().filter((x) => x.ex || x.bk);
+      const E = EXAMS().find((e) => e.only);
+      const chs = [...new Set(B.map((x) => x.c))].sort((a, b) => a - b);
+      const kinds = Object.keys(KIND_T).filter((k) => B.some((x) => x.k === k));
+      let ch = 0, kd = "", src = "", open = false;
+      const F = GEN0 === "f";
+      const sd = 1 + Math.floor(Math.random() * 998);
+      $("#view").innerHTML = '<div class="sec-h" style="margin-top:0"><h2>'.concat(WZ ? "أسئلة الامتحانات السابقة" : "الأسئلة الوزارية", " وأسئلة الكتاب</h2><small>").concat(n(B.filter((x) => x.ex).length), " سؤالًا ").concat(WZ ? "من امتحانات مدرسية سابقة" : "وزاريًا سابقًا", " · ").concat(n(B.filter((x) => x.bk).length), ' من أسئلة نهاية الفصل في الكتاب</small></div>\n  <section class="card pad wz-hero"><div class="row" style="gap:14px;flex-wrap:wrap;align-items:center"><div class="ic lg">').concat(ui("trophy", 30), '</div><div style="flex:1;min-width:220px"><b style="font-size:18px">').concat(F ? "امتحني" : "امتحن", " نفسك ").concat(WZ ? "بالأسئلة التي وردت فعلًا" : "بأسلوب الامتحان الوزاري", '</b><p class="muted" style="margin:4px 0 0">نموذج جديد في كل مرة من ').concat(WZ ? "أسئلة الامتحانات السابقة" : "الأسئلة الوزارية", " وأسئلة الكتاب فقط: ").concat(esc(exMin(E)), "، ").concat(n(E.qs.length), " أسئلة يُجاب عن ").concat(n(E.choose || E.qs.length), ' منها، ويُصحَّح إلكترونيًا فورًا.</p></div>\n   <div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn c" href="#/exam/').concat(E.id, '">').concat(ui("play", 16), ' امتحان إلكتروني</a><a class="btn ghost" href="#/exampaper/').concat(E.id, "/").concat(sd, '">').concat(ui("print", 16), ' ورقة امتحان للطباعة</a><a class="btn ghost" href="#/exampaper/').concat(E.id, "/").concat(sd, '/key">').concat(ui("check", 16), ' الأجوبة النموذجية للورقة</a></div></div></section>\n  <section class="card pad"><div class="row" style="flex-wrap:wrap;gap:6px"><b>الفصل:</b><button class="chip on" data-c="0">الكل</button>').concat(chs.map((c) => '<button class="chip" data-c="'.concat(c, '">').concat(esc(chName(c)), "</button>")).join(""), '</div>\n   <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><b>المصدر:</b><button class="chip on" data-s="">الكل</button><button class="chip" data-s="ex">').concat(WZ ? "امتحانات سابقة" : "وزاري سابق", '</button><button class="chip" data-s="bk">أسئلة الكتاب</button></div>\n   <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><b>النوع:</b><button class="chip on" data-k="">الكل</button>').concat(kinds.map((k) => '<button class="chip" data-k="'.concat(k, '">').concat(KIND_T[k], "</button>")).join(""), '</div>\n   <div class="row" style="margin-top:10px;gap:10px"><label class="row" style="gap:6px"><input type="checkbox" id="wzo"> إظهار الأجوبة</label><span class="sp"></span><span class="pill c" id="wzn"></span></div></section><div id="wzl"></div>');
+      const draw = () => {
+        const R = B.filter((x) => (!ch || x.c === ch) && (!kd || x.k === kd) && (!src || x[src]));
+        $("#wzn").textContent = "".concat(n(R.length), " سؤالًا");
+        const by = {};
+        R.forEach((x) => (by[x.c] = by[x.c] || []).push(x));
+        $("#wzl").innerHTML = R.length ? Object.keys(by).map((c) => '<section class="card pad qb-ch"><h3>'.concat(esc(chName(+c)), ' <small class="muted">(').concat(n(by[c].length), ")</small></h3>").concat(kinds.filter((k) => by[c].some((x) => x.k === k)).map((k) => "<h4>".concat(KIND_T[k], "</h4><ol>").concat(by[c].filter((x) => x.k === k).map((x) => '<li><div class="ex-q">'.concat(x.ex ? '<span class="pill ok" style="font-size:11px">'.concat(WZ ? esc(C.exLabel) : "وزاري").concat(x.yr ? " " + esc(x.yr) : "", "</span> ") : "").concat(x.bk ? '<span class="pill c" style="font-size:11px">الكتاب</span> ' : "").concat(x.k === "def" ? "عرّف" + (F ? "ي" : "") + ": <b>" + esc(x.q) + "</b>" : x.k === "why" ? "علّل" + (F ? "ي" : "") + ": " + esc(x.q) : x.k === "tf" ? esc(x.q) + ' <small class="muted">(صح أم خطأ؟)</small>' : qtx(x), "</div>").concat(x.k === "mc" ? '<div class="qb-o">'.concat(x.o.map((o, j) => "<span>".concat(LET[j], ") ").concat(esc(o), "</span>")).join(""), "</div>") : "", "<details ").concat(open ? "open" : "", "><summary>الجواب</summary>").concat(x.tb ? dTb(x) : '<div class="ex-a">'.concat(esc(exKey(x)).replace(/\|/g, " / "), "</div>"), "</details></li>")).join(""), "</ol>")).join(""), "</section>")).join("") : '<div class="empty card pad">لا توجد أسئلة مطابقة.</div>';
+      };
+      const grp = (sel, fn) => $$(sel).forEach((b) => b.onclick = () => {
+        $$(sel).forEach((x) => x.classList.toggle("on", x === b));
+        fn(b);
+        draw();
+      });
+      grp("[data-c]", (b) => ch = +b.dataset.c);
+      grp("[data-s]", (b) => src = b.dataset.s);
+      grp("[data-k]", (b) => kd = b.dataset.k);
+      $("#wzo").onchange = (e) => {
+        open = e.target.checked;
+        draw();
+      };
+      draw();
+    };
+  }
+  (() => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    const F = GEN0 === "f";
+    const SEL = ".ex-ta,.ex-in:not(.ltr),.ex-fix,.ex-co,textarea.tin,.stt-ok";
+    let rec = null, cur = null, base = "", fin = "";
+    const stop = () => {
+      try {
+        rec && rec.stop();
+      } catch (e) {
+      }
+    };
+    const setOn = (b, on) => {
+      b.classList.toggle("on", on);
+      b.title = on ? "إيقاف التسجيل" : (F ? "أجيبي بصوتك" : "أجب بصوتك") + " (تحويل الكلام إلى نص)";
+    };
+    const fire = (el) => {
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const start = (el, b) => {
+      if (cur) {
+        const same = cur.el === el;
+        stop();
+        if (same) return;
+      }
+      if (!navigator.onLine) {
+        toast("تحويل الصوت إلى نص يحتاج إلى اتصال بالإنترنت.");
+        return;
+      }
+      rec = new SR();
+      rec.lang = LS.get("sttLang", "ar-IQ");
+      rec.interimResults = true;
+      rec.continuous = true;
+      rec.maxAlternatives = 1;
+      base = el.value.trim();
+      fin = "";
+      cur = { el, b };
+      setOn(b, true);
+      el.classList.add("stt-live");
+      rec.onresult = (e) => {
+        let tmp = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript;
+          if (e.results[i].isFinal) fin += (fin ? " " : "") + t.trim();
+          else tmp += t;
+        }
+        el.value = [base, fin, tmp.trim()].filter(Boolean).join(" ");
+        fire(el);
+      };
+      rec.onerror = (e) => {
+        const m = { "not-allowed": F ? "اسمحي للمتصفح باستخدام الميكروفون ثم أعيدي المحاولة." : "اسمح للمتصفح باستخدام الميكروفون ثم أعد المحاولة.", "service-not-allowed": "خدمة تحويل الصوت غير متاحة في هذا المتصفح؛ استخدم Google Chrome.", "network": "تحويل الصوت إلى نص يحتاج إلى اتصال بالإنترنت.", "no-speech": "لم يُسمع صوت، " + (F ? "تكلّمي" : "تكلّم") + " بوضوح قرب الميكروفون.", "audio-capture": "لا يوجد ميكروفون متصل بالجهاز.", "language-not-supported": "اللغة العربية غير مدعومة في خدمة الصوت لهذا المتصفح." }[e.error];
+        if (m) toast(m);
+        if (e.error === "language-not-supported" && rec.lang !== "ar-SA") {
+          LS.set("sttLang", "ar-SA");
+        }
+      };
+      rec.onend = () => {
+        if (cur) {
+          setOn(cur.b, false);
+          cur.el.classList.remove("stt-live");
+          fire(cur.el);
+        }
+        cur = null;
+        rec = null;
+      };
+      try {
+        rec.start();
+        S.pop && S.pop();
+      } catch (e) {
+        toast("تعذّر تشغيل الميكروفون.");
+        setOn(b, false);
+        cur = null;
+      }
+    };
+    const enhance = (root) => {
+      $$(SEL, root).forEach((el) => {
+        if (el._stt || el.disabled || el.readOnly || el.type === "number" || el.closest(".stt-w")) return;
+        el._stt = 1;
+        const w = document.createElement("span");
+        w.className = "stt-w" + (el.tagName === "TEXTAREA" ? " ta" : "");
+        el.parentNode.insertBefore(w, el);
+        w.appendChild(el);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mic-b";
+        b.innerHTML = ui("voice", 16);
+        setOn(b, false);
+        w.appendChild(b);
+        b.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          start(el, b);
+        };
+      });
+    };
+    new MutationObserver(() => {
+      const v = document.getElementById("view");
+      if (v && v.querySelector(SEL.split(",").map((s) => s + ":not(.stt-x)").join(","))) enhance(v);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    addEventListener("hashchange", stop);
+    window.__stt = () => $$(".mic-b").length;
+  })();
+  (() => {
+    const X = {
+      1: ["أهلًا بكِ يا @، #سعيد|سعيدة# بعودتكِ اليوم.", "أهلًا بكَ يا @، #سعيد|سعيدة# بعودتكَ اليوم."],
+      2: ["مرحبًا يا @، خطوة صغيرة اليوم تقرّبكِ من هدفكِ.", "مرحبًا يا @، خطوة صغيرة اليوم تقرّبكَ من هدفكَ."],
+      3: ["نوّرتِ منصتكِ يا @، من أين نبدأ؟", "نوّرتَ منصتكَ يا @، من أين نبدأ؟"],
+      4: ["حضوركِ اليوم يا @ دليل على جدّكِ.", "حضوركَ اليوم يا @ دليل على جدّكَ."],
+      5: ["بسم الله نبدأ يا @، وبالتوفيق في درس اليوم.", "بسم الله نبدأ يا @، وبالتوفيق في درس اليوم."],
+      7: ["اشتقنا إليكِ يا @، هيّا نكمل من حيث توقّفنا.", "اشتقنا إليكَ يا @، هيّا نكمل من حيث توقّفنا."],
+      8: ["قراءتكِ المتأنّية يا @ تصنع الفرق.", "قراءتكَ المتأنّية يا @ تصنع الفرق."],
+      9: ["أحسنتِ يا @، واصلي بالهمّة نفسها.", "أحسنتَ يا @، واصِل بالهمّة نفسها."],
+      10: ["تركيزكِ جميل يا @، أنتِ على الطريق الصحيح.", "تركيزكَ جميل يا @، أنتَ على الطريق الصحيح."],
+      11: ["إن صعبت عليكِ فقرة يا @ فأعيديها بهدوء، فالفهم يأتي بالتكرار.", "إن صعبت عليكَ فقرة يا @ فأعِدها بهدوء، فالفهم يأتي بالتكرار."],
+      13: ["كل صفحة تقرئينها يا @ رصيد لكِ يوم الامتحان.", "كل صفحة تقرؤها يا @ رصيد لكَ يوم الامتحان."],
+      14: ["لخّصي ما فهمتِه بكلماتكِ يا @، وسترين كم تعلّمتِ.", "لخّص ما فهمتَه بكلماتكَ يا @، وسترى كم تعلّمتَ."],
+      15: ["مبارك يا @، أكملتِ الدرس!", "مبارك يا @، أكملتَ الدرس!"],
+      16: ["درس آخر أُنجز يا @، أنا #فخور|فخورة# بكِ.", "درس آخر أُنجز يا @، أنا #فخور|فخورة# بكَ."],
+      17: ["عمل متقن يا @، استريحي قليلًا ثم أكملي.", "عمل متقن يا @، استرح قليلًا ثم أكمِل."],
+      18: ["ما أجمل الإنجاز يا @! سجّلي هذا اليوم في أيام نجاحكِ.", "ما أجمل الإنجاز يا @! سجّل هذا اليوم في أيام نجاحكَ."],
+      19: ["خطوة بخطوة يا @ تقتربين من إتمام المنهج.", "خطوة بخطوة يا @ تقترب من إتمام المنهج."],
+      20: ["اجتهادكِ يثمر يا @، والدرس القادم بانتظاركِ.", "اجتهادكَ يثمر يا @، والدرس القادم بانتظاركَ."],
+      21: ["أحسنتِ يا @، إجابة دقيقة.", "أحسنتَ يا @، إجابة دقيقة."],
+      22: ["ممتازة يا @!", "ممتاز يا @!"],
+      23: ["فهمكِ عميق يا @.", "فهمكَ عميق يا @."],
+      24: ["إجابة تدلّ على مذاكرة جادّة يا @.", "إجابة تدلّ على مذاكرة جادّة يا @."],
+      25: ["رائع يا @، زادكِ الله علمًا.", "رائع يا @، زادكَ الله علمًا."],
+      26: ["بارك الله فيكِ يا @.", "بارك الله فيكَ يا @."],
+      27: ["ثلاث إجابات صحيحة متتالية يا @، ما شاء الله!", "ثلاث إجابات صحيحة متتالية يا @، ما شاء الله!"],
+      28: ["لا بأس يا @، من الخطأ نتعلّم.", "لا بأس يا @، من الخطأ نتعلّم."],
+      29: ["اقرئي السؤال مرة ثانية يا @، أثق بأنكِ ستصلين.", "اقرأ السؤال مرة ثانية يا @، أثق بأنكَ ستصل."],
+      30: ["محاولتكِ محلّ تقدير يا @، راجعي الفكرة ثم أعيدي.", "محاولتكَ محلّ تقدير يا @، راجِع الفكرة ثم أعِد."],
+      31: ["هذا السؤال صعب على كثيرين يا @، فلا تيأسي.", "هذا السؤال صعب على كثيرين يا @، فلا تيأس."],
+      32: ["حفظتُ لكِ السؤال في المراجعة الذكية يا @، وستتقنينه.", "حفظتُ لكَ السؤال في المراجعة الذكية يا @، وستتقنه."],
+      33: ["الخطأ اليوم يا @ خير من الخطأ يوم الامتحان.", "الخطأ اليوم يا @ خير من الخطأ يوم الامتحان."],
+      34: ["توكّلي على الله يا @ وابدئي بهدوء.", "توكّل على الله يا @ وابدأ بهدوء."],
+      35: ["أنتِ مستعدّة يا @، ثقي بنفسكِ.", "أنتَ مستعدّ يا @، ثِق بنفسكَ."],
+      36: ["خذي نفسًا عميقًا يا @، واقرئي كل سؤال جيدًا.", "خذ نفسًا عميقًا يا @، واقرأ كل سؤال جيدًا.", "خذي نَفَسًا عميقًا يا @، واقرئي كل سؤال جيدًا.", "خذ نَفَسًا عميقًا يا @، واقرأ كل سؤال جيدًا."],
+      37: ["ابدئي بما تعرفينه يا @، ثم عودي إلى الأصعب.", "ابدأ بما تعرفه يا @، ثم عُد إلى الأصعب."],
+      38: ["وفّقكِ الله يا @ وسدّد خطاكِ.", "وفّقكَ الله يا @ وسدّد خطاكَ."],
+      39: ["أنتِ تتقدّمين جيدًا يا @، واصلي بهدوء.", "أنتَ تتقدّم جيدًا يا @، واصِل بهدوء."],
+      40: ["وصلتِ إلى نصف الامتحان يا @، أحسنتِ.", "وصلتَ إلى نصف الامتحان يا @، أحسنتَ."],
+      41: ["لا تستعجلي يا @، ما زال في الوقت متّسع.", "لا تستعجل يا @، ما زال في الوقت متّسع."],
+      42: ["إن توقّفتِ عند سؤال يا @ فانتقلي إلى غيره ثم عودي.", "إن توقّفتَ عند سؤال يا @ فانتقِل إلى غيره ثم عُد."],
+      43: ["بقي القليل يا @، حافظي على تركيزكِ.", "بقي القليل يا @، حافِظ على تركيزكَ."],
+      44: ["راجعي إجاباتكِ يا @ قبل التسليم.", "راجِع إجاباتكَ يا @ قبل التسليم."],
+      45: ["نتيجة مشرّفة يا @، هذا ثمر تعبكِ.", "نتيجة مشرّفة يا @، هذا ثمر تعبكَ."],
+      46: ["تفوّق مستحقّ يا @، حافظي عليه.", "تفوّق مستحقّ يا @، حافِظ عليه."],
+      47: ["تقدّمتِ على نتيجتكِ السابقة يا @، أحسنتِ!", "تقدّمتَ على نتيجتكَ السابقة يا @، أحسنتَ!"],
+      48: ["نتيجة جيدة يا @، وبمراجعة قصيرة تصير ممتازة.", "نتيجة جيدة يا @، وبمراجعة قصيرة تصير ممتازة."],
+      49: ["لا تحزني يا @، هذه بداية وليست النهاية.", "لا تحزن يا @، هذه بداية وليست النهاية."],
+      50: ["عرفنا الآن مواضع المراجعة يا @، لنبدأ بها معًا.", "عرفنا الآن مواضع المراجعة يا @، لنبدأ بها معًا."],
+      51: ["ثلاثة أيام متتالية يا @، همّتكِ عالية!", "ثلاثة أيام متتالية يا @، همّتكَ عالية!"],
+      52: ["أسبوع كامل من المثابرة يا @، ما شاء الله.", "أسبوع كامل من المثابرة يا @، ما شاء الله."],
+      53: ["درستِ طويلًا يا @، اشربي ماءً وأريحي عينيكِ قليلًا.", "درستَ طويلًا يا @، اشرب ماءً وأرِح عينيكَ قليلًا."],
+      54: ["تأخّر الوقت يا @، نامي جيدًا فالراحة تثبّت الحفظ.", "تأخّر الوقت يا @، نَم جيدًا فالراحة تثبّت الحفظ."],
+      55: ["أحسنتِ اليوم يا @، نلتقي غدًا بإذن الله.", "أحسنتَ اليوم يا @، نلتقي غدًا بإذن الله."],
+      56: ["يا @، قال أمير المؤمنين (ع): «قيمةُ كلِّ امرئٍ ما يُحسنه».", 0, "يا @، قال أمير المؤمنين عليه السلام: قيمةُ كلِّ امرئٍ ما يُحسِنُه."],
+      57: ["يا @، من جدّ وجد، ومن زرع حصد.", 0, "يا @، مَن جَدَّ وَجَد، ومَن زَرَعَ حَصَد."],
+      58: ["﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾، ردّديها معي يا @.", "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾، ردّدها معي يا @.", "وَقُلْ رَبِّ زِدْنِي عِلْمًا، ردّديها معي يا @.", "وَقُلْ رَبِّ زِدْنِي عِلْمًا، ردّدها معي يا @."],
+      59: ["أسأل الله لكِ التوفيق والنجاح يا @.", "أسأل الله لكَ التوفيق والنجاح يا @."],
+      60: ["والداكِ ومدرّساتكِ يفخرون بكِ يا @.", "والداكَ ومدرّسوكَ يفخرون بكَ يا @."],
+      61: ["متميّزة دائمًا يا @.", "متميّز دائمًا يا @."],
+      62: ["المهذّبة @.", "المهذّب @."],
+      63: ["الخلوقة @.", "الخلوق @."],
+      64: ["الذكيّة @.", "الذكيّ @."],
+      65: ["تذكّري قراءة سورة الفاتحة لأمّ البنين (عليها السلام) لتسهيل الأمور.", "تذكّر قراءة سورة الفاتحة لأمّ البنين (عليها السلام) لتسهيل الأمور."],
+      66: ["توكّلي على الله في كل أموركِ.", "توكّل على الله في كل أموركَ."]
+    };
+    const G = { hi: [1, 2, 3, 4, 5, 61, 62, 63], read: [8, 9, 10, 11, 13, 14, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], any: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66], ls: [15, 16, 17, 18, 19, 20], ok: [21, 22, 23, 24, 25, 26, 61, 64], no: [28, 29, 30, 31, 32, 33], pre: [34, 35, 36, 37, 38, 65, 66], hiR: [45, 46], midR: [48], lowR: [49, 50] };
+    const hp = () => {
+      const h = document.querySelector(".helper");
+      return h && document.body.contains(h) ? h : null;
+    };
+    const FH = /رَحّالة|مِشكاة|وَمضة|نُوَيّة|ذُرَيْرة|زاوية|ضاد/;
+    const CMP = /^(عبد|عبدة|زين|نور|ضياء|علاء|بهاء|شمس|بدر|صلاح|عز|عزّ|سيف|تقي|محيي|محي|نجم|فخر|جمال|كمال|حسام|شرف|روح|بنت|أم|ام|أبو|ابو|آية|اية|أمة|عماد|ناصر|نصر|سعد|هبة|فاطمة|قمر|صدر|خير|زهرة|حب|ست|سيد|جعفر|حيدر)$/;
+    const nm = () => {
+      const w = String((prof() || {}).name || "").trim().split(/\s+/);
+      return w[1] && CMP.test(w[0]) && /^(ال|الله)/.test(w[1]) ? w[0] + " " + w[1] : w[0] || "";
+    };
+    const fill = (t, name) => t.replace(/#([^|#]+)\|([^#]+)#/g, (m, a, b) => FH.test(($(".hp-name", hp() || document) || {}).textContent || "") ? b : a).replace(/@/g, () => name);
+    const txtOf = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && x[1] ? x[1] : x[0], name);
+    };
+    const sayOf = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && (x[3] || x[1]) ? x[3] || x[1] : x[2] || x[0], name);
+    };
+    const pickOf = (a) => {
+      const u = LS.get("chU", []) || [];
+      const f = a.filter((k2) => !u.includes(k2));
+      const k = f.length ? f[Math.random() * f.length | 0] : a.slice().sort((x, y) => u.indexOf(y) - u.indexOf(x))[0];
+      LS.set("chU", [k, ...u.filter((x) => x !== k)].slice(0, 40));
+      return k;
+    };
+    const micOn = () => !!document.querySelector(".mic-b.on,#i1mc.on,.stt-live");
+    const busy = () => {
+      try {
+        return speechSynthesis.speaking || speechSynthesis.pending;
+      } catch (e) {
+        return false;
+      }
+    };
+    const act = () => {
+      const a = navigator.userActivation;
+      return a ? a.hasBeenActive : touched;
+    };
+    window.__bubFit = (h) => {
+      const b = $(".bub", h);
+      if (!b) return;
+      b.style.translate = "";
+      const r = h.getBoundingClientRect(), W = document.documentElement.clientWidth, w = b.offsetWidth, l = r.left + b.offsetLeft, d = l < 8 ? 8 - l : l + w > W - 8 ? W - 8 - l - w : 0;
+      if (d) b.style.translate = d + "px 0";
+      if (r.top - b.offsetHeight < 8 && innerHeight - r.bottom > b.offsetHeight) h.classList.add("downb");
+    };
+    let rAt = 0, touched = false, pend = null, last = 0, lastV = 0, tmV = 0;
+    const voice = (t) => {
+      try {
+        if (MUTE || !window.speechSynthesis || busy() || micOn() || !act()) return false;
+        loadVO();
+        if (!VOS.length && speechSynthesis.getVoices().length) return false;
+        speakRaw(t);
+        window.__chSp = 1;
+        lastV = Date.now();
+        const t02 = lastV;
+        clearInterval(tmV);
+        tmV = setInterval(() => {
+          if (Date.now() - t02 > 400 && !busy()) {
+            window.__chSp = 0;
+            clearInterval(tmV);
+          }
+        }, 250);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+    const hushMe = () => {
+      if (window.__chSp) {
+        window.__chSp = 0;
+        hush();
+      }
+    };
+    const LOG = [];
+    function say(k, v = true) {
+      if (!hp() || !window.__talk || !prof()) return false;
+      const name = nm();
+      if (!name) return false;
+      const t = txtOf(k, name);
+      last = Date.now();
+      window.__talk("<span data-nog>".concat(esc(t), "</span>"), Math.max(6500, t.length * 130));
+      const H2 = hp();
+      H2.classList.remove("hey");
+      void H2.offsetWidth;
+      H2.classList.add("hey");
+      if (Date.now() - rAt > 1500) {
+        tone(784, 0.16, "sine", 0.05);
+        tone(1175, 0.28, "sine", 0.045, 0.13);
+      }
+      const s = v ? voice(sayOf(k, name)) : false;
+      LOG.push([k, t, s, CUR]);
+      return true;
+    }
+    const from = (g, v) => say(pickOf(g), v);
+    const tc = () => (prof() || {}).role === "tc";
+    const flt = (a) => tc() ? a.filter((k) => k !== 60) : a;
+    const d0 = P && P.streak && P.streak.d || "", back2 = !!(prof() && ((P.hist || []).length || P.xp > 0 || d0 && d0 !== today() || LS.get("chIn", 0)));
+    window.__chBack = back2;
+    const away = (() => {
+      const m = d0.split("-").map(Number);
+      if (m.length < 3 || !m[0]) return 0;
+      const a = new Date(m[0], m[1] - 1, m[2]), b = /* @__PURE__ */ new Date();
+      b.setHours(0, 0, 0, 0);
+      return Math.round((b - a) / 864e5);
+    })();
+    let greeted = 0, gAt = 0;
+    const t0 = Date.now();
+    const greet = () => {
+      greeted = 1;
+      LS.set("chIn", 1);
+      gAt = Date.now();
+      const k = back2 && away >= 4 ? 7 : pickOf(back2 ? G.hi : G.hi.filter((x) => x !== 1));
+      if (!act()) pend = k;
+      say(k);
+    };
+    const first = (e) => {
+      touched = true;
+      removeEventListener("click", first, true);
+      const s = e.target && e.target.closest && e.target.closest("[data-say],.mic-b,#i1mc,.helper,#snd");
+      try {
+        if (!s && window.speechSynthesis && !busy() && !MUTE) {
+          const u = new SpeechSynthesisUtterance(" ");
+          u.volume = 0;
+          speechSynthesis.speak(u);
+        }
+      } catch (x) {
+      }
+      if (pend != null) {
+        const k = pend;
+        pend = null;
+        if (!s) setTimeout(() => {
+          if (!inEx() && !busy()) say(k);
+        }, 900);
+      }
+    };
+    addEventListener("click", first, true);
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest && e.target.closest(".mic-b,#i1mc")) hushMe();
+    }, true);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("#snd") && MUTE) hushMe();
+    });
+    let alive = Date.now();
+    ["pointerdown", "keydown", "scroll", "touchmove"].forEach((x) => addEventListener(x, () => {
+      alive = Date.now();
+    }, { passive: true, capture: true }));
+    const nOf = (t) => +String(t || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[^\d.]/g, "") || 0;
+    const nDone = () => LESSONS.filter(lessonDone).length;
+    const hKey = () => {
+      const h = (P.hist || [])[0];
+      return h ? h.d + h.k : "";
+    };
+    let hk = hKey(), dn = nDone(), run = 0, resAt = 0;
+    const wOf = () => Object.values(P.hard || {}).reduce((a, h) => a + (h.w || 0), 0);
+    const result = (p, prev) => {
+      resAt = Date.now();
+      setTimeout(() => {
+        if (prev != null && p > prev) say(47);
+        else from(p >= 85 ? G.hiR : p >= 50 ? G.midR : G.lowR);
+      }, 1500);
+    };
+    const check = () => {
+      const d = nDone(), h = hKey();
+      let r = false;
+      if (d > dn) {
+        r = true;
+        resAt = Date.now();
+        setTimeout(() => from(d >= LESSONS.length ? G.ls.filter((k) => k !== 19 && k !== 20) : d === 1 ? G.ls.filter((k) => k !== 16) : G.ls), 1900);
+      } else if (h && h !== hk) {
+        r = true;
+        const x = P.hist[0], o = P.hist.slice(1).find((y) => y.k === x.k);
+        result(x.p, o ? o.p : null);
+      }
+      dn = d;
+      hk = h;
+      return r;
+    };
+    const inEx = () => (CUR === "exam" || CUR === "test") && !!$("#clk");
+    const OFFP = /^(welcome|accounts|teacher|results|exam|exampaper|links|guide|qbank)$/;
+    let wAt = wOf();
+    window.__cheer = (ok) => {
+      if (CUR === "teams" || !prof()) return false;
+      const pre = wAt;
+      rAt = Date.now();
+      setTimeout(() => {
+        const w = wOf();
+        wAt = w;
+        if (check() || Date.now() - resAt < 2500 || OFFP.test(CUR) || inEx()) return;
+        const ts = $(".toast.on");
+        if (ts && /النسخ/.test(ts.textContent)) return;
+        if (CUR === "test" && $("#view .result")) {
+          const r = $("#view .result .ring text");
+          return r ? result(nOf(r.textContent), null) : 0;
+        }
+        const v = Date.now() - lastV > 2e4;
+        if (ok) {
+          run++;
+          if (run === 3) {
+            run = 0;
+            return say(27, Date.now() - lastV > 6e3);
+          }
+          return from(flt(G.ok), v);
+        }
+        run = 0;
+        from(G.no.filter((k) => k === 32 ? w > pre : k === 29 ? CUR !== "test" : true), v);
+      }, 70);
+      return true;
+    };
+    let ex = null;
+    const exTick = () => {
+      const c = $("#clk span:last-child") || $("#clk");
+      const [m, s] = String(c ? c.textContent : "").split(":").map(nOf);
+      const left = (m || 0) * 60 + (s || 0);
+      const e = $("#exc");
+      let a = 0, N = 0;
+      if (e) {
+        [a, N] = e.textContent.split("/").map(nOf);
+      } else {
+        N = $$(".qdots i").length;
+        a = $$(".qdots i.ans").length + ($(".opt.sel") ? 1 : 0);
+      }
+      const now = Date.now();
+      if (!ex) ex = { tot: left || 1, a, t: now, st: {}, at: now };
+      if (left > ex.tot) ex.tot = left;
+      if (a !== ex.a) {
+        ex.a = a;
+        ex.t = now;
+      }
+      if (!N) return;
+      const pr = a / N, wide = left / ex.tot >= Math.max(0.35, 1 - pr);
+      const z = pr < 0.5 ? 1 : pr < 0.85 ? 2 : 3;
+      if (ex.st[z] || now - ex.at < 25e3 || busy() || micOn() || document.querySelector(".ovl")) return;
+      let k = 0;
+      if (now - ex.t > 1e5 && pr < 1) k = 42;
+      else if (z === 1 && pr >= 0.2) k = pickOf(wide ? [39, 41] : [39]);
+      else if (z === 2) k = pr <= 0.62 ? 40 : pickOf(wide ? [39, 41] : [39]);
+      else if (z === 3) k = pr >= 1 ? 44 : 43;
+      if (k && say(k)) {
+        ex.st[z] = 1;
+        ex.at = now;
+      }
+    };
+    const BR2 = /^(dash|units|unit|lesson|sheet|sheets|atlas|glossary|infos|dias|dia|certs|trophies|hard|acts|labs|tests|exams)$/;
+    let once = {}, next = 0, preAt = 0, preH = "", h0 = "", hT = 0;
+    const quiet = () => document.hidden || !!document.querySelector(".ovl") || busy() || micOn();
+    setInterval(() => {
+      if (!prof() || OFFP.test(CUR) && CUR !== "exam") return;
+      const now = Date.now();
+      if (!greeted) {
+        if (now - t0 > (back2 ? 2e3 : 8e3) && !quiet() && !inEx()) greet();
+        return;
+      }
+      if (inEx()) {
+        exTick();
+        return;
+      }
+      ex = null;
+      check();
+      if (quiet() || now - last < 9e3 || now - resAt < 9e3) return;
+      if (location.hash !== h0) {
+        h0 = location.hash;
+        hT = now;
+      }
+      if ((CUR === "exam" || CUR === "test") && $("#st") && preH !== h0 && now - hT > 1200 && now - preAt > 6e4) {
+        preH = h0;
+        preAt = now;
+        return from(G.pre);
+      }
+      if (!BR2.test(CUR) || now - alive > 12e4) return;
+      const D = today(), sn = (P.streak || {}).n || 0;
+      if (now - gAt > 3e4 && now - last > 25e3 && (sn === 3 || sn === 7) && LS.get("chS", "") !== D) {
+        LS.set("chS", D);
+        return say(sn === 3 ? 51 : 52);
+      }
+      const mn = (now - t0) / 6e4, hr = (/* @__PURE__ */ new Date()).getHours();
+      if (!once.r && mn >= 45) {
+        once.r = 1;
+        return say(53);
+      }
+      if (!once.n && mn >= 10 && (hr >= 23 || hr < 4)) {
+        once.n = 1;
+        return say(54);
+      }
+      if (!once.b && mn >= 75) {
+        once.b = 1;
+        return say(55);
+      }
+      if (!next) next = gAt + 8e4;
+      if (now >= next && now - last > 45e3 && now - hT > (CUR === "lesson" ? 2e4 : 4e3)) {
+        next = now + 18e4 + Math.random() * 9e4;
+        from(flt(CUR === "lesson" ? G.read : G.any));
+      }
+    }, 1e3);
+    window.__ch = { X, G, LOG, say, txtOf, sayOf, nm, CMP };
+  })();
+  window.__booted = 1;
+  window.__mem = (ch) => gMemPairs(ch);
+  window.__chs = () => CHS;
+  document.documentElement.dataset.theme = LS.get("theme", "light");
+  shell();
+  render();
+  touchStreak();
+  setTimeout(() => {
+    const s = document.getElementById("splash");
+    if (s) {
+      s.classList.add("out");
+      setTimeout(() => s.remove(), 600);
+    }
+  }, 1100);
+  addEventListener("beforeunload", (e) => {
+    if (!LOCKED && DIRTY && UNLOCK) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+})();
+</script></body></html>

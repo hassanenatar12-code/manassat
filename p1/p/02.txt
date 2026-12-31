@@ -1,4 +1,184 @@
-concat(P2(cr([[640, 18], [700, 18], [706, 60], [688, 92], [658, 92], [640, 58]], 1, 0.8), "#57534e", "#292524", 2.6)).concat(lg("M674 84L690 150L656 222", 22)).concat(lg("M656 222C640 232 616 236 596 236", 20)).concat(lg("M656 224C668 236 690 240 704 240", 14)).concat(E(612, 248, 22, 6, "#fda4af", "#9f1239", 2)).concat(E(652, 238, 14, 5, "#fda4af", "#9f1239", 2)).concat(E(694, 250, 14, 5, "#fda4af", "#9f1239", 2)).concat(claw(592, 234, 160, 0.7)).concat(L(612, 250, 602, 196, "وسائد لينة", "T", 16)).concat(L(702, 238, 738, 200, "إصبعان|قصيران", "T", 16)).concat(cap(667, 284, "الجري والركض", "النعام", "", "#b45309")),
+لة لحوم", 19)).concat(arr(532, 206, 480, 206, O, 4.6, 16)).concat(arr(398, 206, 352, 206, O, 4.6, 16)),
+          dead: "".concat(BX(398, 340, 176, 44, "براز وأحياء ميتة", "#fff7ed", K, 18)).concat(arr(312, 266, 352, 312, K, 4, 15)).concat(arr(428, 274, 412, 312, K, 4, 15)).concat(arr(546, 274, 474, 314, K, 4, 15)),
+          dec: "".concat(BX(398, 428, 160, 44, "بكتريا محللة", "#fae8ff", "#a21caf", 18)).concat(BX(398, 516, 190, 44, "بكتريا مثبتة للأمونيا", "#fae8ff", "#a21caf", 18)).concat(BX(398, 614, 160, 48, "نترات التربة", "#fef08a", "#a16207", 20)).concat(arr(398, 364, 398, 402, K, 4.4, 15)).concat(arr(398, 452, 398, 490, K, 4.4, 15)).concat(arr(398, 540, 398, 586, K, 4.4, 15)),
+          use: arq(480, 600, 556, 500, 552, 276, G, 4.6, 16),
+          den: "".concat(BX(684, 614, 200, 46, "بكتريا نازعة لـ N₂", "#fee2e2", "#b91c1c", 18)).concat(arr(480, 620, 580, 620, "#b91c1c", 4.6, 16)).concat(P2("M786 614H818V28H536", "none", "#b91c1c", 4.4)).concat(head(519, 28, Math.PI, "#b91c1c", 17)),
+          aq: "".concat(P2("M313 42H40V306", "none", N, 4.4)).concat(head(40, 324, 1.571, N, 17)).concat(BX(108, 354, 184, 56, "هائمات مع|مثبتات لـ N₂", "#fff", "#0284c7", 18)).concat(g(112, 470, 0.95, IC2.fish())).concat(TD(112, 508, "أسماك", 18)).concat(arr(84, 384, 84, 446, O, 4.2, 15)).concat(arq(150, 450, 172, 418, 152, 386, K, 4, 14)).concat(TD(190, 428, "إبراز", 18)),
+          bird: "".concat(g(206, 226, 0.92, IC2.heron())).concat(TD(146, 276, "طيور", 18)).concat(P2("M160 476H224V300", "none", O, 4.2)).concat(head(224, 284, -1.571, O, 16)).concat(arr(240, 284, 306, 328, K, 4, 15)),
+          loss: "".concat(TD(116, 636, "فقدان في الترسبات|العميقة", 19)).concat(arr(314, 622, 214, 634, K, 4, 15)).concat(arr(40, 384, 40, 612, K, 4, 15))
+        },
+        steps: [
+          { t: "يحتوي الهواء **٧٨٪** من النتروجين بصورة غازية. تثبته أنواع من البكتريا في **العقد الجذرية** للنباتات البقولية وفي **التربة**، وتحوله إلى شكل عضوي وأمونيا. [ص ٣٨–٣٩]", on: ["fix"] },
+          { t: "تستخدمه **النباتات** لتكوين **الحوامض الأمينية والنووية**…", on: ["plant"] },
+          { t: "…وتمر هذه المواد خلال **السلسلة الغذائية** إلى آكلة العشب ثم آكلة اللحوم.", on: ["eat"] },
+          { t: "ويعود النتروجين إلى البيئة في **البول والبراز** أو من **تحلل المواد العضوية الميتة**.", on: ["dead"] },
+          { t: "تحلل **البكتريا** هذه المواد، وتحول أنواع خاصة منها أيون **الأمونيا** إلى **نترات**…", on: ["dec"] },
+          { t: "…يستخدمها النبات من جديد.", on: ["use"] },
+          { t: "وتعيد **البكتريا النازعة** النتروجين إلى صيغته الجوية (**نزع النتروجين**) فتكتمل الدورة.", on: ["den"] },
+          { t: "وفي الماء **هائمات مع مثبتات لـ N₂** تتغذى عليها **الأسماك** التي تعيد جزءًا منه بالإبراز…", on: ["aq"] },
+          { t: "…ثم تتغذى **الطيور** على الأسماك.", on: ["bird"] },
+          { t: "ويُفقد جزء من النتروجين في **الترسبات العميقة**. (شكل ٣-٩، ص ٣٩)", on: ["loss"] }
+        ]
+      };
+    }
+    {
+      const F = "#c2410c", G = "#15803d", K = "#7c4a1e", B = "#0284c7";
+      DIA.b4phos = {
+        t: "دورة الفسفور في الطبيعة",
+        vb: [800, 770],
+        base: "".concat(RCT(0, 0, 800, 150, SKY)).concat(P2("M0 130C120 100 260 128 400 120C560 112 700 96 800 124V390H0z", "#d5ecbd", "#4d9a45", 2.4)).concat(P2("M0 384C140 372 280 392 420 382C560 374 700 392 800 380V724H0z", WAT, B, 2.4)).concat(P2("M0 716C160 700 320 724 480 712C620 704 720 716 800 708V770H0z", "#d9a86c", "#a9713a", 2.4)),
+        parts: {
+          rock: "".concat(P2(cr([[596, 336], [616, 304], [650, 296], [676, 312], [704, 302], [736, 318], [742, 344], [690, 352], [630, 352]], 1, 0.5), "#a8a29e", "#44403c", 2.6)).concat(P2("M616 304L640 330L676 312M690 352L704 302", "none", "#57534e", 2)).concat(TD(668, 376, "صخور ومعادن", 19)).concat(arr(590, 318, 504, 312, F, 4.6, 17)),
+          sp: BX(400, 310, 200, 46, "فوسفات ذائبة في التربة", "#ffedd5", F, 18),
+          pl: "".concat(g(116, 192, 1.15, IC2.tree())).concat(TD(116, 290, "نباتات", 19, "#166534")).concat(arq(296, 316, 220, 330, 158, 268, G, 4.6, 17)),
+          an: "".concat(g(396, 122, 1.1, IC2.deer())).concat(TD(396, 190, "حيوانات أرضية", 19)).concat(arq(162, 136, 240, 72, 336, 96, F, 4.6, 17)),
+          dec: "".concat(BX(684, 196, 190, 56, "فطريات وبكتريا|محللة", "#fae8ff", "#a21caf", 18)).concat(arq(446, 114, 580, 82, 664, 160, K, 4.6, 17)).concat(TD(588, 96, "براز، بول", 19, "#7c2d12")).concat(arq(640, 228, 600, 280, 506, 298, F, 4.6, 17)),
+          dr: "".concat(arr(400, 336, 400, 426, B, 4.6, 17)).concat(TD(430, 366, "بزل", 19, "#075985")).concat(BX(400, 452, 200, 46, "فوسفات ذائبة في الماء", "#e0f2fe", B, 18)).concat(arq(640, 382, 600, 430, 506, 446, F, 4.4, 16)),
+          al: "".concat(g(650, 590, 1.5, IC2.grass())).concat(TD(650, 652, "نباتات وطحالب", 19, "#166534")).concat(arq(496, 470, 600, 480, 640, 550, G, 4.6, 17)),
+          fi: "".concat(g(410, 608, 1.15, IC2.fish())).concat(TD(410, 656, "حيوانات مائية", 19)).concat(arr(596, 602, 474, 608, F, 4.6, 17)),
+          dw: "".concat(BX(120, 548, 190, 56, "بكتريا وفطريات|محللة", "#fae8ff", "#a21caf", 18)).concat(arq(356, 612, 240, 640, 160, 582, K, 4.6, 17)).concat(TD(246, 648, "براز", 19, "#7c2d12")).concat(arq(130, 516, 170, 458, 294, 452, F, 4.6, 17)),
+          sed: "".concat(arq(504, 454, 760, 450, 752, 676, "#57534e", 4.4, 17)).concat(TD(712, 700, "ترسبات", 19)).concat(arr(752, 712, 752, 748, "#57534e", 4.4, 16)).concat(arr(410, 668, 410, 730, "#57534e", 4.4, 16)).concat(TD(580, 752, "تسرب في عمق التربة", 18))
+        },
+        steps: [
+          { t: "المخزن الأساس للفسفور هو **الصخور الفوسفاتية** في قشرة الأرض، ومن خلال **عوامل التعرية** يتحول إلى فوسفات ذائبة. [ص ٤٠]", on: ["rock", "sp"] },
+          { t: "تمتص **النباتات** الفوسفات الذائبة، وفي الغالب بمساعدة نوع من **الفطريات**…", on: ["pl"] },
+          { t: "…ثم تمر إلى **الحيوانات** عبر السلاسل الغذائية.", on: ["an"] },
+          { t: "وتقوم **المحللات** بإعادة الفسفور من الفضلات إلى البيئة.", on: ["dec"] },
+          { t: "ويصل الفسفور من اليابسة إلى **مصادر المياه** ومن ثم إلى **المحيطات**.", on: ["dr"] },
+          { t: "وفي الماء تأخذه **النباتات والطحالب**…", on: ["al"] },
+          { t: "…ثم **الحيوانات المائية**…", on: ["fi"] },
+          { t: "…وتعيده البكتريا والفطريات المحللة إلى الماء.", on: ["dw"] },
+          { t: "ويترسب جزء منه في **قعر المحيط الضحل وقرب السواحل**. ولهذا تعد دورة الفسفور من **الدورات الرسوبية**. (شكل ٣-١٠، ص ٤٠)", on: ["sed"] }
+        ]
+      };
+    }
+    {
+      const pr = (x1, y1, x2, y2) => {
+        const a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a) * 6.5, ny = Math.cos(a) * 6.5;
+        return arr(r12(x1 + nx), r12(y1 + ny), r12(x2 + nx), r12(y2 + ny), BLU, 4.6, 15) + arr(r12(x1 - nx), r12(y1 - ny), r12(x2 - nx), r12(y2 - ny), RED, 4.6, 15);
+      };
+      const zz = (x, y) => P2("M".concat(x, " ").concat(y, "l9 -9l11 18l11 -18l11 18l9 -9h6"), "none", RED, 4) + head(x + 72, y, 0, RED, 16);
+      DIA.b4flow = {
+        t: "انسياب الطاقة والدورة الكيميائية",
+        vb: [800, 730],
+        base: "",
+        parts: {
+          sun: "".concat(P2("M230 730C270 640 390 612 500 612C610 612 730 640 770 730z", "#fde047", "#eab308", 3)).concat(TD(500, 692, "الشمس", 22)),
+          pro: "".concat(BX(500, 524, 270, 58, "منتجات أولية", "#bbf7d0", "#15803d", 21)).concat(P2("M484 606V584H470L500 558L530 584H516V606z", RED, "#991b1b", 2)),
+          c1: "".concat(BX(530, 408, 200, 52, "مستهلكات أولية", "#fed7aa", "#c2410c", 19)).concat(pr(520, 494, 526, 436)),
+          c2: "".concat(BX(546, 292, 160, 56, "مستهلكات|ثانوية", "#bae6fd", "#0369a1", 18)).concat(pr(536, 380, 540, 322)),
+          c3: "".concat(BX(560, 172, 150, 56, "مستهلكات|ثالثية", "#e9d5ff", "#7e22ce", 18)).concat(pr(550, 262, 554, 202)),
+          heat: "".concat(zz(640, 536)).concat(zz(634, 418)).concat(zz(630, 302)).concat(zz(639, 182)).concat(TD(694, 574, "حرارة", 20, "#b91c1c")),
+          det: "".concat(BX(200, 410, 190, 72, "فتات عضوي", "#fef3c7", "#a16207", 20)).concat(pr(362, 512, 284, 450)).concat(pr(426, 410, 300, 410)).concat(pr(462, 302, 298, 386)).concat(pr(482, 184, 270, 370)),
+          mic: "".concat(BX(216, 208, 190, 60, "أحياء دقيقة|وآكلة فتات", "#e5e7eb", "#475569", 18)).concat(pr(184, 372, 184, 242)).concat(pr(232, 242, 232, 372)).concat(zz(314, 198)),
+          cyc: "".concat(P2("M637 510C800 470 800 300 776 180C748 74 560 50 420 50C160 50 36 160 36 330C36 460 160 520 340 530", "none", BLU, 7)).concat(head(362, 531, 0.05, BLU, 24)).concat(arr(632, 396, 772, 386, BLU, 4.6, 16)).concat(arr(628, 278, 778, 268, BLU, 4.6, 16)).concat(arr(637, 156, 762, 150, BLU, 4.6, 16)).concat(arr(119, 196, 68, 196, BLU, 4.6, 16)).concat(arr(103, 400, 54, 400, BLU, 4.6, 16)),
+          leg: "".concat(arr(210, 624, 150, 624, BLU, 6, 18)).concat(TD(80, 630, "الدورة الكيميائية", 17, "#1d4ed8")).concat(arr(210, 662, 150, 662, RED, 6, 18)).concat(TD(84, 668, "انسياب الطاقة", 17, "#b91c1c"))
+        },
+        steps: [
+          { t: "تحصل **الكائنات المنتجة** على الطاقة من **الشمس مباشرة**. [ص ٤٢]", on: ["sun", "pro"] },
+          { t: "ثم تمد الكائنات الأخرى بالطاقة: **المستهلكات الأولية**…", on: ["c1"] },
+          { t: "…ثم **المستهلكات الثانوية**…", on: ["c2"] },
+          { t: "…ثم **المستهلكات الثالثية**.", on: ["c3"] },
+          { t: "وفي كل مستوى يخرج جزء من الطاقة على هيئة **حرارة**.", on: ["heat"] },
+          { t: "وتذهب البقايا من المستويات جميعها إلى **الفتات العضوي**…", on: ["det"] },
+          { t: "…الذي تتغذى عليه **الأحياء الدقيقة وآكلة الفتات**.", on: ["mic"] },
+          { t: "السهم الأزرق يمثل **الدورة الكيميائية** التي تعيد المواد إلى المنتجات، والسهم الأحمر يمثل **انسياب الطاقة**. (شكل ٣-١٢ للحفظ، ص ٤٢)", on: ["cyc", "leg"] }
+        ]
+      };
+    }
+    {
+      const BOT = "M70 150C150 190 240 270 330 330C400 390 430 480 520 520C600 548 700 556 800 560", ins = (x, y, r, h) => "".concat(cir(x, y, r, "#dbeafe", "#1e3a8a", 2.6)).concat(h);
+      const larva = (x, y, a, c = "#c9a36a") => '<g transform="translate('.concat(x, ",").concat(y, ") rotate(").concat(a, ')">').concat(P2("M-22 0C-12 -9 6 -9 22 0C6 9 -12 9 -22 0z", c, "#6b3f16", 2)).concat(P2("M-12 -6V6M-3 -7V7M6 -7V7M14 -4V4", "none", "#6b3f16", 1.6)).concat(cir(-23, 0, 5, "#8a5a34", "#6b3f16", 1.6), "</g>");
+      DIA.b4lakez = {
+        t: "المناطق الإحيائية في البحيرة",
+        vb: [800, 650],
+        base: "".concat(RCT(0, 0, 800, 150, SKY)).concat(P2("".concat(BOT, "V150H70z"), "#9fd8f7", "none", 0)).concat(P2("M330 330C400 390 430 480 520 520C600 548 700 556 800 560V330z", "#4a80b5", "none", 0)).concat(P2("M0 118C30 122 50 134 70 150C150 190 240 270 330 330C400 390 430 480 520 520C600 548 700 556 800 560V650H0z", "#c79a66", "#7c4a1e", 2.6)).concat(P2("M70 150q18 -7 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0", "none", "#0284c7", 2.6)),
+        parts: {
+          sun: "".concat(g(748, 56, 0.72, IC2.sun())).concat([[690, 20, 640, 322], [552, 20, 504, 322], [400, 20, 352, 322], [340, 20, 308, 304], [186, 20, 140, 184]].map(([a, b, c, d]) => P2("M".concat(a, " ").concat(b, "L").concat(c, " ").concat(d), "none", "#fbbf24", 3, 'stroke-dasharray="12 9"')).join("")),
+          lit: "".concat(P2("M330 150V330", "none", "#1e3a8a", 2.4, 'stroke-dasharray="8 7"')).concat(TD(238, 196, "المنطقة الساحلية", 19, "#14532d")).concat([[24, 122, -8], [40, 128, -4], [56, 136, 2], [88, 160, 5]].map(([x, y, k]) => P2("M".concat(x, " ").concat(y, "Q").concat(x + k, " ").concat(y - 60, " ").concat(x + k * 2, " ").concat(y - 104, "M").concat(x, " ").concat(y, "Q").concat(x - 6, " ").concat(y - 40, " ").concat(x - 14, " ").concat(y - 74, "M").concat(x, " ").concat(y, "Q").concat(x + 10, " ").concat(y - 40, " ").concat(x + 18, " ").concat(y - 78), "none", "#4d9a45", 4)).join("")).concat([[30, 20], [74, 34]].map(([x, y]) => "".concat(P2("M".concat(x, " ").concat(y + 34, "V").concat(y + 96), "none", "#5c7a2e", 4), '<rect x="').concat(x - 6, '" y="').concat(y, '" width="12" height="36" rx="6" fill="#7c4a1e" stroke="#3b2110" stroke-width="2"/>')).join("")),
+          org: "".concat(E(196, 152, 34, 9, "#4d9a45", "#276a33", 2.4)).concat(P2(cr([[176, 146], [180, 128], [196, 120], [214, 128], [218, 146]]), "#86c96a", "#276a33", 2.4)).concat(cir(186, 120, 5, "#fef9c3", "#276a33", 2)).concat(cir(204, 120, 5, "#fef9c3", "#276a33", 2)).concat(L(214, 134, 246, 112, "ضفدع", "R", 17)).concat(P2("M286 52C272 34 252 36 250 44C254 54 272 56 286 54C300 34 320 36 322 44C318 54 300 56 286 54", "#e0f2fe", "#475569", 2)).concat(P2("M286 44V88", "none", "#0f766e", 5)).concat(cir(286, 42, 5.4, "#0f766e", "#134e4a", 1.6)).concat(T(222, 58, "يعسوب", "middle", 17)),
+          ins1: "".concat(ins(102, 300, 66, "".concat(P2(cr([[62, 316], [66, 294], [86, 284], [104, 294], [108, 312], [92, 326], [72, 326]]), "#d6b27a", "#6b3f16", 2.4)).concat(P2("M70 314C76 296 96 296 96 308C94 316 82 314 84 306", "none", "#6b3f16", 2)).concat(E(128, 322, 15, 21, "#5b3a1e", "#292524", 2.4)).concat(P2("M128 302V342M114 312l-10 -6M113 324h-12M116 336l-9 8M142 312l9 -6M143 324h10M140 336l9 8", "none", "#292524", 2)).concat(P2(cr([[104, 244], [112, 256], [110, 276], [102, 286], [94, 276], [92, 256]]), "#a16207", "#451a03", 2.2)).concat(P2("M95 252L78 246L72 258M109 252L126 246L132 258M96 270l-12 8M108 270l12 8M102 286V298", "none", "#451a03", 2.2)))).concat(L(110, 262, 186, 262, "عقرب الماء", "R", 17)).concat(L(142, 322, 184, 312, "خنفساء|غواصة", "R", 17)).concat(L(78, 322, 74, 382, "قوقع", "B", 17)),
+          ins2: "".concat(ins(102, 474, 58, "".concat(larva(94, 448, 20)).concat(larva(112, 478, -30)).concat(larva(86, 500, 10)))).concat(T(102, 556, "يرقات بعوض", "middle", 17)),
+          lim: "".concat(TD(590, 196, "المنطقة الوسطى", 19, "#1e3a8a")).concat(g(566, 268, 1.15, IC2.fish("#fcd34d", "#92400e"))).concat(TD(566, 314, "سمكة", 17)).concat(P2(cr([[398, 248], [414, 226], [444, 220], [470, 232], [478, 252], [440, 262]]), "#86a94d", "#365314", 2.6)).concat(P2("M414 232L426 256M436 222L444 260M462 228L464 256", "none", "#365314", 1.8)).concat(E(390, 244, 12, 8, "#a3c56a", "#365314", 2.2)).concat(cir(386, 242, 1.8, "#111", "#111", 1)).concat(P2("M412 260l-12 12M462 258l12 12", "none", "#365314", 5)).concat(TD(440, 294, "سلحفاة", 17)).concat(P2(cr([[430, 146], [440, 128], [462, 126], [492, 122], [486, 146]]), "#a16207", "#451a03", 2.4)).concat(P2("M440 132C438 116 430 108 422 110C412 112 412 124 422 126L434 138z", "#166534", "#14532d", 2.4)).concat(P2("M412 116L398 120L414 124z", "#fbbf24", "#92400e", 1.6)).concat(cir(421, 115, 1.8, "#fff", "#fff", 1)).concat(T(462, 104, "طيور مائية", "middle", 17)),
+          plk: "".concat(ins(716, 246, 52, "".concat(g(700, 232, 0.55, IC2.cope())).concat(g(734, 262, 0.6, IC2.diat())).concat(g(738, 224, 0.45, IC2.shrimp())).concat(g(698, 268, 0.4, IC2.cope())))).concat(T(716, 320, "هائمات", "middle", 17)),
+          deep: "".concat(P2("M330 330H800", "none", "#1e293b", 2.6, 'stroke-dasharray="10 7"')).concat(TD(620, 436, "المنطقة العميقة", 20)).concat(T(620, 464, "(لا يصلها الضوء)", "middle", 17)),
+          ben: "".concat(P2("M430 474C452 506 486 524 520 530C600 556 700 565 800 569", "none", "#7e22ce", 7)).concat(L(560, 541, 520, 598, "منطقة قاعية", "B", 18)).concat(ins(270, 474, 58, "".concat(P2("M236 462C248 446 262 470 274 456C286 444 298 462 306 452", "none", "#9a3412", 7)).concat(P2("M238 490C254 480 268 500 284 488C292 482 300 488 304 494", "none", "#be123c", 6)).concat(P2("M250 512C262 506 276 518 290 510", "none", "#a16207", 5)))).concat(T(270, 556, "ديدان", "middle", 17))
+        },
+        steps: [
+          { t: "تضم البحيرات الجزء الأعظم من **المياه العذبة السطحية**. ويمكن تمييز **ثلاث مناطق إحيائية** في أي بحيرة تختلف بوصول الضوء إليها. [ص ٤٨]", on: ["sun"] },
+          { t: "**المنطقة الساحلية**: ضحلة قريبة من اليابسة ذات عمق محدود بحيث **يصل الضوء إلى القاع**، وفيها نباتات مثل **القصب والبردي**…", on: ["lit"] },
+          { t: "…وتعيش فيها **الضفادع** والحشرات…", on: ["org"] },
+          { t: "…و**الخنافس الغواصة** وعقرب الماء والرخويات (القواقع)…", on: ["ins1"] },
+          { t: "…ويرقات البعوض.", on: ["ins2"] },
+          { t: "**المنطقة الإحيائية الوسطى**: وسط البحيرة بعيدة عن الساحل، ويصل إليها الضوء **بشكل كافٍ** فتزدهر فيها الحياة: **أسماك وسلاحف وطيور مائية**…", on: ["lim"] },
+          { t: "…تتغذى على **الهائمات** النباتية والحيوانية.", on: ["plk"] },
+          { t: "**المنطقة العميقة**: في عمق البحيرة **ولا يصل الضوء إليها**، لذا لا تتواجد فيها الأحياء **المنتجة**، بل أحياء **مستهلكة** متنوعة وأحياء **محللة**.", on: ["deep"] },
+          { t: "والقاع هو **المنطقة القاعية** وفيها الديدان. (شكل ٤-١، ص ٤٩)", on: ["ben"] }
+        ]
+      };
+    }
+    {
+      const LND = "M800 20C772 34 742 66 720 84C690 106 664 116 640 134C580 162 500 180 440 198C370 232 330 380 270 440C220 480 100 494 0 500V600H800z";
+      const dbl = (x1, x2, y, c) => "".concat(P2("M".concat(x1 + 12, " ").concat(y, "H").concat(x2 - 12), "none", c, 4)).concat(head(x1, y, Math.PI, c, 16)).concat(head(x2, y, 0, c, 16));
+      DIA.b4sea = {
+        t: "مناطق البيئة البحرية",
+        vb: [800, 600],
+        base: "".concat(RCT(0, 0, 800, 112, SKY)).concat(RCT(0, 112, 800, 92, "#a5d8f6")).concat(RCT(0, 204, 800, 96, "#5fa8dc")).concat(RCT(0, 300, 800, 300, "#2f659f")).concat(P2(LND, SOI, "#7c4a1e", 2.8)).concat(P2("M0 112q16 -7 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t20 0", "none", "#0284c7", 2.6)),
+        parts: {
+          ner: "".concat(P2("M440 70V198", "none", "#166534", 2.6, 'stroke-dasharray="9 7"')).concat(dbl(444, 716, 84, "#166534")).concat(TD(536, 66, "المنطقة الساحلية", 20, "#166534")),
+          tide: "".concat(P2("M722 84C692 106 666 116 640 134", "none", "#dc2626", 9)).concat(L(680, 109, 664, 40, "منطقة المد والجزر", "T", 19)),
+          shelf: "".concat(P2("M640 134C580 162 500 180 440 198", "none", "#ea580c", 9)).concat(L(546, 170, 580, 232, "الجرف القاري|(لغاية عمق ١٠٠–٢٠٠ متر)", "R", 18)),
+          oc: "".concat(dbl(6, 436, 84, "#1d4ed8")).concat(TD(220, 66, "منطقة أعالي البحار", 20, "#1e3a8a")).concat(g(96, 160, 0.8, IC2.fish())).concat(g(330, 164, 0.66, IC2.fish("#fcd34d", "#92400e"))).concat(g(222, 166, 0.6, IC2.whale())),
+          dim: "".concat(P2("M0 204H434", "none", "#1e293b", 2.2, 'stroke-dasharray="9 7"')).concat(TD(180, 260, "منطقة تسمح بنفاذ ضوء محدود", 19)),
+          aby: "".concat(P2("M0 300H352", "none", "#1e293b", 2.4, 'stroke-dasharray="9 7"')).concat(TD(150, 380, "المنطقة الأعماقية", 20)).concat(T(150, 410, "(من عمق ٣٠٠ متر إلى القاع)", "middle", 18)),
+          ben: "".concat(P2("M374 298C342 356 318 408 276 450C224 490 104 505 6 510", "none", "#7e22ce", 8)).concat(L(306, 418, 380, 470, "المنطقة القاعية", "R", 19))
+        },
+        steps: [
+          { t: "تقسم مناطق البيئة البحرية بصورة عامة إلى **ثلاث مناطق رئيسة**. الأولى **المنطقة الساحلية**، وهي **أغنى** المناطق بعدد أنواع الأحياء وإنتاجيتها عالية. [ص ٥٢]", on: ["ner"] },
+          { t: "وتشتمل على **منطقة المد والجزر** الضحلة، وفيها أحياء ذات تحمل عالٍ لتعاقب **الجفاف والرطوبة**…", on: ["tide"] },
+          { t: "…و**منطقة الجرف القاري**: شريط عريض يمتد من نهاية منطقة المد والجزر ولغاية عمق **١٠٠–٢٠٠ متر**.", on: ["shelf"] },
+          { t: "والثانية **منطقة أعالي البحار**: تبدأ بعد المنطقة الساحلية، وتمثل المنطقة السطحية للبحار المفتوحة ذات **الإضاءة الجيدة**. [ص ٥٣]", on: ["oc"] },
+          { t: "وتحتها منطقة تسمح بنفاذ **ضوء محدود**.", on: ["dim"] },
+          { t: "والثالثة **المنطقة الأعماقية**: من عمق **٣٠٠ متر إلى القاع**، ولا يصل الضوء إليها… [ص ٥٤]", on: ["aby"] },
+          { t: "…وتضم إليها **البيئة القاعية**. (شكل ٤-٤، ص ٥٢)", on: ["ben"] }
+        ]
+      };
+    }
+    {
+      const M = "M0 300C40 236 84 150 148 70C170 48 196 60 216 90C268 172 330 262 400 332C440 370 480 394 540 414C600 430 660 438 720 444L800 450V560H0z";
+      const at = [[0, 300], [84, 150], [148, 70], [180, 58], [216, 90], [270, 172], [330, 254], [400, 332], [440, 366], [480, 390], [540, 414], [600, 430], [660, 438], [720, 444], [800, 450]], tr = (x, k, f) => g(x, r12(lin(at, x) - 58 * k + 6), k, f);
+      DIA.b4alt = {
+        t: "تأثير خطوط العرض والارتفاع في الغطاء النباتي",
+        vb: [800, 600],
+        base: '<defs><clipPath id="b4al1"><path d="'.concat(M, '"/></clipPath></defs>').concat(RCT(0, 0, 800, 560, SKY), '<g clip-path="url(#b4al1)">').concat(RCT(0, 0, 800, 560, "#c9b98f")).concat(P2("M430 300L470 560H560L560 300z", "#b9d56f", "none", 0)).concat(P2("M552 300V560H690V300z", "#7fb88a", "none", 0)).concat(P2("M690 300V560H800V300z", "#e5ebe2", "none", 0), "</g>").concat(P2(M, "none", "#475569", 2.6)),
+        parts: {
+          ax: "".concat(arr(24, 250, 24, 60, "#b91c1c", 5, 18)).concat(TD(74, 40, "الارتفاع عن|سطح البحر", 17, "#991b1b")).concat(arr(180, 532, 770, 532, "#1d4ed8", 5, 18)).concat(TD(476, 588, "خطوط العرض (باتجاه القطب)", 18, "#1e3a8a")),
+          rain: '<g clip-path="url(#b4al1)">'.concat(P2("M0 214H440L470 560H0z", "#4f9a55", "none", 0), "</g>").concat(P2(M, "none", "#475569", 2.6)).concat([322, 366, 408].map((x) => tr(x, 0.62, IC2.palm())).join("")).concat([344, 388].map((x) => tr(x, 0.56, IC2.tree("#3f8f4a"))).join("")).concat([[90, 330], [160, 300], [230, 330], [130, 400], [210, 410], [300, 390], [60, 460], [170, 480], [270, 470], [370, 460], [330, 430], [420, 480]].map(([x, y], i) => g(x, y, 0.6, i % 2 ? IC2.palm() : IC2.tree("#3f8f4a"))).join("")).concat(L(346, 240, 450, 214, "غابات مطرية", "R", 19)),
+          tree: "".concat(P2("M66 214H252", "none", "#7c2d12", 3, 'stroke-dasharray="10 7"')).concat(P2("M252 214H296", "none", "#7c2d12", 3)).concat(L(296, 214, 396, 158, "خط الأشجار", "R", 19)),
+          snow: '<g clip-path="url(#b4al1)">'.concat(P2("M60 0H300V128L276 144L256 130L236 148L214 132L190 150L166 132L142 150L118 134L96 146L60 130z", "#fff", "#94a3b8", 2), "</g>").concat(P2("M108 118C122 100 134 86 148 70C170 48 196 60 216 90C222 100 230 112 238 124", "none", "#475569", 2.6)).concat(L(238, 128, 344, 92, "خط الجليد", "R", 19)),
+          dec: "".concat([462, 496, 530].map((x, i) => tr(x, 0.8, IC2.tree(i % 2 ? "#d9a441" : "#a3c14a", "#6b5b1e"))).join("")).concat(T(500, 300, "أشجار نفضية", "middle", 19)),
+          con: "".concat([572, 604, 636, 668].map((x) => tr(x, 0.74, IC2.pine())).join("")).concat(T(622, 336, "غابات صنوبرية", "middle", 19)),
+          tun: "".concat([706, 738, 770].map((x) => g(x, r12(lin(at, x) - 4), 0.34, IC2.bush("#a7b58a", "#5b6b45"))).join("")).concat(P2("M716 470q14 -8 28 0M752 486q14 -8 28 0M700 500q14 -8 28 0", "none", "#94a3b8", 3)).concat(T(746, 406, "تندرا قطبية", "middle", 18))
+        },
+        steps: [
+          { t: "تتأثر درجة الحرارة **بخطوط العرض** و**بالارتفاع أو الانخفاض عن مستوى سطح البحر**، وينعكس ذلك على **طبيعة الغطاء النباتي**. [ص ٦٨]", on: ["ax"] },
+          { t: "في الأجزاء المنخفضة من الجبل تنمو **الغابات المطرية**…", on: ["rain"] },
+          { t: "…ومع الارتفاع نصل إلى **خط الأشجار**…", on: ["tree"] },
+          { t: "…ثم **خط الجليد** قرب القمة.", on: ["snow"] },
+          { t: "ويتغير الغطاء النباتي أيضًا باتجاه القطب: **أشجار نفضية**…", on: ["dec"] },
+          { t: "…ثم **غابات صنوبرية**…", on: ["con"] },
+          { t: "…ثم **التندرا القطبية**. (شكل ٥-١، ص ٦٩)", on: ["tun"] }
+        ]
+      };
+    }
+    {
+      const LG = "#e0b070", LS2 = "#6b3f16", lg = (d, w) => tube(d, w, LG, LS2), claw = (x, y, a, k = 1) => '<g transform="translate('.concat(x, ",").concat(y, ") rotate(").concat(a, ") scale(").concat(k, ')">').concat(P2("M0 -5C12 -6 22 2 24 14C16 6 8 5 0 5z", "#292524", "#0c0a09", 1.6), "</g>"), cap = (x, y, t, e, d, c) => "".concat(TD(x, y, t, 20, c)).concat(T(x, y + 26, e, "middle", 17)).concat(T(x, y + 50, d, "middle", 16, "#475569"));
+      DIA.b4legs = {
+        t: "أنواع الأرجل في الطيور",
+        vb: [800, 690],
+        base: P2("M16 340H784M268 24V322M534 24V322M400 360V676", "none", "#cbd5e1", 2),
+        parts: {
+          run: "".concat(P2(cr([[640, 18], [700, 18], [706, 60], [688, 92], [658, 92], [640, 58]], 1, 0.8), "#57534e", "#292524", 2.6)).concat(lg("M674 84L690 150L656 222", 22)).concat(lg("M656 222C640 232 616 236 596 236", 20)).concat(lg("M656 224C668 236 690 240 704 240", 14)).concat(E(612, 248, 22, 6, "#fda4af", "#9f1239", 2)).concat(E(652, 238, 14, 5, "#fda4af", "#9f1239", 2)).concat(E(694, 250, 14, 5, "#fda4af", "#9f1239", 2)).concat(claw(592, 234, 160, 0.7)).concat(L(612, 250, 602, 196, "وسائد لينة", "T", 16)).concat(L(702, 238, 738, 200, "إصبعان|قصيران", "T", 16)).concat(cap(667, 284, "الجري والركض", "النعام", "", "#b45309")),
           swim: "".concat(lg("M400 40V136", 14)).concat(P2("M400 134L318 214Q340 206 350 222Q372 212 384 232Q396 216 416 230Q428 210 446 220Q458 202 482 208z", "#fdba74", "#9a3412", 2.6)).concat(lg("M400 134L322 212", 9)).concat(lg("M400 134L386 230", 9)).concat(lg("M400 134L478 206", 9)).concat(lg("M400 132L440 116", 8)).concat(L(436, 117, 470, 84, "الرابعة|خلفية", "T", 16)).concat(L(352, 196, 318, 138, "صفاق|(غشاء رقيق)", "T", 16)).concat(cap(400, 284, "السابحة", "البط والوز والخضيري", "", "#0369a1")),
           rap: "".concat(P2(cr([[84, 20], [176, 20], [178, 70], [156, 112], [126, 120], [96, 92]], 1, 0.8), "#a16207", "#451a03", 2.6)).concat(P2("M104 40l8 14M128 34l6 16M150 44l4 16M118 72l6 14M144 80l2 14", "none", "#fde68a", 2.4)).concat(lg("M136 112L132 170", 18)).concat(lg("M132 168C108 160 76 166 62 196", 14)).concat(lg("M132 170C120 178 104 194 100 222", 14)).concat(lg("M132 170C146 178 156 196 158 220", 14)).concat(lg("M132 166C158 156 188 164 204 190", 14)).concat(claw(60, 196, 92, 1.1)).concat(claw(98, 222, 96, 1.1)).concat(claw(160, 220, 70, 1.1)).concat(claw(206, 190, 60, 1.1)).concat(L(214, 206, 226, 140, "مخالب|حادة", "T", 16)).concat(L(76, 176, 44, 140, "أصابع|مقوسة", "T", 16)).concat(cap(133, 284, "الجارحة", "النسر والصقر", "", "#7c2d12")),
           per: "".concat(lg("M600 366L592 470", 13)).concat(cir(590, 534, 52, "#b98a5a", "#6b3f16", 3)).concat([38, 25, 12].map((r) => cir(590, 534, r, "none", "#8a5a34", 2)).join("")).concat(lg("M592 470C552 472 524 500 528 548", 12)).concat(lg("M592 470C562 480 540 506 546 566", 12)).concat(lg("M592 470C574 484 560 512 566 578", 12)).concat(lg("M592 470C632 474 658 504 650 556", 12)).concat(claw(528, 548, 80, 0.7)).concat(claw(546, 566, 76, 0.7)).concat(claw(566, 578, 70, 0.7)).concat(P2("M650 552C650 566 644 574 634 578C638 570 640 562 640 554z", "#292524", "#0c0a09", 1.4)).concat(L(530, 520, 482, 488, "ثلاث|أمامية", "L", 16)).concat(L(652, 528, 694, 494, "الرابعة|خلفية", "R", 16)).concat(T(690, 592, "غصن", "middle", 16, "#7c4a1e")).concat(cap(590, 624, "الجاثمة", "العصفور والبلبل والغراب", "", "#15803d")),
@@ -9199,6 +9379,729 @@ concat(P2(cr([[640, 18], [700, 18], [706, 60], [688, 92], [658, 92], [640, 58]],
       LABS.a4hf($("#a4hfh"), c);
     };
   }
+  const E1 = document.documentElement.getAttribute("data-g") === "e1";
+  const E1D = C.en || { tx: {}, gr: {}, ex: {}, vc: {}, op: {}, emo: {} };
+  let E1V = null;
+  const e1LoadV = () => {
+    try {
+      const v = speechSynthesis.getVoices().filter((x) => /^en/i.test(x.lang));
+      E1V = v.find((x) => /en[-_]GB/i.test(x.lang) && /natural|online|google/i.test(x.name)) || v.find((x) => /en[-_]GB/i.test(x.lang)) || v.find((x) => /en[-_]US/i.test(x.lang)) || v[0] || null;
+    } catch (e) {
+    }
+    return E1V;
+  };
+  const e1Seg = (t) => {
+    const o = [];
+    String(t).split(/\n+/).forEach((l) => {
+      (l.match(/[^\u0600-\u06FF]*[A-Za-z][^\u0600-\u06FF]*|[^A-Za-z]+/g) || []).forEach((x) => {
+        const en = /[A-Za-z]/.test(x);
+        x = x.trim();
+        if (!/[A-Za-z0-9\u0600-\u06FF]/.test(x)) return;
+        o.push([en, x]);
+      });
+    });
+    return o;
+  };
+  function e1Say(text, btn) {
+    try {
+      if (!E1V) e1LoadV();
+      const sy = speechSynthesis;
+      const was = btn && btn.classList.contains("on");
+      if (sy.speaking || sy.pending) sy.cancel();
+      $$(".say.on,.e1sp.on").forEach((b) => {
+        b.classList.remove("on");
+        b._on = 0;
+        b._was = 0;
+      });
+      if (was) return;
+      if (!E1V && !e1Say.w) {
+        e1Say.w = 1;
+        toast("لا يوجد صوت إنكليزي في هذا الجهاز؛ أضف اللغة الإنكليزية من إعدادات النطق");
+      }
+      if (!VO) loadVO();
+      const rate = +LS.get("vrate", 0.92) || 0.92, q = [];
+      e1Seg(text).forEach(([en, x]) => {
+        if (en) x.replace(/_( _)*\s*/g, " ").replace(/\.{4,}|…/g, ", ").replace(/ \/ /g, ", ").replace(/[*{}"“”()]/g, " ").replace(/([.!?])\s+/g, "$1\n").split("\n").forEach((z) => /[A-Za-z0-9]/.test(z) && q.push([1, z]));
+        else sayChunks(sayClean(x)).forEach((z) => q.push([0, z]));
+      });
+      if (!q.length) return;
+      if (btn) btn.classList.add("on");
+      const off = () => btn && btn.classList.remove("on");
+      q.forEach(([en, x], i) => {
+        const u = new SpeechSynthesisUtterance(x);
+        if (en) {
+          u.lang = E1V ? E1V.lang : "en-GB";
+          if (E1V) u.voice = E1V;
+          u.rate = rate * 0.92;
+        } else {
+          u.lang = VO ? VO.lang : "ar-SA";
+          if (VO) u.voice = VO;
+          u.rate = rate;
+        }
+        if (i === q.length - 1) u.onend = off;
+        u.onerror = off;
+        sy.speak(u);
+      });
+    } catch (e) {
+      toast("النطق غير مدعوم في هذا المتصفح");
+    }
+  }
+  if (E1) {
+    e1LoadV();
+    try {
+      speechSynthesis.addEventListener("voiceschanged", e1LoadV);
+    } catch (e) {
+    }
+    const sp0 = speak;
+    speak = (t, b) => /[A-Za-z]{2}/.test(t) ? e1Say(t, b) : sp0(t, b);
+    LET.splice(0, 6, "a", "b", "c", "d", "e", "f");
+  }
+  const e1G = (f, m) => GEN0 === "f" ? f : m;
+  const e1Sp = (t) => '<button class="e1sp noprint" data-e1say="'.concat(esc(t), '" title="استمع" aria-label="استمع">').concat(ui("sound", 16), "</button>");
+  const e1Pl = (t) => String(t).replace(/\{([^{}]+)\}/g, "$1");
+  const e1En = (t, mark) => esc(t).replace(/\{([^{}]+)\}/g, mark ? '<mark class="e1m">$1</mark>' : "$1");
+  const e1Src = (t) => {
+    const m = String(t.src || "").match(/^(SB|AB) (\d+)(?:-(\d+))?(?:, transcript (\d+))?/);
+    return m ? "".concat(m[1] === "SB" ? "كتاب الطالب" : "كتاب النشاط", " ص ").concat(n(m[2])).concat(m[3] ? "–" + n(m[3]) : "").concat(m[4] ? " · نصّ الاستماع ص ".concat(n(m[4])) : "") : esc(t.src || "");
+  };
+  const e1L = (id) => LESSONS.find((x) => x.id === id);
+  const e1Tx = (ls) => Object.values(E1D.tx).filter((t) => t.ls === ls);
+  const e1Who = (t, e) => {
+    if (t.k !== "d") return ["", e];
+    const m = e.match(/^([^:{}]{1,28}):\s*([\s\S]*)$/);
+    return m ? [m[1], m[2]] : ["", e];
+  };
+  const E1C = ["#1F3A93", "#00808A", "#B45309", "#C62828", "#6D28D9", "#15803D"];
+  function e1Text(id, o) {
+    o = o || {};
+    const t = E1D.tx[id];
+    if (!t) return "";
+    const W = {};
+    let k = 0;
+    return '<div class="e1t" data-tx="'.concat(id, '"><div class="e1bar noprint"><button class="btn c sm" data-e1say="').concat(esc(t.ps.map((p) => e1Pl(e1Who(t, p[0])[1])).join("\n")), '">').concat(ui("sound", 16), " ").concat(e1G("استمعي إلى النصّ", "استمع إلى النصّ"), '</button><button class="btn ghost sm" data-e1tr>').concat(ui("globe", 16), ' <span>أظهر الترجمة</span></button><span class="sp"></span><small class="muted">').concat(e1Src(t), "</small></div>\n ").concat(t.ps.map((p, i) => {
+      const [w, b] = e1Who(t, p[0]);
+      if (w && !W[w]) W[w] = E1C[k++ % 6];
+      const ar = t.k === "d" && w ? p[1] : p[1];
+      return '<div class="e1p'.concat(t.k === "p" ? " po" : "", '"><div class="e1l" dir="ltr">').concat(w ? '<b class="e1w" style="--k:'.concat(W[w], '">').concat(esc(w), "</b>") : "", '<span lang="en">').concat(e1En(b, !o.plain), "</span>").concat(e1Sp(e1Pl(b)), '</div><div class="e1a" hidden>').concat(esc(ar), "</div></div>");
+    }).join(""), "</div>");
+  }
+  const E1Z = {};
+  function e1Parts(t) {
+    const P2 = [];
+    let cur = [], c = 0;
+    t.ps.forEach((p, i) => {
+      const g = (p[0].match(/\{/g) || []).length;
+      if (c && c + g > 8) {
+        P2.push(cur);
+        cur = [];
+        c = 0;
+      }
+      cur.push(i);
+      c += g;
+    });
+    if (c < 3 && P2.length) P2[P2.length - 1].push(...cur);
+    else if (cur.length) P2.push(cur);
+    return P2;
+  }
+  function e1Cloze(id) {
+    const t = E1D.tx[id];
+    if (!t) return "";
+    return '<div class="e1z" data-cz="'.concat(id, '" data-pt="0"></div>');
+  }
+  function e1CzDraw(z, reset) {
+    const id = z.dataset.cz, t = E1D.tx[id], P2 = e1Parts(t), pt = Math.min(+z.dataset.pt || 0, P2.length - 1), key = id + "/" + pt;
+    let st = E1Z[key];
+    if (!st || reset) {
+      const gs = [];
+      P2[pt].forEach((i) => (t.ps[i][0].match(/\{([^{}]+)\}/g) || []).forEach((x) => gs.push(x.slice(1, -1))));
+      st = E1Z[key] = { gs, bank: shuffle(gs.map((w, i) => ({ w, i }))), put: {}, sel: null, cur: 0, res: null, tries: 0, done: 0 };
+    }
+    let g = -1;
+    const used = new Set(Object.values(st.put));
+    const nx = () => st.gs.findIndex((_, i) => st.put[i] == null);
+    z.innerHTML = "".concat(P2.length > 1 ? '<div class="e1tabs">'.concat(P2.map((_, i) => '<button data-czp="'.concat(i, '" class="').concat(i === pt ? "on" : "", '">الجزء ').concat(n(i + 1)).concat(LS.get("e1cz", {})[id + "/" + i] ? " ✓" : "", "</button>")).join(""), "</div>") : "", '\n <p class="hint">').concat(e1G("انقري الفراغ ثم الكلمة المناسبة، أو اسحبي الكلمة إلى مكانها.", "انقر الفراغ ثم الكلمة المناسبة، أو اسحب الكلمة إلى مكانها."), '</p>\n <div class="e1bank" dir="ltr">').concat(st.bank.map((b) => '<button class="e1b'.concat(used.has(b.i) ? " us" : "", '" data-cw="').concat(b.i, '" draggable="').concat(used.has(b.i) ? "false" : "true", '" ').concat(used.has(b.i) ? "disabled" : "", ">").concat(esc(b.w), "</button>")).join(""), '</div>\n <div class="e1czt" dir="ltr" lang="en">').concat(P2[pt].map((i) => {
+      const [w, b] = e1Who(t, t.ps[i][0]);
+      return "<p>".concat(w ? '<b class="e1w" style="--k:'.concat(E1C[[...new Set(t.ps.map((p) => e1Who(t, p[0])[0]))].indexOf(w) % 6], '">').concat(esc(w), "</b> ") : "").concat(esc(b).replace(/\{([^{}]+)\}/g, () => {
+        g++;
+        const v = st.put[g], ok = st.res && v != null ? st.gs[v] === st.gs[g] ? "ok" : "bad" : "";
+        return '<button class="e1g '.concat(v != null ? "fl" : "", " ").concat(ok, " ").concat(st.cur === g && !st.done ? "cur" : "", '" data-cg="').concat(g, '">').concat(v != null ? esc(st.gs[v]) : "<i>".concat(g + 1, "</i>"), "</button>");
+      }), "</p>");
+    }).join(""), '</div>\n <div class="row e1f"><button class="btn c" data-czc ').concat(Object.keys(st.put).length ? "" : "disabled", ">").concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), '</button><button class="btn ghost" data-czr>').concat(ui("refresh", 16), ' من جديد</button><button class="btn ghost" data-czs>').concat(ui("eye", 16), ' أظهر الحلّ</button><a class="btn ghost" href="#/etext/').concat(id, '">').concat(ui("book", 16), ' النصّ كاملًا</a><span class="e1sc">').concat(st.res ? "".concat(n(st.res[0]), " / ").concat(n(st.gs.length)) : "", "</span></div>");
+    z._st = st;
+    z._key = key;
+  }
+  const e1CzPut = (z, gap, w) => {
+    const st = z._st;
+    if (st.done || gap < 0 || gap >= st.gs.length) return;
+    Object.keys(st.put).forEach((k) => {
+      if (st.put[k] === w) delete st.put[k];
+    });
+    st.put[gap] = w;
+    st.res = null;
+    let nx = -1;
+    for (let i = 1; i <= st.gs.length; i++) {
+      const j = (gap + i) % st.gs.length;
+      if (st.put[j] == null) {
+        nx = j;
+        break;
+      }
+    }
+    st.cur = nx;
+    S.pop();
+    e1CzDraw(z);
+  };
+  const e1CzInit = (r) => $$(".e1z", r).forEach((z) => {
+    if (!z._st) e1CzDraw(z);
+  });
+  const e1Gr = (id) => {
+    for (const u in E1D.gr) {
+      const g = E1D.gr[u].find((x) => x.id === id);
+      if (g) return g;
+    }
+    return null;
+  };
+  function e1Gram(id) {
+    const g = e1Gr(id);
+    if (!g) return "";
+    return '<div class="e1gr"><div class="e1gh" dir="ltr">'.concat(esc(g.e), "</div>").concat(g.r.length ? '<ul class="e1ru">'.concat(g.r.map((r) => "<li>".concat(md(r).replace(/[A-Za-z][A-Za-z' -]*→\s*[A-Za-z'-]+(?:\s*،\s*[A-Za-z' -]+→\s*[A-Za-z'-]+)*/g, (x) => '<bdi dir="ltr">'.concat(x, "</bdi>")), "</li>")).join(""), "</ul>") : "", "\n ").concat(g.f.length ? '<div class="e1scr"><table class="cmp e1ft"><tr><th>النوع</th><th>التركيب</th><th>مثال</th></tr>'.concat(g.f.map((f) => "<tr><td><bdi>".concat(esc(f[0]), '</bdi></td><td dir="ltr" class="e1c">').concat(md(f[1]), '</td><td dir="ltr" class="e1c">').concat(esc(f[2]), " ").concat(e1Sp(f[2]), "</td></tr>")).join(""), "</table></div>") : "", "\n ").concat(g.k ? '<div class="e1k"><b>كلمات دالّة:</b> <span dir="ltr">'.concat(g.k.split(/\s*,\s*/).map((x) => "<i>".concat(esc(x), "</i>")).join(" "), "</span></div>") : "", "\n ").concat(g.ex.length ? '<h4>أمثلة</h4><div class="e1exs">'.concat(g.ex.map(([e, a]) => '<div><p dir="ltr">'.concat(esc(e), " ").concat(e1Sp(e), "</p><small>").concat(esc(a || ""), "</small></div>")).join(""), "</div>") : "", "\n ").concat(g.x.length ? '<h4>أخطاء شائعة</h4><div class="e1scr"><table class="cmp e1xt"><tr><th>خطأ ✗</th><th>صواب ✓</th></tr>'.concat(g.x.map(([a, b]) => '<tr><td dir="ltr" class="e1c bad">'.concat(esc(a), '</td><td dir="ltr" class="e1c ok">').concat(esc(b), "</td></tr>")).join(""), "</table></div>") : "", "</div>");
+  }
+  function e1GrDrill(id) {
+    const ls = LESSONS.filter((L) => (L.l.slides || []).some((s) => s.s === "egr" && s.g === id)).map((L) => L.id);
+    const q = QB().filter((x) => ls.includes(x.ls) && (x.k === "fill" && x.tg === "gr" || x.k === "dar"));
+    return pick(q, Math.min(6, q.length));
+  }
+  const e1Dr = (q) => '<ol class="e1dr">'.concat(q.map((x) => '<li data-qid="'.concat(x.id, '"><p dir="ltr">').concat(esc(x.q), '</p><div class="row"><input class="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجواب"><button class="btn c sm" data-e1chk>').concat(ui("check", 15), " ").concat(e1G("تحقّقي", "تحقّق"), '</button></div><div class="e1fb" hidden></div></li>')).join(""), "</ol>");
+  const E1A = { instr: (x) => '<div class="e1ins"><p dir="ltr"><b>'.concat(esc(x.e), "</b></p>").concat(x.ar ? "<p>".concat(esc(x.ar), "</p>") : "", "</div>") };
+  function e1Ex(ls, b) {
+    const X = (E1D.ex[ls] || []).filter((x) => x.b === b), T = e1Tx(ls);
+    return "".concat(T.length ? '<div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1txt="'.concat(ls, '">').concat(ui("book", 16), ' اعرض نصّ الدرس</button><button class="btn ghost sm" data-e1all>').concat(ui("eye", 16), " <span>أظهر كل الحلول</span></button></div>") : '<div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1all>'.concat(ui("eye", 16), " <span>أظهر كل الحلول</span></button></div>"), "\n ").concat(X.map((x) => '<div class="e1x"><div class="e1xh"><span class="e1no">'.concat(esc(x.n), "</span>").concat(E1A.instr(x), '</div><ol class="e1it').concat(x.it.every((z) => /^(\d+|[a-z])?([.) ]|$)/i.test(z[0]) && z[0]) ? " nol" : "", '">').concat(x.it.map(([q, a, m]) => "<li>".concat(q ? '<p dir="ltr" class="e1q">'.concat(esc(q), "</p>") : "", '<div class="e1an" hidden>').concat(m ? '<small class="pill">إجابة نموذجية</small> ' : "", '<span dir="auto">').concat(esc(a.replace(/– ~\s*/, "– ")), '</span></div><button class="btn ghost sm e1sh noprint" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join(""), "</ol></div>")).join(""));
+  }
+  function e1Sh(s, h) {
+    const P2 = (x) => '<p dir="ltr" style="text-align:left;margin:4px 0">'.concat(x, "</p>");
+    if (s.s === "evoc") return h + '<p class="e1svc">'.concat(s.w.map(([e, a]) => '<span><b dir="ltr">'.concat(esc(e), "</b>: ").concat(esc(a), "</span>")).join(""), "</p>");
+    if (s.s === "etxt") {
+      const t = E1D.tx[s.t];
+      return t ? h + t.ps.map((p) => {
+        const [w, b] = e1Who(t, p[0]);
+        return P2((w ? "<b>".concat(esc(w), ":</b> ") : "") + esc(e1Pl(b)));
+      }).join("") : "";
+    }
+    if (s.s === "egr") {
+      const g = e1Gr(s.g);
+      if (!g) return "";
+      return h + (g.r.length ? "<ul>".concat(g.r.map((r) => "<li>".concat(md(r), "</li>")).join(""), "</ul>") : "") + (g.f.length ? "<table><tr><th>النوع</th><th>التركيب</th><th>مثال</th></tr>".concat(g.f.map((f) => "<tr><td>".concat(esc(f[0]), '</td><td dir="ltr">').concat(md(f[1]), '</td><td dir="ltr">').concat(esc(f[2]), "</td></tr>")).join(""), "</table>") : "");
+    }
+    if (s.s === "eex") return h + (E1D.ex[s.l] || []).filter((x) => x.b === s.b).map((x) => P2("<b>".concat(esc(x.n), ". ").concat(esc(x.e), "</b>")) + '<ol dir="ltr" style="text-align:left">'.concat(x.it.map(([q, a]) => "<li>".concat(q ? esc(q) + " " : "", '<b dir="auto">').concat(esc(a.replace(/– ~\s*/, "– ")), "</b></li>")).join(""), "</ol>")).join("");
+    return "";
+  }
+  const e1Emo = (w) => E1D.emo[String(w).toLowerCase()] || "";
+  const e1Voc = (w) => '<div class="e1bar noprint"><button class="btn ghost sm" data-e1hide>'.concat(ui("eye", 16), " <span>").concat(e1G("أخفي المعاني واختبري نفسك", "أخفِ المعاني واختبر نفسك"), '</span></button></div><div class="e1vg">').concat(w.map(([e, a]) => '<div class="e1v">'.concat(e1Emo(e) ? '<span class="em" aria-hidden="true">'.concat(e1Emo(e), "</span>") : "", '<div><b dir="ltr">').concat(esc(e), '</b><small class="mn">').concat(esc(a), "</small></div>").concat(e1Sp(e), "</div>")).join(""), "</div>");
+  const e1Op = (L) => '<div class="e1og">'.concat(L.map(([a, b, x, y]) => '<div class="e1o" dir="ltr"><div class="l"><b>'.concat(esc(a), '</b><small dir="rtl">').concat(esc(x), '</small></div><i>✕</i><div class="r"><b>').concat(esc(b), '</b><small dir="rtl">').concat(esc(y), "</small></div>").concat(e1Sp(a + ". " + b), "</div>")).join(""), "</div>");
+  if (E1) {
+    Object.assign(RB, { evoc: (s) => e1Voc(s.w), etxt: (s) => e1Text(s.t), ecz: (s) => e1Cloze(s.t), egr: (s) => e1Gram(s.g) + '<div class="row noprint" style="margin-top:10px"><a class="btn c sm" href="#/egram/'.concat(s.g, '">').concat(ui("target", 16), " ").concat(e1G("تدرّبي على القاعدة", "تدرّب على القاعدة"), "</a></div>"), eex: (s) => e1Ex(s.l, s.b) });
+    const st0 = slideText;
+    window.__e1st = st0;
+    new MutationObserver((ms) => {
+      ms.forEach((m) => m.addedNodes.forEach((x) => x.nodeType === 1 && (x.matches(".e1z") ? !x._st && e1CzDraw(x) : x.querySelector && x.querySelector(".e1z") && e1CzInit(x))));
+    }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", (e) => {
+      const q = (s) => e.target.closest(s);
+      let b;
+      if (b = q("[data-e1say]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        e1Say(b.dataset.e1say, b);
+        return;
+      }
+      if (b = q("[data-e1tr]")) {
+        const w = b.closest(".e1t"), on = !w.classList.contains("tr");
+        w.classList.toggle("tr", on);
+        $$(".e1a", w).forEach((x) => x.hidden = !on);
+        $("span", b).textContent = on ? "أخفِ الترجمة" : "أظهر الترجمة";
+        S.click();
+        return;
+      }
+      if (b = q("[data-e1sh]")) {
+        const a = b.previousElementSibling;
+        a.hidden = !a.hidden;
+        S.pop();
+        b.classList.toggle("on", !a.hidden);
+        return;
+      }
+      if (b = q("[data-e1all]")) {
+        const w = b.closest(".slide,.pslide,.e1pg") || document, on = !b._on;
+        b._on = on;
+        $$(".e1an", w).forEach((a) => a.hidden = !on);
+        $("span", b).textContent = on ? "أخفِ الحلول" : "أظهر كل الحلول";
+        S.click();
+        return;
+      }
+      if (b = q("[data-e1hide]")) {
+        const g = b.parentElement.nextElementSibling, on = g.classList.toggle("hid");
+        $("span", b).textContent = on ? "أظهر المعاني" : e1G("أخفي المعاني واختبري نفسك", "أخفِ المعاني واختبر نفسك");
+        $$(".e1v", g).forEach((v) => v.classList.remove("pk"));
+        S.click();
+        return;
+      }
+      if (b = q(".e1vg.hid .e1v")) {
+        b.classList.toggle("pk");
+        S.flip();
+        return;
+      }
+      if (b = q("[data-e1txt]")) {
+        S.click();
+        e1TxtBox(b.dataset.e1txt);
+        return;
+      }
+      if (b = q("[data-e1chk]")) {
+        const li = b.closest("li"), x = QB().find((z2) => z2.id === +li.dataset.qid), v = $("input", li).value, f = $(".e1fb", li);
+        if (!x || !v.trim()) return;
+        const ok = e1Same(v, x.a);
+        f.hidden = false;
+        f.className = "e1fb " + (ok ? "ok" : "bad");
+        f.innerHTML = ok ? "✓ إجابة صحيحة" : '✗ الصواب: <b dir="ltr">'.concat(esc(String(x.a).split("|")[0]), "</b>");
+        ok ? (S.ok(), li._d || addXP(2, "")) : S.bad();
+        li._d = 1;
+        return;
+      }
+      const z = q(".e1z");
+      if (!z || !z._st) return;
+      const st = z._st;
+      if (b = q("[data-czp]")) {
+        z.dataset.pt = b.dataset.czp;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (b = q("[data-cw]")) {
+        if (st.cur < 0) {
+          toast("كل الفراغات ممتلئة؛ انقر فراغًا لتغييره");
+          return;
+        }
+        e1CzPut(z, st.cur, +b.dataset.cw);
+        return;
+      }
+      if (b = q("[data-cg]")) {
+        if (st.done) return;
+        const g = +b.dataset.cg;
+        if (st.put[g] != null) {
+          delete st.put[g];
+          st.res = null;
+        }
+        st.cur = g;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (q("[data-czr]")) {
+        S.click();
+        e1CzDraw(z, true);
+        return;
+      }
+      if (q("[data-czs]")) {
+        st.gs.forEach((_, i) => st.put[i] = i);
+        st.res = [st.gs.length];
+        st.done = 2;
+        st.cur = -1;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (q("[data-czc]")) {
+        st.tries++;
+        const ok = st.gs.filter((w, i) => st.put[i] != null && st.gs[st.put[i]] === w).length;
+        st.res = [ok];
+        if (ok === st.gs.length) {
+          st.done = 1;
+          st.cur = -1;
+          S.win();
+          fx();
+          const k = st.tries === 1 ? 3 : st.tries <= 3 ? 2 : 1, c = LS.get("e1cz", {});
+          if (!c[z._key]) {
+            addXP(10, "إسقاطات");
+          }
+          c[z._key] = Math.max(k, c[z._key] || 0);
+          LS.set("e1cz", c);
+        } else {
+          S.bad();
+        }
+        e1CzDraw(z);
+        if (ok < st.gs.length) setTimeout(() => {
+          if (z._st !== st || !document.body.contains(z) || !st.res) return;
+          Object.keys(st.put).forEach((i) => {
+            if (st.gs[st.put[i]] !== st.gs[i]) delete st.put[i];
+          });
+          st.cur = st.gs.findIndex((_, i) => st.put[i] == null);
+          const s0 = st.res;
+          e1CzDraw(z);
+          $(".e1sc", z).textContent = "".concat(n(s0[0]), " / ").concat(n(st.gs.length));
+        }, 1600);
+        return;
+      }
+    });
+    document.addEventListener("dragstart", (e) => {
+      const b = e.target.closest && e.target.closest("[data-cw]");
+      if (b) {
+        e.dataTransfer.setData("text", b.dataset.cw);
+        window.__e1d = +b.dataset.cw;
+      }
+    });
+    document.addEventListener("dragover", (e) => {
+      if (e.target.closest && e.target.closest("[data-cg]")) e.preventDefault();
+    });
+    document.addEventListener("drop", (e) => {
+      const g = e.target.closest && e.target.closest("[data-cg]");
+      if (g && window.__e1d != null) {
+        e.preventDefault();
+        e1CzPut(g.closest(".e1z"), +g.dataset.cg, window.__e1d);
+        window.__e1d = null;
+      }
+    });
+    let td = null;
+    document.addEventListener("touchstart", (e) => {
+      const b = e.target.closest && e.target.closest("[data-cw]:not([disabled])");
+      if (!b || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      td = { b, x: t.clientX, y: t.clientY, g: null };
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!td) return;
+      const t = e.touches[0];
+      if (!td.g) {
+        if (Math.hypot(t.clientX - td.x, t.clientY - td.y) < 10) return;
+        const g = td.b.cloneNode(true);
+        g.style.cssText = "position:fixed;z-index:600;pointer-events:none;opacity:.92";
+        document.body.appendChild(g);
+        td.g = g;
+      }
+      e.preventDefault();
+      td.g.style.left = t.clientX - 30 + "px";
+      td.g.style.top = t.clientY - 46 + "px";
+      td.p = [t.clientX, t.clientY - 20];
+    }, { passive: false });
+    const te = () => {
+      if (td && td.g) {
+        td.g.remove();
+        const u = document.elementFromPoint(...td.p), g = u && u.closest("[data-cg]");
+        if (g) e1CzPut(g.closest(".e1z"), +g.dataset.cg, +td.b.dataset.cw);
+      }
+      td = null;
+    };
+    document.addEventListener("touchend", te);
+    document.addEventListener("touchcancel", te);
+  }
+  const e1TxtBox = (ls) => {
+    const o = document.createElement("div");
+    o.className = "ovl";
+    o.innerHTML = '<div class="dlg" style="width:min(900px,100%);max-height:92vh;overflow:auto"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">نصّ الدرس</h3><span class="sp"></span><button class="ib" data-x aria-label="إغلاق">'.concat(ui("x"), "</button></div>").concat(e1Tx(ls).map((t) => '<h4 dir="ltr">'.concat(esc(t.t), "</h4>").concat(e1Text(t.id))).join(""), "</div>");
+    document.body.appendChild(o);
+    document.body.classList.add("noscroll");
+    const c = () => {
+      o.remove();
+      document.body.classList.remove("noscroll");
+      removeEventListener("keydown", k);
+    }, k = (e) => {
+      if (e.key === "Escape") c();
+    };
+    addEventListener("keydown", k);
+    o.addEventListener("click", (e) => {
+      if (e.target === o || e.target.closest("[data-x]")) c();
+    });
+  };
+  const e1Nz = (s) => {
+    let t = " " + String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, " ") + " ";
+    t = t.replace(/\bcannot\b|\bcan't\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/\bi'm\b/g, "i am").replace(/\blet's\b/g, "let us").replace(/\b(he|she|it|what|who|where|when|how|that|there|here)'s\b/g, "$1 is").replace(/'d\b/g, " would").replace(/(^|\s)'+|'+(?=\s|$)/g, " ");
+    return t.replace(/\s+/g, " ").trim();
+  };
+  const e1Same = (v, key) => {
+    const a = e1Nz(v);
+    return !!a && String(key).split("|").some((k) => e1Nz(k) === a);
+  };
+  const e1Has = (v, key) => {
+    const a = " " + e1Nz(v) + " ";
+    return String(key).split("|").some((k) => {
+      const z = e1Nz(k);
+      return z && (a.includes(" " + z + " ") || z.length > 3 && a.includes(" " + z));
+    });
+  };
+  const e1Lev = (a, b) => {
+    const m = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      let p = m[0];
+      m[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const q = m[j];
+        m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1));
+        p = q;
+      }
+    }
+    return m[b.length];
+  };
+  const E1K = ["rq", "dar", "ord", "mean", "sp", "wr"];
+  function e1Grade(it, v, m) {
+    const k = it.k;
+    if (k === "fill" || k === "mean") return e1Same(v, it.a) ? m : 0;
+    if (k === "sp") {
+      const w = String(it.a), i = it.q.indexOf("_"), c = (it.q.match(/_/g) || []).length, mid = w.slice(i, i + c);
+      return e1Same(v, w) || e1Nz(v) === mid.toLowerCase() ? m : 0;
+    }
+    if (k === "ord" || k === "dar") {
+      if (!e1Nz(v)) return 0;
+      if (e1Same(v, it.a)) return m;
+      const d = Math.min(...String(it.a).split("|").map((a) => e1Lev(e1Nz(v).split(" "), e1Nz(a).split(" "))));
+      return m > 1 && d === 1 && e1Nz(v).split(" ").length > 3 ? rP(m / 2, m) : 0;
+    }
+    if (k === "rq" || k === "wr") {
+      const K = it.kw || [], t = e1Nz(v);
+      if (!t || !K.length) return 0;
+      let h = K.filter((x) => e1Has(v, x)).length / K.length;
+      if (k === "wr") {
+        const w = t.split(" ").length;
+        h = Math.min(h, w / 25);
+      }
+      const g = k === "rq" ? h / 0.6 : h / 0.8;
+      return g >= 1 ? m : rP(g * m, m);
+    }
+    return null;
+  }
+  const e1Pt = (p) => {
+    const w = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"][p.need], N = "(".concat(NUMW[p.need], " فقط)"), all = p.items && p.need >= p.items.length, D = all ? "" : " (".concat(w, " only)"), A = all ? "" : " " + N;
+    const o = (e, a) => "".concat(e).concat(D, "‎ | ").concat(a).concat(A, ":");
+    return p.k === "rq" ? o("Read the text and answer the questions.", "اقرأ النصّ وأجب عن الأسئلة") : p.k === "tf" ? o("True or false? Correct the false sentences.", "صحّ أم خطأ؟ مع تصحيح الخطأ") : p.k === "mc" ? o("Choose the correct answer.", "اختر الإجابة الصحيحة") : p.tg === "gr" ? o("Write the correct form of the words in brackets.", "اكتب الصيغة الصحيحة لما بين القوسين") : p.tg === "op" ? o("Write the opposites.", "اكتب المعاكس") : p.tg === "cz" ? o("Complete with words from the box.", "أكمل بكلمات من المربّع") : p.k === "mean" ? o("Write the English words.", "اكتب الكلمة بالإنكليزية") : p.k === "sp" ? o("Write the missing letters.", "اكتب الحروف الناقصة") : p.k === "ord" ? o("Put the words in order.", "رتّب الكلمات لتكوين جملة") : p.k === "dar" ? o("Do as required.", "أجب بحسب المطلوب بين القوسين") : p.k === "wr" ? o("Write a short paragraph (about 40 words).", "اكتب فقرة قصيرة (نحو ٤٠ كلمة)") : "";
+  };
+  const e1Mn = (it) => '<span dir="ltr">'.concat(esc(it.h || it.a[0]), "............ (<bdi>").concat(esc(it.q), "</bdi>)</span>");
+  const e1Box = (p, qp) => {
+    if (!E1 || !p.items) return "";
+    if (p.k === "rq" || p.k === "tf" && p.tg === "rd" && !(qp || []).some((x) => x.k === "rq")) {
+      const L = [...new Set(p.items.map((i) => i.ls))];
+      return L.map((l) => '<div class="e1read" dir="ltr" lang="en">'.concat(e1Tx(l).map((t) => '<b class="tt">'.concat(esc(t.t), "</b>").concat(t.ps.map((x) => {
+        const [w, b] = e1Who(t, x[0]);
+        return "<p>".concat(w ? "<b>".concat(esc(w), ":</b> ") : "").concat(e1En(b), "</p>");
+      }).join(""))).join(""), "</div>")).join("");
+    }
+    if (p.tg === "cz") {
+      const a = p.items.map((i) => i.a), x = QB().filter((z) => z.tg === "cz" && z.c === p.items[0].c && !a.some((y) => y.toLowerCase() === z.a.toLowerCase())), h = p.items[0].id;
+      const w = a.concat(x.length ? [x[h * 7 % x.length].a] : []).map((y, i) => [y, (h * 31 + i * 17 + y.length * 13) % 23]).sort((s, t) => s[1] - t[1]).map((y) => y[0]);
+      return '<div class="e1wb" dir="ltr">'.concat(w.map((y) => "<span>".concat(esc(y), "</span>")).join(""), "</div>");
+    }
+    return "";
+  };
+  if (E1) {
+    Object.assign(KIND_T, { rq: "أسئلة النصوص", fill: "الإسقاطات والقواعد والمعاكسات", dar: "أجب بحسب المطلوب", ord: "ترتيب الكلمات", mean: "معاني الكلمات", sp: "الإملاء (الحروف الناقصة)", wr: "الكتابة" });
+    Object.assign(KW_T, { rq: 1.8, tf: 1.1, mc: 0.8, fill: 0.9, mean: 0.7, sp: 0.6, ord: 1.4, dar: 1.6, wr: 9 });
+    Object.assign(MCAP, { rq: 4, mc: 3, fill: 4, tf: 4, mean: 3, sp: 3, ord: 4, dar: 5 });
+  }
+  const e1T = (u) => u <= 4 ? 1 : 2, E1TN = ["", "الفصل الدراسي الأول", "الفصل الدراسي الثاني"];
+  const e1Terms = (f) => [1, 2].map((t) => '<div class="sec-h"><h2>'.concat(E1TN[t], "</h2><small>الوحدات ").concat(t === 1 ? "١ – ٤" : "٥ – ٨", "</small></div>").concat(UNITS.filter((u) => e1T(u.n) === t).map(f).join(""))).join("");
+  const e1Tag = (u) => '<h3><span class="tag">'.concat(UL(u), "</span>").concat(esc(u.t), "</h3>");
+  const e1Hd = (t, s) => '<div class="sec-h" style="margin-top:0"><h2>'.concat(t, "</h2><small>").concat(s, "</small></div>");
+  if (E1) {
+    const i = NAV.findIndex((x) => x[0] === "units");
+    NAV.splice(i + 1, 0, ["etexts", "book", "القطع النصية", "etext"], ["eclozes", "target", "الإسقاطات", "ecloze"], ["esb", "doc", "حلول كتاب الطالب", "esb"], ["eab", "pen", "حلول كتاب النشاط", "eab"], ["egrams", "layers", "القواعد", "egram"], ["evocab", "globe", "الكلمات والمعاكسات", "evocab"], ["esched", "clock", "جدول الدراسة", "esched"]);
+  }
+  PAGES.etexts = () => {
+    $("#view").innerHTML = e1Hd("القطع النصية", "".concat(n(Object.keys(E1D.tx).length), " نصًّا من الكتابين مع الصوت والترجمة والأسئلة")) + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:240px">').concat(Object.values(E1D.tx).filter((t) => +t.ls.split("-")[0] === u.n).map((t) => '<a class="card acard" href="#/etext/'.concat(t.id, '"><div class="ic">').concat(ui(t.k === "d" ? "users" : t.k === "p" ? "star" : "book", 22), '</div><div style="min-width:0"><b dir="ltr">').concat(esc(t.t), "</b><small>").concat(esc((e1L(t.ls) || { l: { t: "" } }).l.t), " · ").concat(e1Src(t), "</small></div></a>")).join(""), "</div></section>"));
+  };
+  PAGES.etext = (id) => {
+    const t = E1D.tx[id];
+    if (!t) return go("etexts");
+    const L = e1L(t.ls), R = QB().filter((x) => x.ls === t.ls && x.k === "rq"), F = QB().filter((x) => x.ls === t.ls && x.k === "tf"), cz = t.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3;
+    $("#view").innerHTML = '<div class="'.concat(L.cls, ' e1pg">').concat(back("etexts", "كل النصوص"), '<div class="play-h"><div class="ic">').concat(ui("book", 22), '</div><h2 style="font-size:22px" dir="ltr">').concat(esc(t.t), '</h2><span class="sp"></span><a class="btn ghost sm" href="#/lesson/').concat(L.id, '">').concat(ui("lesson", 16), " الدرس: ").concat(esc(L.l.t), '</a></div>\n <section class="card pad">').concat(e1Text(id), "</section>").concat(cz ? '<div class="row" style="margin:14px 0"><a class="btn c" href="#/ecloze/'.concat(id, '">').concat(ui("target", 18), " ").concat(e1G("حُلّي إسقاطات هذا النصّ", "حُلّ إسقاطات هذا النصّ"), "</a></div>") : "", "\n ").concat(R.length ? '<div class="sec-h"><h2>أسئلة النصّ وحلولها</h2><small>'.concat(e1G("أجيبي أولًا ثم أظهري الحلّ", "أجب أولًا ثم أظهر الحلّ"), '</small></div><section class="card pad"><div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1all>').concat(ui("eye", 16), ' <span>أظهر كل الحلول</span></button></div><ol class="e1it">').concat(R.map((x) => '<li><p dir="ltr" class="e1q">'.concat(esc(x.q), '</p><div class="e1an" hidden><span dir="auto">').concat(esc(x.a), '</span></div><button class="btn ghost sm e1sh" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join("")).concat(F.map((x) => '<li><p dir="ltr" class="e1q">'.concat(esc(x.q), ' <small>(True / False)</small></p><div class="e1an" hidden><span dir="ltr">').concat(x.a ? "True" : "False. " + esc(x.fix), '</span></div><button class="btn ghost sm e1sh" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join(""), "</ol></section>") : "", '\n <div class="sec-h"><h2>تمارين الكتابين على الدرس</h2></div><div class="row"><a class="btn ghost" href="#/esb/').concat(t.ls, '">').concat(ui("doc", 16), ' حلول كتاب الطالب</a><a class="btn ghost" href="#/eab/').concat(t.ls, '">').concat(ui("pen", 16), " حلول كتاب النشاط</a></div></div>");
+  };
+  PAGES.eclozes = () => {
+    const D = LS.get("e1cz", {});
+    $("#view").innerHTML = e1Hd("الإسقاطات", "".concat(e1G("ضعي", "ضع"), " الكلمة المناسبة في مكانها من قطع الكتاب")) + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:240px">').concat(Object.values(E1D.tx).filter((t) => +t.ls.split("-")[0] === u.n && t.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3).map((t) => {
+      const P2 = e1Parts(t), d = P2.filter((_, i) => D[t.id + "/" + i]).length;
+      return '<a class="card acard" href="#/ecloze/'.concat(t.id, '"><div class="ic">').concat(ui(d === P2.length ? "check" : "target", 22), '</div><div style="min-width:0"><b dir="ltr">').concat(esc(t.t), "</b><small>").concat(n(P2.length), " ").concat(P2.length === 1 ? "جزء" : "أجزاء", " · أُنجز ").concat(n(d), "</small></div></a>");
+    }).join(""), "</div></section>"));
+  };
+  PAGES.ecloze = (id) => {
+    const t = E1D.tx[id];
+    if (!t) return go("eclozes");
+    const L = e1L(t.ls), A = Object.values(E1D.tx).filter((x) => x.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3), i = A.findIndex((x) => x.id === id), nx = A[i + 1];
+    $("#view").innerHTML = '<div class="'.concat(L.cls, '">').concat(back("eclozes", "كل الإسقاطات"), '<div class="play-h"><div class="ic">').concat(ui("target", 22), '</div><div><h2 style="font-size:22px" dir="ltr">').concat(esc(t.t), '</h2><small class="muted">').concat(esc(L.l.t), " · ").concat(e1Src(t), '</small></div></div><section class="card pad">').concat(e1Cloze(id), "</section>").concat(nx ? '<div class="row" style="justify-content:center;margin-top:14px"><a class="btn ghost" href="#/ecloze/'.concat(nx.id, '">الإسقاط التالي ').concat(ui("next", 18), "</a></div>") : "", "</div>");
+  };
+  const e1Sol = (b, rt, ti) => (ls) => {
+    const L = e1L(ls);
+    if (!L || !(E1D.ex[ls] || []).some((x) => x.b === b)) {
+      $("#view").innerHTML = e1Hd(ti, b === "S" ? "حلول تمارين كتاب الطالب درسًا درسًا" : "حلول تمارين كتاب النشاط درسًا درسًا") + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:220px">').concat(LESSONS.filter((L2) => L2.u === u && (E1D.ex[L2.id] || []).some((x) => x.b === b)).map((L2) => {
+        const X = E1D.ex[L2.id].filter((x) => x.b === b);
+        return '<a class="card acard" href="#/'.concat(rt, "/").concat(L2.id, '"><div class="ic">').concat(ui(b === "S" ? "doc" : "pen", 22), '</div><div style="min-width:0"><b>').concat(esc(L2.l.t), '</b><small dir="ltr">').concat(esc(L2.l.e), "</small><small>").concat(n(X.length), " ").concat(X.length > 2 && X.length < 11 ? "تمارين" : "تمرينًا", "</small></div></a>");
+      }).join(""), "</div></section>"));
+      return;
+    }
+    const A = LESSONS.filter((z) => (E1D.ex[z.id] || []).some((x) => x.b === b)), i = A.indexOf(L);
+    $("#view").innerHTML = '<div class="'.concat(L.cls, ' e1pg">').concat(back(rt, "كل الدروس"), '<div class="play-h"><div class="ic">').concat(ui(b === "S" ? "doc" : "pen", 22), '</div><div><h2 style="font-size:22px">').concat(ti, ": ").concat(esc(L.l.t), '</h2><small class="muted">').concat(UL(L.u), '</small></div><span class="sp"></span><button class="btn ghost sm noprint" onclick="print()">').concat(ui("print", 16), ' طباعة</button><a class="btn ghost sm noprint" href="#/lesson/').concat(L.id, '">').concat(ui("lesson", 16), ' الدرس</a></div><section class="card pad">').concat(e1Ex(ls, b), '</section>\n <div class="lnav noprint">').concat(A[i - 1] ? '<a class="btn ghost" href="#/'.concat(rt, "/").concat(A[i - 1].id, '">').concat(ui("prev", 18), " السابق</a>") : "<span></span>").concat(A[i + 1] ? '<a class="btn c" href="#/'.concat(rt, "/").concat(A[i + 1].id, '">التالي ').concat(ui("next", 18), "</a>") : "", "</div></div>");
+  };
+  PAGES.esb = e1Sol("S", "esb", "حلول كتاب الطالب");
+  PAGES.eab = e1Sol("W", "eab", "حلول كتاب النشاط");
+  PAGES.egrams = () => {
+    $("#view").innerHTML = e1Hd("القواعد", "قواعد كل وحدة مع التركيب والأمثلة والأخطاء الشائعة وتدريب") + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:250px">').concat((E1D.gr[u.n] || []).map((g) => '<a class="card acard" href="#/egram/'.concat(g.id, '"><div class="ic">').concat(ui("layers", 22), '</div><div style="min-width:0"><b>').concat(esc(g.t), '</b><small dir="ltr">').concat(esc(g.e), "</small></div></a>")).join(""), "</div></section>"));
+  };
+  PAGES.egram = (id) => {
+    const g = e1Gr(id);
+    if (!g) return go("egrams");
+    const u = Object.keys(E1D.gr).find((k) => E1D.gr[k].includes(g)), q = e1GrDrill(id), pg = String(g.pg || "").split(",");
+    $("#view").innerHTML = '<div class="u'.concat(u, ' e1pg">').concat(back("egrams", "كل القواعد"), '<div class="play-h"><div class="ic">').concat(ui("layers", 22), '</div><h2 style="font-size:22px">').concat(esc(g.t), '</h2><span class="sp"></span><small class="muted">الوحدة ').concat(n(u), '</small></div><section class="card pad">').concat(e1Gram(id), "</section>").concat(q.length ? '<div class="sec-h"><h2>تدريب</h2><small>'.concat(n(q.length), ' فقرات تتغير في كل مرة</small></div><section class="card pad">').concat(e1Dr(q), '<div class="row"><button class="btn ghost" id="e1rg">').concat(ui("refresh", 16), " فقرات أخرى</button></div></section>") : "", "</div>");
+    const b = $("#e1rg");
+    if (b) b.onclick = () => {
+      S.click();
+      PAGES.egram(id);
+    };
+  };
+  PAGES.evocab = (u0, tab) => {
+    const u = Math.max(1, Math.min(8, +u0 || 1));
+    tab = tab === "o" ? "o" : "w";
+    const U = UNITS.find((x) => x.n === u), V = E1D.vc[u] || [], O = E1D.op[u] || [];
+    $("#view").innerHTML = '<div class="u'.concat(u, '">').concat(e1Hd("الكلمات والمعاكسات", "مقسّمة على الفصلين والوحدات")).concat([1, 2].map((t) => '<div class="e1ut"><b>'.concat(E1TN[t], "</b>").concat(UNITS.filter((x) => e1T(x.n) === t).map((x) => '<a class="chip u'.concat(x.n, " ").concat(x.n === u ? "on" : "", '" href="#/evocab/').concat(x.n, "/").concat(tab, '">الوحدة ').concat(n(x.n), "</a>")).join(""), "</div>")).join(""), '\n <div class="play-h"><div class="ic">').concat(ui("globe", 22), '</div><h2 style="font-size:20px">').concat(UL(U), ": ").concat(esc(U.t), '</h2></div><div class="e1tabs"><a class="').concat(tab === "w" ? "on" : "", '" href="#/evocab/').concat(u, '/w">الكلمات الجديدة (').concat(n(V.length), ')</a><a class="').concat(tab === "o" ? "on" : "", '" href="#/evocab/').concat(u, '/o">المعاكسات (').concat(n(O.length), ")</a></div>\n ").concat(tab === "o" ? '<section class="card pad">'.concat(e1Op(O), "</section>") : LESSONS.filter((L) => L.u === U).map((L) => {
+      const w = V.filter((x) => x[2] === L.i + 1);
+      return w.length ? '<div class="sec-h"><h2 style="font-size:18px">'.concat(esc(L.l.t), '</h2></div><section class="card pad">').concat(e1Voc(w), "</section>") : "";
+    }).join(""), '\n <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn c" href="#/lab/ecard:').concat(u, '">').concat(ui("grid", 17), ' بطاقات الكلمات</a><a class="btn c" href="#/lab/eopp:').concat(u, '">').concat(ui("link", 17), " ").concat(e1G("صلي المعاكسات", "صِل المعاكسات"), '</a><a class="btn c" href="#/lab/edict:').concat(u, '">').concat(ui("sound", 17), " ").concat(e1G("استمعي واكتبي", "استمع واكتب"), "</a></div></div>");
+  };
+  const E1S = [[1, "١ – ٣"], [2, "٤ – ٦"], [3, "٧ – ٩"], [4, "١٠"], [5, "١ – ٣"], [6, "٤ – ٦"], [7, "٧ – ٩"], [8, "١٠"]];
+  const e1In = (x) => x.id[0] === "u" ? "ملخص الوحدة" : x.id[0] === "o" ? "المعاكسات" : x.id[0] === "w" ? "الكلمات " + n(x.id.split("-")[1]) : x.t.replace(/^.*?: /, "");
+  PAGES.esched = () => {
+    const I = typeof INFOS !== "undefined" ? INFOS : [];
+    $("#view").innerHTML = e1Hd("جدول الدراسة ومراجعة الإنفوكرافيك", "خطة مقترحة: ثلاثة أسابيع لكل وحدة كبيرة وأسبوع لوحدة المراجعة") + [1, 2].map((t) => '<div class="sec-h"><h2>'.concat(E1TN[t], '</h2></div><section class="card pad e1scr"><table class="cmp"><tr><th>الأسبوع</th><th>الوحدة</th><th>الدروس</th><th>لوحات الإنفوكرافيك</th></tr>').concat((E1D.sc || []).filter((x) => x.t === t).map((x) => "<tr><td>".concat(n(x.w), '</td><td><a href="#/unit/').concat(x.u, '">').concat(UL(UNITS[x.u - 1]), "</a></td><td>").concat(x.ls.map((l) => {
+      const L = LESSONS.find((z) => z.id === l);
+      return L ? '<a href="#/lesson/'.concat(l, '">').concat(esc(L.l.t), "</a>") : "";
+    }).join("، "), "</td><td>").concat(x.i.map((k) => I.find((z) => z.id === k)).filter(Boolean).map((z) => '<a href="#/infos" data-e1i="'.concat(z.id, '">').concat(esc(e1In(z)), "</a>")).join("، ") || "—", "</td></tr>")).join(""), "</table></section>")).join("");
+    $$("[data-e1i]").forEach((a) => a.onclick = (ev) => {
+      const z = I.find((q) => q.id === a.dataset.e1i);
+      if (!z) return;
+      ev.preventDefault();
+      infoZoom(z);
+    });
+  };
+  const e1Uv = (u) => (E1D.vc[u] || []).filter(([e]) => !/[\/(]/.test(e));
+  const e1F = (a) => String(a).replace(/\(.*?\)/g, "").split(/[؛،]/)[0].trim();
+  if (E1) Object.assign(LABS, {
+    ecard: (h, u) => {
+      const V = shuffle(e1Uv(u));
+      let i = 0, ok = /* @__PURE__ */ new Set(), b = 0;
+      const d = () => {
+        const [e, a] = V[i];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("grid", 18), ' بطاقات الكلمات</div><p class="muted" style="text-align:center">').concat(n(i + 1), " / ").concat(n(V.length), " · عرفتَ ").concat(n(ok.size), '</p><button class="e1fc ').concat(b ? "bk" : "", '" data-f>').concat(b ? '<span dir="rtl">'.concat(esc(a), "</span>") : "<i>".concat(e1Emo(e), '</i><span dir="ltr">').concat(esc(e), "</span>"), '</button><div class="s1btns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" data-e1say="').concat(esc(e), '">').concat(ui("sound", 17), " ").concat(e1G("استمعي", "استمع"), '</button><button class="btn ok" data-k>').concat(ui("check", 17), ' أعرفها</button><button class="btn c" data-n>التالية ').concat(ui("next", 17), "</button></div></div>").replace("عرفتَ", e1G("عرفتِ", "عرفتَ"));
+        $("[data-f]", h).onclick = () => {
+          b = !b;
+          S.flip();
+          d();
+        };
+        const nx = () => {
+          b = 0;
+          i = (i + 1) % V.length;
+          d();
+        };
+        $("[data-n]", h).onclick = () => {
+          S.click();
+          nx();
+        };
+        $("[data-k]", h).onclick = () => {
+          ok.add(e);
+          S.ok();
+          if (ok.size === V.length) {
+            S.win();
+            fx();
+            ok.clear();
+          }
+          nx();
+        };
+      };
+      d();
+    },
+    eorder: (h, u) => {
+      const Q = shuffle(QB().filter((x) => x.c === +u && x.k === "ord"));
+      let i = 0, sc = 0, P2, W;
+      const nw = () => {
+        const x = Q[i % Q.length];
+        P2 = [];
+        W = x.q.split(" / ").map((w, j) => ({ w, j }));
+        d();
+      };
+      const d = (r) => {
+        const x = Q[i % Q.length];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("list", 18), ' رتّب الجملة</div><p class="muted" style="text-align:center">الجملة ').concat(n(i % Q.length + 1), " من ").concat(n(Q.length), " · النقاط ").concat(n(sc), '</p><div class="e1ln ').concat(r == null ? "" : r ? "ok" : "bad", '" dir="ltr">').concat(P2.map((p) => '<button class="e1b" data-u="'.concat(p.j, '">').concat(esc(p.w), "</button>")).join("") || "<small>…</small>", '</div><div class="e1bank" dir="ltr">').concat(W.filter((w) => !P2.includes(w)).map((w) => '<button class="e1b" data-p="'.concat(w.j, '">').concat(esc(w.w), "</button>")).join(""), "</div>").concat(r === false ? '<p class="e1fb bad">الصواب: <b dir="ltr">'.concat(esc(x.a), "</b></p>") : "", '<div class="row" style="justify-content:center">').concat(r == null ? '<button class="btn c" data-c '.concat(P2.length === W.length ? "" : "disabled", ">").concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), "</button>") : '<button class="btn c" data-n>التالية '.concat(ui("next", 17), '</button><button class="btn ghost" data-e1say="').concat(esc(x.a), '">').concat(ui("sound", 17), " ").concat(e1G("استمعي", "استمع"), "</button>"), "</div></div>");
+        if (r == null) {
+          $$("[data-p]", h).forEach((b) => b.onclick = () => {
+            P2.push(W.find((w) => w.j === +b.dataset.p));
+            S.pop();
+            d();
+          });
+          $$("[data-u]", h).forEach((b) => b.onclick = () => {
+            P2 = P2.filter((w) => w.j !== +b.dataset.u);
+            S.click();
+            d();
+          });
+          $("[data-c]", h).onclick = () => {
+            const ok = e1Same(P2.map((p) => p.w).join(" "), x.a);
+            ok ? (sc++, S.ok()) : S.bad();
+            markQ && 0;
+            d(ok);
+          };
+        } else $("[data-n]", h).onclick = () => {
+          i++;
+          S.whoosh();
+          nw();
+        };
+      };
+      nw();
+    },
+    edict: (h, u) => {
+      const V = shuffle(e1Uv(u));
+      let i = 0, sc = 0;
+      const d = () => {
+        const [e, a] = V[i % V.length];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("sound", 18), ' الإملاء السمعي</div><p class="muted" style="text-align:center">الكلمة ').concat(n(i % V.length + 1), " من ").concat(n(V.length), " · الصحيح ").concat(n(sc), '</p><div style="text-align:center"><button class="btn c lg" data-e1say="').concat(esc(e), '">').concat(ui("sound", 22), " ").concat(e1G("استمعي", "استمع"), ' إلى الكلمة</button><p class="muted">المعنى: ').concat(esc(a), '</p></div><div class="row" style="justify-content:center"><input class="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px;text-align:center" aria-label="الكلمة"><button class="btn c" data-c>').concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), '</button></div><div class="e1fb" hidden></div><div class="row" style="justify-content:center"><button class="btn ghost" data-n>التالية ').concat(ui("next", 17), "</button></div></div>");
+        const I = $("input", h), c = () => {
+          if (!I.value.trim()) return;
+          const ok = e1Same(I.value, e), f = $(".e1fb", h);
+          if (!I._d && ok) sc++;
+          I._d = 1;
+          f.hidden = false;
+          f.className = "e1fb " + (ok ? "ok" : "bad");
+          f.innerHTML = ok ? "✓ أحسنت" : '✗ الصواب: <b dir="ltr">'.concat(esc(e), "</b>");
+          ok ? S.ok() : S.bad();
+        };
+        $("[data-c]", h).onclick = c;
+        I.onkeydown = (ev) => {
+          if (ev.key === "Enter") c();
+        };
+        $("[data-n]", h).onclick = () => {
+          i++;
+          S.click();
+          d();
+        };
+      };
+      d();
+    },
+    eopp: (h, u) => {
+      const nw = () => {
+        const O = pick(E1D.op[u] || [], 6), seen = /* @__PURE__ */ new Set(), P2 = O.filter((o) => {
+          const k = [o[0], o[1]].some((x) => seen.has(x));
+          seen.add(o[0]);
+          seen.add(o[1]);
+          return !k;
+        });
+        h.innerHTML = '<div class="row"><b>'.concat(e1G("صلي كل كلمة بمعاكسها", "صِل كل كلمة بمعاكسها"), '</b><span class="sp"></span><div class="sc" id="sc"></div></div><div class="board" dir="ltr"></div>');
+        matchGame($(".board", h), { pairs: P2.map((o) => [o[0], o[1]]) }, "eopp/" + u);
+      };
+      nw();
+    },
+    etense: (h, k) => {
+      const D = { ps: { t: "المضارع والماضي", o: [["every day", "They play football every day.", "عادة تتكرر: المضارع البسيط"], ["now", "They are playing football now.", "حدث يجري الآن: المضارع المستمر"], ["yesterday", "They played football yesterday.", "حدث انتهى: الماضي البسيط"]] }, pp: { t: "المضارع التام", o: [["yesterday", "She cooked the rice yesterday.", "وقت محدد انتهى: الماضي البسيط"], ["just now", "She has just cooked the rice.", "انتهى قبل قليل وأثره باقٍ: المضارع التام"], ["not yet", "She hasn't cooked the rice yet.", "لم يحدث حتى الآن: المضارع التام المنفي"]] }, fc: { t: "المستقبل المستمر", o: [["now", "I am wearing a blue shirt now.", "يحدث الآن: المضارع المستمر"], ["tomorrow at 5", "I will be wearing a blue shirt tomorrow at 5.", "سيكون جاريًا في وقت محدد: المستقبل المستمر"]] }, if: { t: "الجملة الشرطية الأولى", o: [["touch the fire", "If you touch the fire, you will burn your hand.", "الشرط مضارع بسيط والجواب will"], ["don't look", "If you don't look, you might fall.", "might: النتيجة ممكنة غير مؤكدة"], ["study", "If you study, you will pass.", "نتيجة متوقعة: will"]] } }[k];
+      let i = 0;
+      const d = () => {
+        const o = D.o[i];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("clock", 18), " ").concat(D.t, '</div><p class="hint">').concat(e1G("اختاري الموقف ولاحظي تغيّر الفعل.", "اختر الموقف ولاحظ تغيّر الفعل."), '</p><div class="e1tl" dir="ltr">').concat(D.o.map((x, j) => '<button class="'.concat(j === i ? "on" : "", '" data-j="').concat(j, '"><i></i>').concat(esc(x[0]), "</button>")).join(""), '</div><div class="e1big" dir="ltr">').concat(esc(o[1]), " ").concat(e1Sp(o[1]), '</div><p style="text-align:center"><b>').concat(esc(o[2]), "</b></p></div>");
+        $$("[data-j]", h).forEach((b) => b.onclick = () => {
+          i = +b.dataset.j;
+          S.pop();
+          d();
+        });
+      };
+      d();
+    }
+  });
   const SHK = { def: "التعاريف", why: "التعليلات", diff: "المقارنات" };
   if (SUBJ === "arb") Object.assign(SHK, { mean: "معاني المفردات", rule: "القواعد المختصرة", shw: "الشواهد" });
   const SHX = { rule: 1, shw: 1 };

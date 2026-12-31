@@ -1,0 +1,307 @@
+ = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && x[1] ? x[1] : x[0], name);
+    };
+    const sayOf = (k, name) => {
+      const x = X[k], m = GEN0 !== "f";
+      return fill(m && (x[3] || x[1]) ? x[3] || x[1] : x[2] || x[0], name);
+    };
+    const pickOf = (a) => {
+      const u = LS.get("chU", []) || [];
+      const f = a.filter((k2) => !u.includes(k2));
+      const k = f.length ? f[Math.random() * f.length | 0] : a.slice().sort((x, y) => u.indexOf(y) - u.indexOf(x))[0];
+      LS.set("chU", [k, ...u.filter((x) => x !== k)].slice(0, 40));
+      return k;
+    };
+    const micOn = () => !!document.querySelector(".mic-b.on,#i1mc.on,.stt-live");
+    const busy = () => {
+      try {
+        return speechSynthesis.speaking || speechSynthesis.pending;
+      } catch (e) {
+        return false;
+      }
+    };
+    const act = () => {
+      const a = navigator.userActivation;
+      return a ? a.hasBeenActive : touched;
+    };
+    window.__bubFit = (h) => {
+      const b = $(".bub", h);
+      if (!b) return;
+      b.style.translate = "";
+      const r = h.getBoundingClientRect(), W = document.documentElement.clientWidth, w = b.offsetWidth, l = r.left + b.offsetLeft, d = l < 8 ? 8 - l : l + w > W - 8 ? W - 8 - l - w : 0;
+      if (d) b.style.translate = d + "px 0";
+      if (r.top - b.offsetHeight < 8 && innerHeight - r.bottom > b.offsetHeight) h.classList.add("downb");
+    };
+    let rAt = 0, touched = false, pend = null, last = 0, lastV = 0, tmV = 0;
+    const voice = (t) => {
+      try {
+        if (MUTE || !window.speechSynthesis || busy() || micOn() || !act()) return false;
+        loadVO();
+        if (!VOS.length && speechSynthesis.getVoices().length) return false;
+        speakRaw(t);
+        window.__chSp = 1;
+        lastV = Date.now();
+        const t02 = lastV;
+        clearInterval(tmV);
+        tmV = setInterval(() => {
+          if (Date.now() - t02 > 400 && !busy()) {
+            window.__chSp = 0;
+            clearInterval(tmV);
+          }
+        }, 250);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+    const hushMe = () => {
+      if (window.__chSp) {
+        window.__chSp = 0;
+        hush();
+      }
+    };
+    const LOG = [];
+    function say(k, v = true) {
+      if (!hp() || !window.__talk || !prof()) return false;
+      const name = nm();
+      if (!name) return false;
+      const t = txtOf(k, name);
+      last = Date.now();
+      window.__talk("<span data-nog>".concat(esc(t), "</span>"), Math.max(6500, t.length * 130));
+      const H2 = hp();
+      H2.classList.remove("hey");
+      void H2.offsetWidth;
+      H2.classList.add("hey");
+      if (Date.now() - rAt > 1500) {
+        tone(784, 0.16, "sine", 0.05);
+        tone(1175, 0.28, "sine", 0.045, 0.13);
+      }
+      const s = v ? voice(sayOf(k, name)) : false;
+      LOG.push([k, t, s, CUR]);
+      return true;
+    }
+    const from = (g, v) => say(pickOf(g), v);
+    const tc = () => (prof() || {}).role === "tc";
+    const flt = (a) => tc() ? a.filter((k) => k !== 60) : a;
+    const d0 = P && P.streak && P.streak.d || "", back2 = !!(prof() && ((P.hist || []).length || P.xp > 0 || d0 && d0 !== today() || LS.get("chIn", 0)));
+    window.__chBack = back2;
+    const away = (() => {
+      const m = d0.split("-").map(Number);
+      if (m.length < 3 || !m[0]) return 0;
+      const a = new Date(m[0], m[1] - 1, m[2]), b = /* @__PURE__ */ new Date();
+      b.setHours(0, 0, 0, 0);
+      return Math.round((b - a) / 864e5);
+    })();
+    let greeted = 0, gAt = 0;
+    const t0 = Date.now();
+    const greet = () => {
+      greeted = 1;
+      LS.set("chIn", 1);
+      gAt = Date.now();
+      const k = back2 && away >= 4 ? 7 : pickOf(back2 ? G.hi : G.hi.filter((x) => x !== 1));
+      if (!act()) pend = k;
+      say(k);
+    };
+    const first = (e) => {
+      touched = true;
+      removeEventListener("click", first, true);
+      const s = e.target && e.target.closest && e.target.closest("[data-say],.mic-b,#i1mc,.helper,#snd");
+      try {
+        if (!s && window.speechSynthesis && !busy() && !MUTE) {
+          const u = new SpeechSynthesisUtterance(" ");
+          u.volume = 0;
+          speechSynthesis.speak(u);
+        }
+      } catch (x) {
+      }
+      if (pend != null) {
+        const k = pend;
+        pend = null;
+        if (!s) setTimeout(() => {
+          if (!inEx() && !busy()) say(k);
+        }, 900);
+      }
+    };
+    addEventListener("click", first, true);
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest && e.target.closest(".mic-b,#i1mc")) hushMe();
+    }, true);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("#snd") && MUTE) hushMe();
+    });
+    let alive = Date.now();
+    ["pointerdown", "keydown", "scroll", "touchmove"].forEach((x) => addEventListener(x, () => {
+      alive = Date.now();
+    }, { passive: true, capture: true }));
+    const nOf = (t) => +String(t || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[^\d.]/g, "") || 0;
+    const nDone = () => LESSONS.filter(lessonDone).length;
+    const hKey = () => {
+      const h = (P.hist || [])[0];
+      return h ? h.d + h.k : "";
+    };
+    let hk = hKey(), dn = nDone(), run = 0, resAt = 0;
+    const wOf = () => Object.values(P.hard || {}).reduce((a, h) => a + (h.w || 0), 0);
+    const result = (p, prev) => {
+      resAt = Date.now();
+      setTimeout(() => {
+        if (prev != null && p > prev) say(47);
+        else from(p >= 85 ? G.hiR : p >= 50 ? G.midR : G.lowR);
+      }, 1500);
+    };
+    const check = () => {
+      const d = nDone(), h = hKey();
+      let r = false;
+      if (d > dn) {
+        r = true;
+        resAt = Date.now();
+        setTimeout(() => from(d >= LESSONS.length ? G.ls.filter((k) => k !== 19 && k !== 20) : d === 1 ? G.ls.filter((k) => k !== 16) : G.ls), 1900);
+      } else if (h && h !== hk) {
+        r = true;
+        const x = P.hist[0], o = P.hist.slice(1).find((y) => y.k === x.k);
+        result(x.p, o ? o.p : null);
+      }
+      dn = d;
+      hk = h;
+      return r;
+    };
+    const inEx = () => (CUR === "exam" || CUR === "test") && !!$("#clk");
+    const OFFP = /^(welcome|accounts|teacher|results|exam|exampaper|links|guide|qbank)$/;
+    let wAt = wOf();
+    window.__cheer = (ok) => {
+      if (CUR === "teams" || !prof()) return false;
+      const pre = wAt;
+      rAt = Date.now();
+      setTimeout(() => {
+        const w = wOf();
+        wAt = w;
+        if (check() || Date.now() - resAt < 2500 || OFFP.test(CUR) || inEx()) return;
+        const ts = $(".toast.on");
+        if (ts && /النسخ/.test(ts.textContent)) return;
+        if (CUR === "test" && $("#view .result")) {
+          const r = $("#view .result .ring text");
+          return r ? result(nOf(r.textContent), null) : 0;
+        }
+        const v = Date.now() - lastV > 2e4;
+        if (ok) {
+          run++;
+          if (run === 3) {
+            run = 0;
+            return say(27, Date.now() - lastV > 6e3);
+          }
+          return from(flt(G.ok), v);
+        }
+        run = 0;
+        from(G.no.filter((k) => k === 32 ? w > pre : k === 29 ? CUR !== "test" : true), v);
+      }, 70);
+      return true;
+    };
+    let ex = null;
+    const exTick = () => {
+      const c = $("#clk span:last-child") || $("#clk");
+      const [m, s] = String(c ? c.textContent : "").split(":").map(nOf);
+      const left = (m || 0) * 60 + (s || 0);
+      const e = $("#exc");
+      let a = 0, N = 0;
+      if (e) {
+        [a, N] = e.textContent.split("/").map(nOf);
+      } else {
+        N = $$(".qdots i").length;
+        a = $$(".qdots i.ans").length + ($(".opt.sel") ? 1 : 0);
+      }
+      const now = Date.now();
+      if (!ex) ex = { tot: left || 1, a, t: now, st: {}, at: now };
+      if (left > ex.tot) ex.tot = left;
+      if (a !== ex.a) {
+        ex.a = a;
+        ex.t = now;
+      }
+      if (!N) return;
+      const pr = a / N, wide = left / ex.tot >= Math.max(0.35, 1 - pr);
+      const z = pr < 0.5 ? 1 : pr < 0.85 ? 2 : 3;
+      if (ex.st[z] || now - ex.at < 25e3 || busy() || micOn() || document.querySelector(".ovl")) return;
+      let k = 0;
+      if (now - ex.t > 1e5 && pr < 1) k = 42;
+      else if (z === 1 && pr >= 0.2) k = pickOf(wide ? [39, 41] : [39]);
+      else if (z === 2) k = pr <= 0.62 ? 40 : pickOf(wide ? [39, 41] : [39]);
+      else if (z === 3) k = pr >= 1 ? 44 : 43;
+      if (k && say(k)) {
+        ex.st[z] = 1;
+        ex.at = now;
+      }
+    };
+    const BR2 = /^(dash|units|unit|lesson|sheet|sheets|atlas|glossary|infos|dias|dia|certs|trophies|hard|acts|labs|tests|exams)$/;
+    let once = {}, next = 0, preAt = 0, preH = "", h0 = "", hT = 0;
+    const quiet = () => document.hidden || !!document.querySelector(".ovl") || busy() || micOn();
+    setInterval(() => {
+      if (!prof() || OFFP.test(CUR) && CUR !== "exam") return;
+      const now = Date.now();
+      if (!greeted) {
+        if (now - t0 > (back2 ? 2e3 : 8e3) && !quiet() && !inEx()) greet();
+        return;
+      }
+      if (inEx()) {
+        exTick();
+        return;
+      }
+      ex = null;
+      check();
+      if (quiet() || now - last < 9e3 || now - resAt < 9e3) return;
+      if (location.hash !== h0) {
+        h0 = location.hash;
+        hT = now;
+      }
+      if ((CUR === "exam" || CUR === "test") && $("#st") && preH !== h0 && now - hT > 1200 && now - preAt > 6e4) {
+        preH = h0;
+        preAt = now;
+        return from(G.pre);
+      }
+      if (!BR2.test(CUR) || now - alive > 12e4) return;
+      const D = today(), sn = (P.streak || {}).n || 0;
+      if (now - gAt > 3e4 && now - last > 25e3 && (sn === 3 || sn === 7) && LS.get("chS", "") !== D) {
+        LS.set("chS", D);
+        return say(sn === 3 ? 51 : 52);
+      }
+      const mn = (now - t0) / 6e4, hr = (/* @__PURE__ */ new Date()).getHours();
+      if (!once.r && mn >= 45) {
+        once.r = 1;
+        return say(53);
+      }
+      if (!once.n && mn >= 10 && (hr >= 23 || hr < 4)) {
+        once.n = 1;
+        return say(54);
+      }
+      if (!once.b && mn >= 75) {
+        once.b = 1;
+        return say(55);
+      }
+      if (!next) next = gAt + 8e4;
+      if (now >= next && now - last > 45e3 && now - hT > (CUR === "lesson" ? 2e4 : 4e3)) {
+        next = now + 18e4 + Math.random() * 9e4;
+        from(flt(CUR === "lesson" ? G.read : G.any));
+      }
+    }, 1e3);
+    window.__ch = { X, G, LOG, say, txtOf, sayOf, nm, CMP };
+  })();
+  window.__booted = 1;
+  window.__mem = (ch) => gMemPairs(ch);
+  window.__chs = () => CHS;
+  document.documentElement.dataset.theme = LS.get("theme", "light");
+  shell();
+  render();
+  touchStreak();
+  setTimeout(() => {
+    const s = document.getElementById("splash");
+    if (s) {
+      s.classList.add("out");
+      setTimeout(() => s.remove(), 600);
+    }
+  }, 1100);
+  addEventListener("beforeunload", (e) => {
+    if (!LOCKED && DIRTY && UNLOCK) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+})();
+</script></body></html>

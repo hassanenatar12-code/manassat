@@ -1,4 +1,353 @@
-, 0, 0], 1], [[1.4, 0, 0], -1]], s: [[[-1.4, 0, 0], 1], [[1.4, 0, 0], 1]] }, TX = { p: "شحنة موجبة منفردة: الخطوط شعاعية خارجة منها في كل الاتجاهات.", n: "شحنة سالبة منفردة: الخطوط شعاعية داخلة إليها من كل الاتجاهات.", d: "شحنتان مختلفتان (ثنائي قطب): الخطوط تخرج من الموجبة وتنتهي في السالبة — <b>تجاذب</b>.", s: "شحنتان متشابهتان: الخطوط تتباعد ولا تصل بينهما، وتوجد بينهما نقطة تعادل ينعدم فيها المجال — <b>تنافر</b>." };
+,
+      cap: ["المحفظة", "غلاف خارجي لزج يحمي بعض أنواع البكتريا.", "Capsule"],
+      dna: ["المنطقة النووية (DNA)", "شريط DNA حلقي غير محاط بغلاف نووي.", "Nucleoid"],
+      plas: ["البلازميد", "حلقة DNA صغيرة إضافية.", "Plasmid"],
+      flag: ["السوط", "تركيب خيطي للحركة.", "Flagellum"],
+      pili: ["الأهداب (الشعيرات)", "زوائد قصيرة تساعد على الالتصاق بالسطوح.", "Pili"]
+    };
+    const P2 = (ids) => {
+      const o = {};
+      ids.forEach((i) => o[i] = T[i]);
+      return o;
+    };
+    const org = (off) => [].concat(
+      [{ t: "s", p: [0 + off[0], -0.25, 0 + off[2]], r: 0.72, c: "#7c3aed", id: "nuc", o: 0.82 }, { t: "s", p: [0.12 + off[0], -0.1, 0.2 + off[2]], r: 0.26, c: "#3b0764", id: "nucl", zb: 0.75 }],
+      m3.box([-0.2 + off[0], -0.3, -1.05 + off[2]], [1.5, 0.5, 0.07], "#60a5fa", { id: "er" }),
+      m3.box([0.2 + off[0], -0.3, -1.28 + off[2]], [1.2, 0.45, 0.07], "#60a5fa", { id: "er" }),
+      d3dots(10, (i) => [-0.85 + i * 0.15 + off[0], -0.3 + (i * 37 % 9 - 4) * 0.04, -0.98 + off[2]], "rib"),
+      [0, 1, 2, 3].flatMap((i) => m3.box([-1.45, -0.62 + i * 0.13, 0.95], [0.95 - 0.12 * i, 0.07, 0.5], "#eab308", { id: "gol" }))
+    );
+    const build = (k) => {
+      if (k === "a") return { parts: P2(["mem", "nuc", "nucl", "mit", "gol", "er", "rib", "lys", "cen"]), intro: "<b>الخلية الحيوانية</b> — ".concat(gx("انقر على أي عضيّة لتعرف اسمها ووظيفتها.", "انقري على أي عضيّة لتعرفي اسمها ووظيفتها.")), items: [].concat(
+        m3.ell([0, 0, 0], [2.7, 1.6, 2.3], "#f9a8d4", { id: "mem" }, 18, 6, Math.PI / 2, Math.PI),
+        org([0, 0, 0]),
+        m3.ell([1.55, -0.35, 0.75], [0.52, 0.22, 0.26], "#f97316", { id: "mit" }, 10, 5),
+        m3.ell([-0.9, -0.4, -1.6], [0.25, 0.2, 0.5], "#f97316", { id: "mit" }, 10, 5),
+        m3.ell([1.3, -0.5, -1.2], [0.45, 0.2, 0.24], "#f97316", { id: "mit" }, 10, 5),
+        [[0.9, -0.5, 1.5], [-1.9, -0.3, -0.3], [0.2, -0.7, 1.7]].map((p) => ({ t: "s", p, r: 0.17, c: "#10b981", id: "lys" })),
+        m3.cyl([1.75, -0.3, -0.35], [2.15, -0.3, -0.35], 0.09, "#be123c", { id: "cen" }, 8),
+        m3.cyl([1.95, -0.5, -0.1], [1.95, -0.1, -0.1], 0.09, "#be123c", { id: "cen" }, 8),
+        d3dots(12, (i) => [Math.cos(i * 2.1) * 1.9, -0.5 + i % 3 * 0.12, Math.sin(i * 2.1) * 1.5], "rib")
+      ) };
+      if (k === "p") return { parts: P2(["wall", "mem", "nuc", "nucl", "vac", "chl", "mit", "gol", "er", "rib"]), intro: "<b>الخلية النباتية</b> — تتميز بالجدار الخلوي والبلاستيدات الخضر والفجوة العصارية الكبيرة، وتخلو من المريكزين.", items: [].concat(
+        m3.box([0, -0.45, 0], [5, 2.3, 3.8], "#4d7c0f", { id: "wall", o: 0.5 }, [3]),
+        m3.box([0, -0.42, 0], [4.7, 2.1, 3.5], "#bef264", { id: "mem", o: 0.28 }, [3]),
+        m3.ell([-0.5, -0.6, -0.1], [1.45, 0.72, 1], "#38bdf8", { id: "vac", o: 0.72 }, 14, 7),
+        org([1.5, 0, 0.7]).filter((x) => x.id !== "gol"),
+        [0, 1, 2].flatMap((i) => m3.box([1.5, -1.1 + i * 0.13, -1.1], [0.8 - 0.1 * i, 0.07, 0.45], "#eab308", { id: "gol" })),
+        [[-1.9, -0.9, 1.3], [-1.7, -0.3, -1.3], [0.4, -1.1, 1.4], [1.9, -1, -0.2], [-0.3, -0.3, 1.45], [0.6, -0.4, -1.45]].flatMap((p, i) => m3.ell(p, i % 2 ? [0.2, 0.16, 0.4] : [0.4, 0.16, 0.22], "#16a34a", { id: "chl" }, 10, 5)),
+        m3.ell([2, -0.2, -1.2], [0.2, 0.18, 0.42], "#f97316", { id: "mit" }, 10, 5),
+        m3.ell([-1.2, -1.2, 0.2], [0.42, 0.18, 0.2], "#f97316", { id: "mit" }, 10, 5)
+      ) };
+      const wav = [];
+      for (let i = 0; i < 26; i++) wav.push({ t: "l", a: [-2.7 - i * 0.12, -0.2 + 0.22 * Math.sin(i * 0.6), 0.22 * Math.cos(i * 0.6)], b: [-2.82 - i * 0.12, -0.2 + 0.22 * Math.sin((i + 1) * 0.6), 0.22 * Math.cos((i + 1) * 0.6)], c: "#0f766e", w: 0.07, id: "flag" });
+      const nd = [];
+      for (let i = 0; i < 60; i++) {
+        const f = (t) => [0.9 * Math.sin(t * 3) * Math.cos(t), -0.35 + 0.25 * Math.sin(t * 5), 0.4 * Math.sin(t * 2 + 1)];
+        nd.push({ t: "l", a: f(i / 60 * 6.2832), b: f((i + 1) / 60 * 6.2832), c: "#7c3aed", w: 0.06, id: "dna" });
+      }
+      return { span: 9, parts: P2(["cap", "wall", "mem", "dna", "plas", "rib", "flag", "pili"]), intro: "<b>الخلية بدائية النواة (البكتريا)</b> — لا تحوي نواة حقيقية ولا عضيات غشائية.", items: [].concat(
+        m3.ell([0, 0, 0], [2.8, 1.05, 1.05], "#a3e635", { id: "cap" }, 18, 5, Math.PI / 2, Math.PI),
+        m3.ell([0, 0, 0], [2.62, 0.9, 0.9], "#0d9488", { id: "wall" }, 18, 5, Math.PI / 2, Math.PI),
+        m3.ell([0, 0, 0], [2.46, 0.76, 0.76], "#fbcfe8", { id: "mem" }, 18, 5, Math.PI / 2, Math.PI),
+        nd,
+        m3.ring([1.6, -0.3, 0.1], 0.2, "#dc2626", { id: "plas", w: 0.06 }, 16),
+        d3dots(16, (i) => [-2 + i * 0.27, -0.25 + i * 5 % 4 * 0.08, (i * 7 % 5 - 2) * 0.14], "rib"),
+        wav,
+        Array.from({ length: 14 }, (_, i) => {
+          const x = -2 + i * 0.31, a = i * 1.9, rr = 1.02 * Math.sqrt(Math.max(0, 1 - x * x / 7.84));
+          return { t: "l", a: [x, -Math.abs(Math.cos(a)) * rr, Math.sin(a) * rr], b: [x, -Math.abs(Math.cos(a)) * (rr + 0.35), Math.sin(a) * (rr + 0.35)], c: "#65a30d", w: 0.04, id: "pili" };
+        })
+      ) };
+    };
+    d3Parts(h, { title: "".concat(ui("cell", 18), " الخلية"), tabs: b6 ? [["a", "حيوانية"], ["p", "نباتية"], ["b", "بدائية النواة"]] : [["a", "الخلية الحيوانية"], ["p", "الخلية النباتية"]], build, opt: { span: 6.6, pit: 0.62 }, hint: "المجسم مقطوع من الأعلى لتظهر العضيات في الداخل." });
+  };
+  LABS.d3dna = (h) => {
+    const { host, info } = d3Lab(h, "".concat(ui("link", 18), " الحلزون المزدوج DNA"), '<div class="mrow"><label class="mr"><span>الالتفاف</span><input type="range" id="dt" min="0" max="36" value="34"><b id="dtv">34</b></label><button class="btn ghost sm" id="dn">'.concat(ui("refresh", 15), " تسلسل جديد</button></div>"), "القاعدة A تقترن دائمًا مع T، والقاعدة G تقترن مع C.");
+    const CO = { A: "#16a34a", T: "#dc2626", G: "#2563eb", C: "#f59e0b" }, PR = { A: "T", T: "A", G: "C", C: "G" };
+    let seq = [], tw = 34;
+    const N = 16;
+    const sc = s3(host, { span: 8.2, pit: 0.15 });
+    const build = () => {
+      const I = [];
+      for (let i = 0; i < N; i++) {
+        const a = i * tw * Math.PI / 180, y = (i - (N - 1) / 2) * 0.46, p1 = [1.1 * Math.cos(a), y, 1.1 * Math.sin(a)], p2 = [-1.1 * Math.cos(a), y, -1.1 * Math.sin(a)], b = seq[i];
+        I.push({ t: "s", p: p1, r: 0.2, c: "#475569" }, { t: "s", p: p2, r: 0.2, c: "#475569" }, { t: "l", a: p1, b: d3mul(p1, 0.04), c: CO[b], w: 0.15 }, { t: "l", a: p2, b: d3mul(p2, 0.04).map((v, k) => k === 1 ? y : v), c: CO[PR[b]], w: 0.15 });
+        I[I.length - 2].b[1] = y;
+        if (i) {
+          const q = (i - 1) * tw * Math.PI / 180, y0 = y - 0.46;
+          I.push({ t: "l", a: [1.1 * Math.cos(q), y0, 1.1 * Math.sin(q)], b: p1, c: "#94a3b8", w: 0.09 }, { t: "l", a: [-1.1 * Math.cos(q), y0, -1.1 * Math.sin(q)], b: p2, c: "#94a3b8", w: 0.09 });
+        }
+      }
+      sc.set(I);
+      const c = { A: 0, T: 0, G: 0, C: 0 };
+      seq.forEach((b) => {
+        c[b]++;
+        c[PR[b]]++;
+      });
+      info.innerHTML = 'الشريط الأول: <span class="ltr d3seq">'.concat(seq.map((b) => '<b style="color:'.concat(CO[b], '">').concat(b, "</b>")).join(""), '</span><br>الشريط المتمم: <span class="ltr d3seq">').concat(seq.map((b) => '<b style="color:'.concat(CO[PR[b]], '">').concat(PR[b], "</b>")).join(""), "</span><br>عدد A = عدد T = ").concat(n(c.A), " · عدد G = عدد C = ").concat(n(c.G)).concat(tw < 4 ? " · عند إلغاء الالتفاف يظهر الجزيء كسلّم: جانباه سكر وفوسفات ودرجاته أزواج القواعد." : "");
+    };
+    const nw = () => {
+      seq = Array.from({ length: N }, () => "ATGC"[Math.floor(Math.random() * 4)]);
+      build();
+    };
+    $("#dt", h).oninput = () => {
+      tw = +$("#dt", h).value;
+      $("#dtv", h).textContent = tw;
+      build();
+    };
+    $("#dn", h).onclick = () => {
+      S.pop();
+      nw();
+    };
+    nw();
+  };
+  LABS.d3pyr = (h) => {
+    const LV = [["المنتجات", "نباتات وطحالب تصنع غذاءها بالبناء الضوئي.", "#16a34a"], ["المستهلكات الأولية", "آكلات الأعشاب.", "#84cc16"], ["المستهلكات الثانوية", "آكلات اللحوم التي تتغذى على آكلات الأعشاب.", "#f59e0b"], ["المستهلكات الثالثية", "مفترسات القمة.", "#dc2626"]];
+    const M = {
+      e: ["هرم الطاقة", "ينتقل نحو <b>١٠٪</b> فقط من الطاقة إلى المستوى الذي يليه، ويُفقد الباقي حرارةً في التنفس؛ لذلك لا يكون هرم الطاقة مقلوبًا أبدًا.", [3.6, 2.6, 1.7, 0.9], ["١٠٠٠٠ كيلو سعرة", "١٠٠٠ كيلو سعرة", "١٠٠ كيلو سعرة", "١٠ كيلو سعرات"]],
+      n: ["الهرم العددي", "يمثّل <b>عدد الأفراد</b> في كل مستوى، ويقلّ العدد كلما صعدنا.", [3.6, 2.5, 1.5, 0.7], ["عدد كبير جدًا من النباتات", "عدد كبير من آكلات الأعشاب", "عدد أقل من آكلات اللحوم", "أفراد قليلة"]],
+      b: ["هرم الكتلة الحية", "يمثّل <b>الوزن الجاف</b> للكائنات في كل مستوى.", [3.6, 2.3, 1.3, 0.6], ["أكبر كتلة حية", "كتلة أقل", "كتلة قليلة", "أقل كتلة"]],
+      i: ["هرم عددي مقلوب", "شجرة واحدة تعيش عليها أعداد كبيرة من الحشرات؛ فتكون القاعدة أصغر من المستوى الذي فوقها.", [0.8, 3.6, 2, 0.8], ["شجرة واحدة", "حشرات كثيرة جدًا", "طيور آكلة للحشرات", "طيور جارحة قليلة"]]
+    };
+    d3Parts(h, {
+      title: "".concat(ui("layers", 18), " الأهرام البيئية"),
+      tabs: Object.keys(M).map((k) => [k, M[k][0]]),
+      opt: { span: 6.4, pit: 0.42 },
+      hint: "كل طبقة تمثّل مستوى اغتذائيًا.",
+      build: (k) => {
+        const m = M[k], parts = {}, items = [];
+        LV.forEach((l, i) => {
+          parts["l" + i] = [l[0], "".concat(l[1], " <b>").concat(m[3][i], "</b>.")];
+          items.push.apply(items, m3.box([0, -1.35 + i * 0.8, 0], [m[2][i], 0.72, m[2][i]], l[2], { id: "l" + i, st: "rgba(15,23,42,.35)" }));
+          items.push({ t: "t", p: [0, -1.35 + i * 0.8, m[2][i] / 2 + 0.05], txt: l[0], fs: 12 });
+        });
+        return { parts, items, intro: "<b>".concat(m[0], "</b><br>").concat(m[1]) };
+      }
+    });
+  };
+  LABS.d3lake = (h) => {
+    const ST = (() => {
+      try {
+        const L = LESSONS.find((x) => x.id === "2-1-1");
+        const s = L.l.slides.find((x) => x.s === "steps" && /البحيرة/.test(x.q));
+        return s.steps.map((t) => md(t));
+      } catch (e) {
+        return null;
+      }
+    })() || ["ضحلة قريبة من اليابسة يصل الضوء إلى قاعها.", "وسط البحيرة يصلها ضوء كافٍ.", "في العمق لا يصلها الضوء."];
+    d3Parts(h, {
+      title: "".concat(ui("drop", 18), " المناطق الإحيائية في البحيرة"),
+      tabs: [["x", ""]],
+      opt: { span: 7.6, pit: 0.5, yaw: -0.4 },
+      hint: "مقطع مجسم في بحيرة يوضّح مناطقها الثلاث.",
+      build: () => ({
+        intro: "<b>مقطع في بحيرة</b> — ".concat(gx("انقر على كل منطقة.", "انقري على كل منطقة.")),
+        parts: { lit: ["المنطقة الساحلية", ST[0], "Littoral"], lim: ["المنطقة الوسطى", ST[1], "Limnetic"], pro: ["المنطقة العميقة", ST[2], "Profundal"], bed: ["القاع واليابسة", "رواسب القاع تعيش فيها المحللات، وتحيط اليابسة بالبحيرة.", ""] },
+        items: [].concat(
+          m3.box([0, -1.75, 0], [7, 0.5, 3.4], "#92400e", { id: "bed" }),
+          m3.box([-2.8, -0.9, 0], [1.4, 1.2, 3.4], "#a16207", { id: "bed" }),
+          m3.box([2.8, -0.9, 0], [1.4, 1.2, 3.4], "#a16207", { id: "bed" }),
+          m3.box([-2.8, -0.05, 0], [1.4, 0.5, 3.4], "#5eead4", { id: "lit", o: 0.75 }),
+          m3.box([2.8, -0.05, 0], [1.4, 0.5, 3.4], "#5eead4", { id: "lit", o: 0.75 }),
+          m3.box([0, -0.2, 0], [4.2, 0.8, 3.4], "#38bdf8", { id: "lim", o: 0.7 }),
+          m3.box([0, -1.05, 0], [4.2, 0.9, 3.4], "#1e3a8a", { id: "pro", o: 0.85 }),
+          [-3.2, -2.9, -2.5, 2.5, 2.9, 3.2].flatMap((x, i) => m3.cyl([x, 0.2, (i % 3 - 1) * 1.1], [x, 1, (i % 3 - 1) * 1.1], 0.05, "#15803d", null, 6)),
+          [[-1, -0.1, 0.6], [0.8, -0.3, -0.7], [1.5, 0, 0.9]].flatMap((p) => m3.ell(p, [0.32, 0.12, 0.1], "#f59e0b", null, 8, 4)),
+          m3.cyl([-0.5, 2.6, 0], [-0.5, 2.3, 0], 0, "#facc15", null, 10, 0.5),
+          [{ t: "t", p: [-2.8, 0.55, 1.75], txt: "الساحلية", fs: 12 }, { t: "t", p: [0, 0.45, 1.75], txt: "الوسطى", fs: 12 }, { t: "t", p: [0, -1.05, 1.75], txt: "العميقة", fs: 12, c: "#1e3a8a" }]
+        )
+      })
+    });
+  };
+  LABS.d3pc = (h) => {
+    d3Parts(h, {
+      title: "".concat(ui("cpu", 18), " داخل صندوق الحاسوب"),
+      tabs: [["x", ""]],
+      opt: { span: 6.6, yaw: -0.5, pit: 0.25 },
+      hint: "الغطاء الجانبي مرفوع لتظهر المكونات المادية.",
+      build: () => ({
+        intro: "<b>وحدة النظام</b> — ".concat(gx("انقر على كل قطعة لتعرف اسمها ووظيفتها.", "انقري على كل قطعة لتعرفي اسمها ووظيفتها.")),
+        parts: { mb: ["اللوحة الأم", "اللوحة الرئيسة التي تُثبَّت عليها مكونات الحاسوب وتربط بينها.", "Motherboard"], cpu: ["المعالج ومروحة التبريد", "عقل الحاسوب: ينفّذ العمليات الحسابية والمنطقية، والمروحة تبرّده.", "CPU"], ram: ["الذاكرة الرئيسة", "ذاكرة مؤقتة سريعة تحفظ البيانات والبرامج أثناء العمل وتُمحى عند إطفاء الحاسوب.", "RAM"], gpu: ["بطاقة العرض", "تعالج الصور والرسوم وترسلها إلى الشاشة.", "Graphics card"], psu: ["مجهّز القدرة", "يحوّل كهرباء المصدر إلى فولتيات مناسبة لمكونات الحاسوب.", "Power supply"], hdd: ["القرص الصلب", "وحدة الخزن الدائمة للبرامج والملفات.", "Hard disk"], ssd: ["قرص الحالة الصلبة", "وحدة خزن سريعة بلا أجزاء متحركة.", "SSD"], odd: ["مشغّل الأقراص الضوئية", "يقرأ الأقراص المدمجة CD و DVD ويكتب عليها.", "Optical drive"] },
+        items: [].concat(
+          m3.box([0, 0, 0], [4.3, 4.3, 2.3], "#94a3b8", { o: 0.3, st: "rgba(51,65,85,.5)" }, [1]),
+          m3.box([-0.25, 0.1, -0.98], [3.3, 3.5, 0.1], "#15803d", { id: "mb" }),
+          m3.box([-0.5, 0.95, -0.84], [0.75, 0.75, 0.16], "#cbd5e1", { id: "cpu" }),
+          m3.cyl([-0.5, 0.95, -0.75], [-0.5, 0.95, -0.4], 0.48, "#475569", { id: "cpu" }, 14),
+          [0, 1].flatMap((i) => m3.box([0.45 + i * 0.24, 0.95, -0.6], [0.08, 1.3, 0.6], "#0ea5e9", { id: "ram" })),
+          m3.box([-0.4, -0.45, -0.35], [2.3, 0.13, 1.15], "#dc2626", { id: "gpu" }),
+          m3.cyl([-0.9, -0.36, -0.3], [-0.9, -0.3, -0.3], 0.32, "#1f2937", { id: "gpu" }, 12),
+          m3.box([-1.1, -1.55, 0], [1.9, 0.95, 1.9], "#334155", { id: "psu" }),
+          m3.box([1.35, -1.6, 0.05], [1.25, 0.36, 1.6], "#64748b", { id: "hdd" }),
+          m3.box([1.35, -1.05, 0.05], [1.05, 0.13, 1.4], "#f59e0b", { id: "ssd" }),
+          m3.box([1.25, 1.65, 0.05], [1.45, 0.42, 1.7], "#a8a29e", { id: "odd" })
+        )
+      })
+    });
+  };
+  LABS.d3net = (h) => {
+    const { host, info } = d3Lab(h, "".concat(ui("globe", 18), " بُنى ربط الشبكات"), '<div class="tabs mtab" id="d3t"></div><div class="mbtns"><button class="btn c sm" id="ns">'.concat(ui("play", 15), " ").concat(gx("أرسل رسالة", "أرسلي رسالة"), "</button></div>"), "الكرة الذهبية تمثّل حزمة البيانات المنتقلة من حاسوب إلى آخر.");
+    const TX = { star: ["الربط النجمي", "كل الحواسيب تتصل بجهاز مركزي (الموزّع). تعطّل حاسوب لا يؤثر في البقية، لكن تعطّل الجهاز المركزي يوقف الشبكة كلها."], bus: ["الربط الخطي", "كل الحواسيب تتصل بكابل رئيس واحد. قليل الكلفة وسهل، لكن قطع الكابل الرئيس يعطّل الشبكة."], ring: ["الربط الحلقي", "الحواسيب تتصل على شكل حلقة مغلقة وتنتقل البيانات باتجاه واحد من حاسوب إلى الذي يليه."], mesh: ["الربط الشبكي", "كل حاسوب يتصل مباشرة بالبقية؛ موثوقية عالية جدًا لكن الكلفة وعدد الكابلات كبيران."] };
+    let k = "star", nodes = [], links = [], path = null, pt = 0, msg = "";
+    const pc = (p) => m3.box(d3add(p, [0, 0.28, 0]), [0.62, 0.46, 0.08], "#1e3a8a").concat(m3.box(d3add(p, [0, 0.28, 0.045]), [0.52, 0.36, 0.01], "#7dd3fc"), m3.box(d3add(p, [0, 0, 0]), [0.3, 0.08, 0.25], "#475569"));
+    const circ = (nn, R) => Array.from({ length: nn }, (_, i) => [R * Math.cos(i / nn * 6.2832), 0, R * Math.sin(i / nn * 6.2832)]);
+    const setup = () => {
+      path = null;
+      links = [];
+      if (k === "star") {
+        nodes = circ(6, 2.5);
+        nodes.forEach((p) => links.push([p, [0, 0, 0]]));
+      } else if (k === "bus") {
+        nodes = Array.from({ length: 6 }, (_, i) => [-2.5 + i, 0, i % 2 ? 1.2 : -1.2]);
+        nodes.forEach((p) => links.push([p, [p[0], 0, 0]]));
+        links.push([[-3.2, 0, 0], [3.2, 0, 0]]);
+      } else if (k === "ring") {
+        nodes = circ(6, 2.4);
+        nodes.forEach((p, i) => links.push([p, nodes[(i + 1) % 6]]));
+      } else {
+        nodes = circ(5, 2.4);
+        for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) links.push([nodes[i], nodes[j]]);
+      }
+      info.innerHTML = "<b>".concat(TX[k][0], "</b><br>").concat(TX[k][1]);
+    };
+    const sc = s3(host, { span: 7.2, pit: 0.6, tick: (t) => {
+      let I = [];
+      nodes.forEach((p, i) => {
+        I = I.concat(pc(p));
+        I.push({ t: "t", p: d3add(p, [0, 0.85, 0]), txt: n(i + 1), fs: 12 });
+      });
+      links.forEach((l) => I.push({ t: "l", a: l[0], b: l[1], c: "#64748b", w: 0.05 }));
+      if (k === "star") I = I.concat(m3.box([0, 0.1, 0], [0.9, 0.22, 0.6], "#0f766e"));
+      if (path) {
+        pt += 0.02;
+        const seg = Math.floor(pt), f = pt - seg;
+        if (seg >= path.length - 1) {
+          path = null;
+          S.ok();
+          info.innerHTML = "<b>".concat(TX[k][0], "</b><br>").concat(msg, " ✓<br>").concat(TX[k][1]);
+        } else {
+          const a = path[seg], b = path[seg + 1];
+          I.push({ t: "s", p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f + 0.15, a[2] + (b[2] - a[2]) * f], r: 0.17, c: "#f59e0b" });
+        }
+      }
+      return I;
+    } });
+    $("#ns", h).onclick = () => {
+      if (path) return;
+      const N = nodes.length, a = Math.floor(Math.random() * N);
+      let b = Math.floor(Math.random() * N);
+      if (b === a) b = (a + 1 + Math.floor(Math.random() * (N - 1))) % N;
+      pt = 0;
+      S.pop();
+      if (k === "star") path = [nodes[a], [0, 0, 0], nodes[b]];
+      else if (k === "bus") path = [nodes[a], [nodes[a][0], 0, 0], [nodes[b][0], 0, 0], nodes[b]];
+      else if (k === "ring") {
+        path = [];
+        for (let i = a; ; i = (i + 1) % N) {
+          path.push(nodes[i]);
+          if (i === b) break;
+        }
+      } else path = [nodes[a], nodes[b]];
+      msg = "انتقلت الرسالة من الحاسوب ".concat(n(a + 1), " إلى الحاسوب ").concat(n(b + 1)).concat(k === "ring" ? " مرورًا بـ ".concat(n(path.length - 2), " حواسيب") : k === "star" ? " عبر الجهاز المركزي" : k === "bus" ? " عبر الكابل الرئيس" : " مباشرة");
+    };
+    d3Tabs(h, [["star", "نجمي"], ["bus", "خطي"], ["ring", "حلقي"], ["mesh", "شبكي"]], (x) => {
+      k = x;
+      setup();
+    });
+    setup();
+  };
+  LABS.d3arr = (h) => {
+    const { host, info } = d3Lab(h, "".concat(ui("grid", 18), " المصفوفة ذات البعدين"), '<div class="mbtns"><button class="btn c sm" id="ar">'.concat(ui("play", 15), ' المرور صفًّا صفًّا</button><button class="btn sm" id="ac">').concat(ui("play", 15), ' المرور عمودًا عمودًا</button><button class="btn ghost sm" id="an">').concat(ui("refresh", 15), " قيم جديدة</button></div>"), "ارتفاع كل عمود يساوي قيمة العنصر، والحلقتان المتداخلتان تمرّان على العناصر واحدًا واحدًا.");
+    const R = 3, Cc = 4;
+    let A = [], cur = null, sum = 0, tm = null;
+    const sc = s3(host, { span: 7.4, pit: 0.65, yaw: -0.5, auto: false });
+    const draw = () => {
+      let I = [];
+      for (let i = 0; i < R; i++) for (let j = 0; j < Cc; j++) {
+        const v = A[i][j], x = (j - 1.5) * 1.15, z = (i - 1) * 1.15, on = cur && cur[0] === i && cur[1] === j;
+        I = I.concat(m3.box([x, -1.2 + v * 0.14, z], [0.9, v * 0.28, 0.9], on ? "#f59e0b" : ["#0e7490", "#2563eb", "#7c3aed"][i], { st: "rgba(15,23,42,.3)" }));
+        I.push({ t: "t", p: [x, -1.05 + v * 0.28, z], txt: n(v), fs: 13, c: on ? "#b45309" : "#1f3a93" });
+      }
+      for (let j = 0; j < Cc; j++) I.push({ t: "t", p: [(j - 1.5) * 1.15, -1.25, 2], txt: "j=" + (j + 1), fs: 11, c: "#475569" });
+      for (let i = 0; i < R; i++) I.push({ t: "t", p: [-3.1, -1.25, (i - 1) * 1.15], txt: "i=" + (i + 1), fs: 11, c: "#475569" });
+      sc.set(I);
+    };
+    const base = () => 'مصفوفة <span class="ltr">A('.concat(R, " , ").concat(Cc, ")</span>: ").concat(n(R), " صفوف × ").concat(n(Cc), " أعمدة = ").concat(n(R * Cc), " عنصرًا.");
+    const nw = () => {
+      clearInterval(tm);
+      cur = null;
+      A = Array.from({ length: R }, () => Array.from({ length: Cc }, () => 1 + Math.floor(Math.random() * 9)));
+      info.innerHTML = base();
+      draw();
+    };
+    const run = (byRow) => {
+      clearInterval(tm);
+      sum = 0;
+      let k = 0;
+      const T = R * Cc;
+      tm = setInterval(() => {
+        if (!document.body.contains(h)) {
+          clearInterval(tm);
+          return;
+        }
+        if (k >= T) {
+          clearInterval(tm);
+          cur = null;
+          draw();
+          S.win();
+          info.innerHTML = "".concat(base(), "<br>انتهت الحلقتان · مجموع العناصر = <b>").concat(n(sum), "</b>");
+          return;
+        }
+        const i = byRow ? Math.floor(k / Cc) : k % R, j = byRow ? k % Cc : Math.floor(k / R);
+        cur = [i, j];
+        sum += A[i][j];
+        S.tick && S.tick();
+        draw();
+        info.innerHTML = "".concat(byRow ? "الحلقة الخارجية للصفوف i والداخلية للأعمدة j" : "الحلقة الخارجية للأعمدة j والداخلية للصفوف i", '<br><span class="ltr">A(').concat(i + 1, " , ").concat(j + 1, ") = <b>").concat(A[i][j], "</b></span> · المجموع حتى الآن = <b>").concat(n(sum), "</b>");
+        k++;
+      }, 650);
+    };
+    $("#ar", h).onclick = () => run(true);
+    $("#ac", h).onclick = () => run(false);
+    $("#an", h).onclick = () => {
+      S.pop();
+      nw();
+    };
+    nw();
+  };
+  LABS.d3fold = (h) => {
+    const { host, info } = d3Lab(h, "".concat(ui("box", 18), " شبكة متوازي السطوح: اطوِ وافتح"), '<div class="mrow">'.concat(["الطول|fl|3", "العرض|fw|2", "الارتفاع|fh|2"].map((s) => {
+      const a = s.split("|");
+      return '<label class="mr"><span>'.concat(a[0], '</span><input type="range" id="').concat(a[1], '" min="1" max="4" value="').concat(a[2], '"><b id="').concat(a[1], 'v">').concat(a[2], "</b></label>");
+    }).join(""), '</div><div class="mrow"><label class="mr" style="flex:1"><span>الطيّ</span><input type="range" id="fa" min="0" max="90" value="0" style="flex:1"><b id="fav">0</b></label></div>'), "شبكة المجسم هي أوجهه الستة مفرودة على مستوٍ واحد؛ ومجموع مساحاتها هو المساحة الكلية.");
+    const sc = s3(host, { span: 9, pit: 0.75, yaw: -0.5, auto: false });
+    const draw = () => {
+      const L = +$("#fl", h).value, W = +$("#fw", h).value, H2 = +$("#fh", h).value, a = +$("#fa", h).value * Math.PI / 180, l = L / 2, w = W / 2, c = Math.cos(a), s = Math.sin(a), o = { st: "#0f172a", sw: 1.6, o: 0.92 };
+      const F = [
+        { pts: [[-l, 0, -w], [l, 0, -w], [l, 0, w], [-l, 0, w]], c: "#38bdf8" },
+        { pts: [[l, 0, -w], [l, 0, w], [l + H2 * c, H2 * s, w], [l + H2 * c, H2 * s, -w]], c: "#a78bfa" },
+        { pts: [[-l, 0, -w], [-l, 0, w], [-l - H2 * c, H2 * s, w], [-l - H2 * c, H2 * s, -w]], c: "#a78bfa" },
+        { pts: [[-l, 0, w], [l, 0, w], [l, H2 * s, w + H2 * c], [-l, H2 * s, w + H2 * c]], c: "#fbbf24" },
+        { pts: [[-l, 0, -w], [l, 0, -w], [l, H2 * s, -w - H2 * c], [-l, H2 * s, -w - H2 * c]], c: "#fbbf24" }
+      ];
+      const hx = l + H2 * c, hy = H2 * s, c2 = Math.cos(2 * a), s2 = Math.sin(2 * a);
+      F.push({ pts: [[hx, hy, -w], [hx, hy, w], [hx + L * c2, hy + L * s2, w], [hx + L * c2, hy + L * s2, -w]], c: "#38bdf8" });
+      sc.set(F.map((f) => Object.assign({ t: "f" }, f, o)).map((f) => {
+        f.pts = f.pts.map((p) => [p[0], p[1] - H2 / 2, p[2]]);
+        return f;
+      }));
+      const SA = 2 * (L * W + L * H2 + W * H2);
+      info.innerHTML = 'المساحة الكلية <span class="ltr">= 2('.concat(L, "×").concat(W, " + ").concat(L, "×").concat(H2, " + ").concat(W, "×").concat(H2, ") = <b>").concat(SA, '</b> cm²</span> · الحجم <span class="ltr">= ').concat(L, " × ").concat(W, " × ").concat(H2, " = <b>").concat(L * W * H2, "</b> cm³</span>").concat(L === W && W === H2 ? " · المجسم <b>مكعب</b>: أوجهه الستة مربعات متطابقة." : "") + ($("#fa", h).value >= 90 ? "<br>✓ اكتمل الطيّ: الوجهان المتقابلان متطابقان." : "");
+    };
+    ["fl", "fw", "fh", "fa"].forEach((id) => $("#" + id, h).oninput = () => {
+      $("#" + id + "v", h).textContent = $("#" + id, h).value;
+      draw();
+    });
+    draw();
+  };
+  LABS.d3field = (h) => {
+    const { host, info } = d3Lab(h, "".concat(ui("bolt", 18), " خطوط المجال الكهربائي"), '<div class="tabs mtab" id="d3t"></div>', "خطوط المجال تخرج من الشحنة الموجبة وتدخل في السالبة ولا تتقاطع، وتتزاحم حيث يكون المجال أقوى.");
+    const CF = { p: [[[0, 0, 0], 1]], n: [[[0, 0, 0], -1]], d: [[[-1.4, 0, 0], 1], [[1.4, 0, 0], -1]], s: [[[-1.4, 0, 0], 1], [[1.4, 0, 0], 1]] }, TX = { p: "شحنة موجبة منفردة: الخطوط شعاعية خارجة منها في كل الاتجاهات.", n: "شحنة سالبة منفردة: الخطوط شعاعية داخلة إليها من كل الاتجاهات.", d: "شحنتان مختلفتان (ثنائي قطب): الخطوط تخرج من الموجبة وتنتهي في السالبة — <b>تجاذب</b>.", s: "شحنتان متشابهتان: الخطوط تتباعد ولا تصل بينهما، وتوجد بينهما نقطة تعادل ينعدم فيها المجال — <b>تنافر</b>." };
     let lines = [], Q = [];
     const E = (p) => {
       let e = [0, 0, 0];
@@ -5674,6 +6023,729 @@
       LABS.a4hf($("#a4hfh"), c);
     };
   }
+  const E1 = document.documentElement.getAttribute("data-g") === "e1";
+  const E1D = C.en || { tx: {}, gr: {}, ex: {}, vc: {}, op: {}, emo: {} };
+  let E1V = null;
+  const e1LoadV = () => {
+    try {
+      const v = speechSynthesis.getVoices().filter((x) => /^en/i.test(x.lang));
+      E1V = v.find((x) => /en[-_]GB/i.test(x.lang) && /natural|online|google/i.test(x.name)) || v.find((x) => /en[-_]GB/i.test(x.lang)) || v.find((x) => /en[-_]US/i.test(x.lang)) || v[0] || null;
+    } catch (e) {
+    }
+    return E1V;
+  };
+  const e1Seg = (t) => {
+    const o = [];
+    String(t).split(/\n+/).forEach((l) => {
+      (l.match(/[^\u0600-\u06FF]*[A-Za-z][^\u0600-\u06FF]*|[^A-Za-z]+/g) || []).forEach((x) => {
+        const en = /[A-Za-z]/.test(x);
+        x = x.trim();
+        if (!/[A-Za-z0-9\u0600-\u06FF]/.test(x)) return;
+        o.push([en, x]);
+      });
+    });
+    return o;
+  };
+  function e1Say(text, btn) {
+    try {
+      if (!E1V) e1LoadV();
+      const sy = speechSynthesis;
+      const was = btn && btn.classList.contains("on");
+      if (sy.speaking || sy.pending) sy.cancel();
+      $$(".say.on,.e1sp.on").forEach((b) => {
+        b.classList.remove("on");
+        b._on = 0;
+        b._was = 0;
+      });
+      if (was) return;
+      if (!E1V && !e1Say.w) {
+        e1Say.w = 1;
+        toast("لا يوجد صوت إنكليزي في هذا الجهاز؛ أضف اللغة الإنكليزية من إعدادات النطق");
+      }
+      if (!VO) loadVO();
+      const rate = +LS.get("vrate", 0.92) || 0.92, q = [];
+      e1Seg(text).forEach(([en, x]) => {
+        if (en) x.replace(/_( _)*\s*/g, " ").replace(/\.{4,}|…/g, ", ").replace(/ \/ /g, ", ").replace(/[*{}"“”()]/g, " ").replace(/([.!?])\s+/g, "$1\n").split("\n").forEach((z) => /[A-Za-z0-9]/.test(z) && q.push([1, z]));
+        else sayChunks(sayClean(x)).forEach((z) => q.push([0, z]));
+      });
+      if (!q.length) return;
+      if (btn) btn.classList.add("on");
+      const off = () => btn && btn.classList.remove("on");
+      q.forEach(([en, x], i) => {
+        const u = new SpeechSynthesisUtterance(x);
+        if (en) {
+          u.lang = E1V ? E1V.lang : "en-GB";
+          if (E1V) u.voice = E1V;
+          u.rate = rate * 0.92;
+        } else {
+          u.lang = VO ? VO.lang : "ar-SA";
+          if (VO) u.voice = VO;
+          u.rate = rate;
+        }
+        if (i === q.length - 1) u.onend = off;
+        u.onerror = off;
+        sy.speak(u);
+      });
+    } catch (e) {
+      toast("النطق غير مدعوم في هذا المتصفح");
+    }
+  }
+  if (E1) {
+    e1LoadV();
+    try {
+      speechSynthesis.addEventListener("voiceschanged", e1LoadV);
+    } catch (e) {
+    }
+    const sp0 = speak;
+    speak = (t, b) => /[A-Za-z]{2}/.test(t) ? e1Say(t, b) : sp0(t, b);
+    LET.splice(0, 6, "a", "b", "c", "d", "e", "f");
+  }
+  const e1G = (f, m) => GEN0 === "f" ? f : m;
+  const e1Sp = (t) => '<button class="e1sp noprint" data-e1say="'.concat(esc(t), '" title="استمع" aria-label="استمع">').concat(ui("sound", 16), "</button>");
+  const e1Pl = (t) => String(t).replace(/\{([^{}]+)\}/g, "$1");
+  const e1En = (t, mark) => esc(t).replace(/\{([^{}]+)\}/g, mark ? '<mark class="e1m">$1</mark>' : "$1");
+  const e1Src = (t) => {
+    const m = String(t.src || "").match(/^(SB|AB) (\d+)(?:-(\d+))?(?:, transcript (\d+))?/);
+    return m ? "".concat(m[1] === "SB" ? "كتاب الطالب" : "كتاب النشاط", " ص ").concat(n(m[2])).concat(m[3] ? "–" + n(m[3]) : "").concat(m[4] ? " · نصّ الاستماع ص ".concat(n(m[4])) : "") : esc(t.src || "");
+  };
+  const e1L = (id) => LESSONS.find((x) => x.id === id);
+  const e1Tx = (ls) => Object.values(E1D.tx).filter((t) => t.ls === ls);
+  const e1Who = (t, e) => {
+    if (t.k !== "d") return ["", e];
+    const m = e.match(/^([^:{}]{1,28}):\s*([\s\S]*)$/);
+    return m ? [m[1], m[2]] : ["", e];
+  };
+  const E1C = ["#1F3A93", "#00808A", "#B45309", "#C62828", "#6D28D9", "#15803D"];
+  function e1Text(id, o) {
+    o = o || {};
+    const t = E1D.tx[id];
+    if (!t) return "";
+    const W = {};
+    let k = 0;
+    return '<div class="e1t" data-tx="'.concat(id, '"><div class="e1bar noprint"><button class="btn c sm" data-e1say="').concat(esc(t.ps.map((p) => e1Pl(e1Who(t, p[0])[1])).join("\n")), '">').concat(ui("sound", 16), " ").concat(e1G("استمعي إلى النصّ", "استمع إلى النصّ"), '</button><button class="btn ghost sm" data-e1tr>').concat(ui("globe", 16), ' <span>أظهر الترجمة</span></button><span class="sp"></span><small class="muted">').concat(e1Src(t), "</small></div>\n ").concat(t.ps.map((p, i) => {
+      const [w, b] = e1Who(t, p[0]);
+      if (w && !W[w]) W[w] = E1C[k++ % 6];
+      const ar = t.k === "d" && w ? p[1] : p[1];
+      return '<div class="e1p'.concat(t.k === "p" ? " po" : "", '"><div class="e1l" dir="ltr">').concat(w ? '<b class="e1w" style="--k:'.concat(W[w], '">').concat(esc(w), "</b>") : "", '<span lang="en">').concat(e1En(b, !o.plain), "</span>").concat(e1Sp(e1Pl(b)), '</div><div class="e1a" hidden>').concat(esc(ar), "</div></div>");
+    }).join(""), "</div>");
+  }
+  const E1Z = {};
+  function e1Parts(t) {
+    const P2 = [];
+    let cur = [], c = 0;
+    t.ps.forEach((p, i) => {
+      const g = (p[0].match(/\{/g) || []).length;
+      if (c && c + g > 8) {
+        P2.push(cur);
+        cur = [];
+        c = 0;
+      }
+      cur.push(i);
+      c += g;
+    });
+    if (c < 3 && P2.length) P2[P2.length - 1].push(...cur);
+    else if (cur.length) P2.push(cur);
+    return P2;
+  }
+  function e1Cloze(id) {
+    const t = E1D.tx[id];
+    if (!t) return "";
+    return '<div class="e1z" data-cz="'.concat(id, '" data-pt="0"></div>');
+  }
+  function e1CzDraw(z, reset) {
+    const id = z.dataset.cz, t = E1D.tx[id], P2 = e1Parts(t), pt = Math.min(+z.dataset.pt || 0, P2.length - 1), key = id + "/" + pt;
+    let st = E1Z[key];
+    if (!st || reset) {
+      const gs = [];
+      P2[pt].forEach((i) => (t.ps[i][0].match(/\{([^{}]+)\}/g) || []).forEach((x) => gs.push(x.slice(1, -1))));
+      st = E1Z[key] = { gs, bank: shuffle(gs.map((w, i) => ({ w, i }))), put: {}, sel: null, cur: 0, res: null, tries: 0, done: 0 };
+    }
+    let g = -1;
+    const used = new Set(Object.values(st.put));
+    const nx = () => st.gs.findIndex((_, i) => st.put[i] == null);
+    z.innerHTML = "".concat(P2.length > 1 ? '<div class="e1tabs">'.concat(P2.map((_, i) => '<button data-czp="'.concat(i, '" class="').concat(i === pt ? "on" : "", '">الجزء ').concat(n(i + 1)).concat(LS.get("e1cz", {})[id + "/" + i] ? " ✓" : "", "</button>")).join(""), "</div>") : "", '\n <p class="hint">').concat(e1G("انقري الفراغ ثم الكلمة المناسبة، أو اسحبي الكلمة إلى مكانها.", "انقر الفراغ ثم الكلمة المناسبة، أو اسحب الكلمة إلى مكانها."), '</p>\n <div class="e1bank" dir="ltr">').concat(st.bank.map((b) => '<button class="e1b'.concat(used.has(b.i) ? " us" : "", '" data-cw="').concat(b.i, '" draggable="').concat(used.has(b.i) ? "false" : "true", '" ').concat(used.has(b.i) ? "disabled" : "", ">").concat(esc(b.w), "</button>")).join(""), '</div>\n <div class="e1czt" dir="ltr" lang="en">').concat(P2[pt].map((i) => {
+      const [w, b] = e1Who(t, t.ps[i][0]);
+      return "<p>".concat(w ? '<b class="e1w" style="--k:'.concat(E1C[[...new Set(t.ps.map((p) => e1Who(t, p[0])[0]))].indexOf(w) % 6], '">').concat(esc(w), "</b> ") : "").concat(esc(b).replace(/\{([^{}]+)\}/g, () => {
+        g++;
+        const v = st.put[g], ok = st.res && v != null ? st.gs[v] === st.gs[g] ? "ok" : "bad" : "";
+        return '<button class="e1g '.concat(v != null ? "fl" : "", " ").concat(ok, " ").concat(st.cur === g && !st.done ? "cur" : "", '" data-cg="').concat(g, '">').concat(v != null ? esc(st.gs[v]) : "<i>".concat(g + 1, "</i>"), "</button>");
+      }), "</p>");
+    }).join(""), '</div>\n <div class="row e1f"><button class="btn c" data-czc ').concat(Object.keys(st.put).length ? "" : "disabled", ">").concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), '</button><button class="btn ghost" data-czr>').concat(ui("refresh", 16), ' من جديد</button><button class="btn ghost" data-czs>').concat(ui("eye", 16), ' أظهر الحلّ</button><a class="btn ghost" href="#/etext/').concat(id, '">').concat(ui("book", 16), ' النصّ كاملًا</a><span class="e1sc">').concat(st.res ? "".concat(n(st.res[0]), " / ").concat(n(st.gs.length)) : "", "</span></div>");
+    z._st = st;
+    z._key = key;
+  }
+  const e1CzPut = (z, gap, w) => {
+    const st = z._st;
+    if (st.done || gap < 0 || gap >= st.gs.length) return;
+    Object.keys(st.put).forEach((k) => {
+      if (st.put[k] === w) delete st.put[k];
+    });
+    st.put[gap] = w;
+    st.res = null;
+    let nx = -1;
+    for (let i = 1; i <= st.gs.length; i++) {
+      const j = (gap + i) % st.gs.length;
+      if (st.put[j] == null) {
+        nx = j;
+        break;
+      }
+    }
+    st.cur = nx;
+    S.pop();
+    e1CzDraw(z);
+  };
+  const e1CzInit = (r) => $$(".e1z", r).forEach((z) => {
+    if (!z._st) e1CzDraw(z);
+  });
+  const e1Gr = (id) => {
+    for (const u in E1D.gr) {
+      const g = E1D.gr[u].find((x) => x.id === id);
+      if (g) return g;
+    }
+    return null;
+  };
+  function e1Gram(id) {
+    const g = e1Gr(id);
+    if (!g) return "";
+    return '<div class="e1gr"><div class="e1gh" dir="ltr">'.concat(esc(g.e), "</div>").concat(g.r.length ? '<ul class="e1ru">'.concat(g.r.map((r) => "<li>".concat(md(r).replace(/[A-Za-z][A-Za-z' -]*→\s*[A-Za-z'-]+(?:\s*،\s*[A-Za-z' -]+→\s*[A-Za-z'-]+)*/g, (x) => '<bdi dir="ltr">'.concat(x, "</bdi>")), "</li>")).join(""), "</ul>") : "", "\n ").concat(g.f.length ? '<div class="e1scr"><table class="cmp e1ft"><tr><th>النوع</th><th>التركيب</th><th>مثال</th></tr>'.concat(g.f.map((f) => "<tr><td><bdi>".concat(esc(f[0]), '</bdi></td><td dir="ltr" class="e1c">').concat(md(f[1]), '</td><td dir="ltr" class="e1c">').concat(esc(f[2]), " ").concat(e1Sp(f[2]), "</td></tr>")).join(""), "</table></div>") : "", "\n ").concat(g.k ? '<div class="e1k"><b>كلمات دالّة:</b> <span dir="ltr">'.concat(g.k.split(/\s*,\s*/).map((x) => "<i>".concat(esc(x), "</i>")).join(" "), "</span></div>") : "", "\n ").concat(g.ex.length ? '<h4>أمثلة</h4><div class="e1exs">'.concat(g.ex.map(([e, a]) => '<div><p dir="ltr">'.concat(esc(e), " ").concat(e1Sp(e), "</p><small>").concat(esc(a || ""), "</small></div>")).join(""), "</div>") : "", "\n ").concat(g.x.length ? '<h4>أخطاء شائعة</h4><div class="e1scr"><table class="cmp e1xt"><tr><th>خطأ ✗</th><th>صواب ✓</th></tr>'.concat(g.x.map(([a, b]) => '<tr><td dir="ltr" class="e1c bad">'.concat(esc(a), '</td><td dir="ltr" class="e1c ok">').concat(esc(b), "</td></tr>")).join(""), "</table></div>") : "", "</div>");
+  }
+  function e1GrDrill(id) {
+    const ls = LESSONS.filter((L) => (L.l.slides || []).some((s) => s.s === "egr" && s.g === id)).map((L) => L.id);
+    const q = QB().filter((x) => ls.includes(x.ls) && (x.k === "fill" && x.tg === "gr" || x.k === "dar"));
+    return pick(q, Math.min(6, q.length));
+  }
+  const e1Dr = (q) => '<ol class="e1dr">'.concat(q.map((x) => '<li data-qid="'.concat(x.id, '"><p dir="ltr">').concat(esc(x.q), '</p><div class="row"><input class="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الجواب"><button class="btn c sm" data-e1chk>').concat(ui("check", 15), " ").concat(e1G("تحقّقي", "تحقّق"), '</button></div><div class="e1fb" hidden></div></li>')).join(""), "</ol>");
+  const E1A = { instr: (x) => '<div class="e1ins"><p dir="ltr"><b>'.concat(esc(x.e), "</b></p>").concat(x.ar ? "<p>".concat(esc(x.ar), "</p>") : "", "</div>") };
+  function e1Ex(ls, b) {
+    const X = (E1D.ex[ls] || []).filter((x) => x.b === b), T = e1Tx(ls);
+    return "".concat(T.length ? '<div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1txt="'.concat(ls, '">').concat(ui("book", 16), ' اعرض نصّ الدرس</button><button class="btn ghost sm" data-e1all>').concat(ui("eye", 16), " <span>أظهر كل الحلول</span></button></div>") : '<div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1all>'.concat(ui("eye", 16), " <span>أظهر كل الحلول</span></button></div>"), "\n ").concat(X.map((x) => '<div class="e1x"><div class="e1xh"><span class="e1no">'.concat(esc(x.n), "</span>").concat(E1A.instr(x), '</div><ol class="e1it').concat(x.it.every((z) => /^(\d+|[a-z])?([.) ]|$)/i.test(z[0]) && z[0]) ? " nol" : "", '">').concat(x.it.map(([q, a, m]) => "<li>".concat(q ? '<p dir="ltr" class="e1q">'.concat(esc(q), "</p>") : "", '<div class="e1an" hidden>').concat(m ? '<small class="pill">إجابة نموذجية</small> ' : "", '<span dir="auto">').concat(esc(a.replace(/– ~\s*/, "– ")), '</span></div><button class="btn ghost sm e1sh noprint" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join(""), "</ol></div>")).join(""));
+  }
+  function e1Sh(s, h) {
+    const P2 = (x) => '<p dir="ltr" style="text-align:left;margin:4px 0">'.concat(x, "</p>");
+    if (s.s === "evoc") return h + '<p class="e1svc">'.concat(s.w.map(([e, a]) => '<span><b dir="ltr">'.concat(esc(e), "</b>: ").concat(esc(a), "</span>")).join(""), "</p>");
+    if (s.s === "etxt") {
+      const t = E1D.tx[s.t];
+      return t ? h + t.ps.map((p) => {
+        const [w, b] = e1Who(t, p[0]);
+        return P2((w ? "<b>".concat(esc(w), ":</b> ") : "") + esc(e1Pl(b)));
+      }).join("") : "";
+    }
+    if (s.s === "egr") {
+      const g = e1Gr(s.g);
+      if (!g) return "";
+      return h + (g.r.length ? "<ul>".concat(g.r.map((r) => "<li>".concat(md(r), "</li>")).join(""), "</ul>") : "") + (g.f.length ? "<table><tr><th>النوع</th><th>التركيب</th><th>مثال</th></tr>".concat(g.f.map((f) => "<tr><td>".concat(esc(f[0]), '</td><td dir="ltr">').concat(md(f[1]), '</td><td dir="ltr">').concat(esc(f[2]), "</td></tr>")).join(""), "</table>") : "");
+    }
+    if (s.s === "eex") return h + (E1D.ex[s.l] || []).filter((x) => x.b === s.b).map((x) => P2("<b>".concat(esc(x.n), ". ").concat(esc(x.e), "</b>")) + '<ol dir="ltr" style="text-align:left">'.concat(x.it.map(([q, a]) => "<li>".concat(q ? esc(q) + " " : "", '<b dir="auto">').concat(esc(a.replace(/– ~\s*/, "– ")), "</b></li>")).join(""), "</ol>")).join("");
+    return "";
+  }
+  const e1Emo = (w) => E1D.emo[String(w).toLowerCase()] || "";
+  const e1Voc = (w) => '<div class="e1bar noprint"><button class="btn ghost sm" data-e1hide>'.concat(ui("eye", 16), " <span>").concat(e1G("أخفي المعاني واختبري نفسك", "أخفِ المعاني واختبر نفسك"), '</span></button></div><div class="e1vg">').concat(w.map(([e, a]) => '<div class="e1v">'.concat(e1Emo(e) ? '<span class="em" aria-hidden="true">'.concat(e1Emo(e), "</span>") : "", '<div><b dir="ltr">').concat(esc(e), '</b><small class="mn">').concat(esc(a), "</small></div>").concat(e1Sp(e), "</div>")).join(""), "</div>");
+  const e1Op = (L) => '<div class="e1og">'.concat(L.map(([a, b, x, y]) => '<div class="e1o" dir="ltr"><div class="l"><b>'.concat(esc(a), '</b><small dir="rtl">').concat(esc(x), '</small></div><i>✕</i><div class="r"><b>').concat(esc(b), '</b><small dir="rtl">').concat(esc(y), "</small></div>").concat(e1Sp(a + ". " + b), "</div>")).join(""), "</div>");
+  if (E1) {
+    Object.assign(RB, { evoc: (s) => e1Voc(s.w), etxt: (s) => e1Text(s.t), ecz: (s) => e1Cloze(s.t), egr: (s) => e1Gram(s.g) + '<div class="row noprint" style="margin-top:10px"><a class="btn c sm" href="#/egram/'.concat(s.g, '">').concat(ui("target", 16), " ").concat(e1G("تدرّبي على القاعدة", "تدرّب على القاعدة"), "</a></div>"), eex: (s) => e1Ex(s.l, s.b) });
+    const st0 = slideText;
+    window.__e1st = st0;
+    new MutationObserver((ms) => {
+      ms.forEach((m) => m.addedNodes.forEach((x) => x.nodeType === 1 && (x.matches(".e1z") ? !x._st && e1CzDraw(x) : x.querySelector && x.querySelector(".e1z") && e1CzInit(x))));
+    }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", (e) => {
+      const q = (s) => e.target.closest(s);
+      let b;
+      if (b = q("[data-e1say]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        e1Say(b.dataset.e1say, b);
+        return;
+      }
+      if (b = q("[data-e1tr]")) {
+        const w = b.closest(".e1t"), on = !w.classList.contains("tr");
+        w.classList.toggle("tr", on);
+        $$(".e1a", w).forEach((x) => x.hidden = !on);
+        $("span", b).textContent = on ? "أخفِ الترجمة" : "أظهر الترجمة";
+        S.click();
+        return;
+      }
+      if (b = q("[data-e1sh]")) {
+        const a = b.previousElementSibling;
+        a.hidden = !a.hidden;
+        S.pop();
+        b.classList.toggle("on", !a.hidden);
+        return;
+      }
+      if (b = q("[data-e1all]")) {
+        const w = b.closest(".slide,.pslide,.e1pg") || document, on = !b._on;
+        b._on = on;
+        $$(".e1an", w).forEach((a) => a.hidden = !on);
+        $("span", b).textContent = on ? "أخفِ الحلول" : "أظهر كل الحلول";
+        S.click();
+        return;
+      }
+      if (b = q("[data-e1hide]")) {
+        const g = b.parentElement.nextElementSibling, on = g.classList.toggle("hid");
+        $("span", b).textContent = on ? "أظهر المعاني" : e1G("أخفي المعاني واختبري نفسك", "أخفِ المعاني واختبر نفسك");
+        $$(".e1v", g).forEach((v) => v.classList.remove("pk"));
+        S.click();
+        return;
+      }
+      if (b = q(".e1vg.hid .e1v")) {
+        b.classList.toggle("pk");
+        S.flip();
+        return;
+      }
+      if (b = q("[data-e1txt]")) {
+        S.click();
+        e1TxtBox(b.dataset.e1txt);
+        return;
+      }
+      if (b = q("[data-e1chk]")) {
+        const li = b.closest("li"), x = QB().find((z2) => z2.id === +li.dataset.qid), v = $("input", li).value, f = $(".e1fb", li);
+        if (!x || !v.trim()) return;
+        const ok = e1Same(v, x.a);
+        f.hidden = false;
+        f.className = "e1fb " + (ok ? "ok" : "bad");
+        f.innerHTML = ok ? "✓ إجابة صحيحة" : '✗ الصواب: <b dir="ltr">'.concat(esc(String(x.a).split("|")[0]), "</b>");
+        ok ? (S.ok(), li._d || addXP(2, "")) : S.bad();
+        li._d = 1;
+        return;
+      }
+      const z = q(".e1z");
+      if (!z || !z._st) return;
+      const st = z._st;
+      if (b = q("[data-czp]")) {
+        z.dataset.pt = b.dataset.czp;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (b = q("[data-cw]")) {
+        if (st.cur < 0) {
+          toast("كل الفراغات ممتلئة؛ انقر فراغًا لتغييره");
+          return;
+        }
+        e1CzPut(z, st.cur, +b.dataset.cw);
+        return;
+      }
+      if (b = q("[data-cg]")) {
+        if (st.done) return;
+        const g = +b.dataset.cg;
+        if (st.put[g] != null) {
+          delete st.put[g];
+          st.res = null;
+        }
+        st.cur = g;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (q("[data-czr]")) {
+        S.click();
+        e1CzDraw(z, true);
+        return;
+      }
+      if (q("[data-czs]")) {
+        st.gs.forEach((_, i) => st.put[i] = i);
+        st.res = [st.gs.length];
+        st.done = 2;
+        st.cur = -1;
+        S.click();
+        e1CzDraw(z);
+        return;
+      }
+      if (q("[data-czc]")) {
+        st.tries++;
+        const ok = st.gs.filter((w, i) => st.put[i] != null && st.gs[st.put[i]] === w).length;
+        st.res = [ok];
+        if (ok === st.gs.length) {
+          st.done = 1;
+          st.cur = -1;
+          S.win();
+          fx();
+          const k = st.tries === 1 ? 3 : st.tries <= 3 ? 2 : 1, c = LS.get("e1cz", {});
+          if (!c[z._key]) {
+            addXP(10, "إسقاطات");
+          }
+          c[z._key] = Math.max(k, c[z._key] || 0);
+          LS.set("e1cz", c);
+        } else {
+          S.bad();
+        }
+        e1CzDraw(z);
+        if (ok < st.gs.length) setTimeout(() => {
+          if (z._st !== st || !document.body.contains(z) || !st.res) return;
+          Object.keys(st.put).forEach((i) => {
+            if (st.gs[st.put[i]] !== st.gs[i]) delete st.put[i];
+          });
+          st.cur = st.gs.findIndex((_, i) => st.put[i] == null);
+          const s0 = st.res;
+          e1CzDraw(z);
+          $(".e1sc", z).textContent = "".concat(n(s0[0]), " / ").concat(n(st.gs.length));
+        }, 1600);
+        return;
+      }
+    });
+    document.addEventListener("dragstart", (e) => {
+      const b = e.target.closest && e.target.closest("[data-cw]");
+      if (b) {
+        e.dataTransfer.setData("text", b.dataset.cw);
+        window.__e1d = +b.dataset.cw;
+      }
+    });
+    document.addEventListener("dragover", (e) => {
+      if (e.target.closest && e.target.closest("[data-cg]")) e.preventDefault();
+    });
+    document.addEventListener("drop", (e) => {
+      const g = e.target.closest && e.target.closest("[data-cg]");
+      if (g && window.__e1d != null) {
+        e.preventDefault();
+        e1CzPut(g.closest(".e1z"), +g.dataset.cg, window.__e1d);
+        window.__e1d = null;
+      }
+    });
+    let td = null;
+    document.addEventListener("touchstart", (e) => {
+      const b = e.target.closest && e.target.closest("[data-cw]:not([disabled])");
+      if (!b || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      td = { b, x: t.clientX, y: t.clientY, g: null };
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!td) return;
+      const t = e.touches[0];
+      if (!td.g) {
+        if (Math.hypot(t.clientX - td.x, t.clientY - td.y) < 10) return;
+        const g = td.b.cloneNode(true);
+        g.style.cssText = "position:fixed;z-index:600;pointer-events:none;opacity:.92";
+        document.body.appendChild(g);
+        td.g = g;
+      }
+      e.preventDefault();
+      td.g.style.left = t.clientX - 30 + "px";
+      td.g.style.top = t.clientY - 46 + "px";
+      td.p = [t.clientX, t.clientY - 20];
+    }, { passive: false });
+    const te = () => {
+      if (td && td.g) {
+        td.g.remove();
+        const u = document.elementFromPoint(...td.p), g = u && u.closest("[data-cg]");
+        if (g) e1CzPut(g.closest(".e1z"), +g.dataset.cg, +td.b.dataset.cw);
+      }
+      td = null;
+    };
+    document.addEventListener("touchend", te);
+    document.addEventListener("touchcancel", te);
+  }
+  const e1TxtBox = (ls) => {
+    const o = document.createElement("div");
+    o.className = "ovl";
+    o.innerHTML = '<div class="dlg" style="width:min(900px,100%);max-height:92vh;overflow:auto"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">نصّ الدرس</h3><span class="sp"></span><button class="ib" data-x aria-label="إغلاق">'.concat(ui("x"), "</button></div>").concat(e1Tx(ls).map((t) => '<h4 dir="ltr">'.concat(esc(t.t), "</h4>").concat(e1Text(t.id))).join(""), "</div>");
+    document.body.appendChild(o);
+    document.body.classList.add("noscroll");
+    const c = () => {
+      o.remove();
+      document.body.classList.remove("noscroll");
+      removeEventListener("keydown", k);
+    }, k = (e) => {
+      if (e.key === "Escape") c();
+    };
+    addEventListener("keydown", k);
+    o.addEventListener("click", (e) => {
+      if (e.target === o || e.target.closest("[data-x]")) c();
+    });
+  };
+  const e1Nz = (s) => {
+    let t = " " + String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]+/g, " ") + " ";
+    t = t.replace(/\bcannot\b|\bcan't\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/\bi'm\b/g, "i am").replace(/\blet's\b/g, "let us").replace(/\b(he|she|it|what|who|where|when|how|that|there|here)'s\b/g, "$1 is").replace(/'d\b/g, " would").replace(/(^|\s)'+|'+(?=\s|$)/g, " ");
+    return t.replace(/\s+/g, " ").trim();
+  };
+  const e1Same = (v, key) => {
+    const a = e1Nz(v);
+    return !!a && String(key).split("|").some((k) => e1Nz(k) === a);
+  };
+  const e1Has = (v, key) => {
+    const a = " " + e1Nz(v) + " ";
+    return String(key).split("|").some((k) => {
+      const z = e1Nz(k);
+      return z && (a.includes(" " + z + " ") || z.length > 3 && a.includes(" " + z));
+    });
+  };
+  const e1Lev = (a, b) => {
+    const m = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      let p = m[0];
+      m[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const q = m[j];
+        m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1));
+        p = q;
+      }
+    }
+    return m[b.length];
+  };
+  const E1K = ["rq", "dar", "ord", "mean", "sp", "wr"];
+  function e1Grade(it, v, m) {
+    const k = it.k;
+    if (k === "fill" || k === "mean") return e1Same(v, it.a) ? m : 0;
+    if (k === "sp") {
+      const w = String(it.a), i = it.q.indexOf("_"), c = (it.q.match(/_/g) || []).length, mid = w.slice(i, i + c);
+      return e1Same(v, w) || e1Nz(v) === mid.toLowerCase() ? m : 0;
+    }
+    if (k === "ord" || k === "dar") {
+      if (!e1Nz(v)) return 0;
+      if (e1Same(v, it.a)) return m;
+      const d = Math.min(...String(it.a).split("|").map((a) => e1Lev(e1Nz(v).split(" "), e1Nz(a).split(" "))));
+      return m > 1 && d === 1 && e1Nz(v).split(" ").length > 3 ? rP(m / 2, m) : 0;
+    }
+    if (k === "rq" || k === "wr") {
+      const K = it.kw || [], t = e1Nz(v);
+      if (!t || !K.length) return 0;
+      let h = K.filter((x) => e1Has(v, x)).length / K.length;
+      if (k === "wr") {
+        const w = t.split(" ").length;
+        h = Math.min(h, w / 25);
+      }
+      const g = k === "rq" ? h / 0.6 : h / 0.8;
+      return g >= 1 ? m : rP(g * m, m);
+    }
+    return null;
+  }
+  const e1Pt = (p) => {
+    const w = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"][p.need], N = "(".concat(NUMW[p.need], " فقط)"), all = p.items && p.need >= p.items.length, D = all ? "" : " (".concat(w, " only)"), A = all ? "" : " " + N;
+    const o = (e, a) => "".concat(e).concat(D, "‎ | ").concat(a).concat(A, ":");
+    return p.k === "rq" ? o("Read the text and answer the questions.", "اقرأ النصّ وأجب عن الأسئلة") : p.k === "tf" ? o("True or false? Correct the false sentences.", "صحّ أم خطأ؟ مع تصحيح الخطأ") : p.k === "mc" ? o("Choose the correct answer.", "اختر الإجابة الصحيحة") : p.tg === "gr" ? o("Write the correct form of the words in brackets.", "اكتب الصيغة الصحيحة لما بين القوسين") : p.tg === "op" ? o("Write the opposites.", "اكتب المعاكس") : p.tg === "cz" ? o("Complete with words from the box.", "أكمل بكلمات من المربّع") : p.k === "mean" ? o("Write the English words.", "اكتب الكلمة بالإنكليزية") : p.k === "sp" ? o("Write the missing letters.", "اكتب الحروف الناقصة") : p.k === "ord" ? o("Put the words in order.", "رتّب الكلمات لتكوين جملة") : p.k === "dar" ? o("Do as required.", "أجب بحسب المطلوب بين القوسين") : p.k === "wr" ? o("Write a short paragraph (about 40 words).", "اكتب فقرة قصيرة (نحو ٤٠ كلمة)") : "";
+  };
+  const e1Mn = (it) => '<span dir="ltr">'.concat(esc(it.h || it.a[0]), "............ (<bdi>").concat(esc(it.q), "</bdi>)</span>");
+  const e1Box = (p, qp) => {
+    if (!E1 || !p.items) return "";
+    if (p.k === "rq" || p.k === "tf" && p.tg === "rd" && !(qp || []).some((x) => x.k === "rq")) {
+      const L = [...new Set(p.items.map((i) => i.ls))];
+      return L.map((l) => '<div class="e1read" dir="ltr" lang="en">'.concat(e1Tx(l).map((t) => '<b class="tt">'.concat(esc(t.t), "</b>").concat(t.ps.map((x) => {
+        const [w, b] = e1Who(t, x[0]);
+        return "<p>".concat(w ? "<b>".concat(esc(w), ":</b> ") : "").concat(e1En(b), "</p>");
+      }).join(""))).join(""), "</div>")).join("");
+    }
+    if (p.tg === "cz") {
+      const a = p.items.map((i) => i.a), x = QB().filter((z) => z.tg === "cz" && z.c === p.items[0].c && !a.some((y) => y.toLowerCase() === z.a.toLowerCase())), h = p.items[0].id;
+      const w = a.concat(x.length ? [x[h * 7 % x.length].a] : []).map((y, i) => [y, (h * 31 + i * 17 + y.length * 13) % 23]).sort((s, t) => s[1] - t[1]).map((y) => y[0]);
+      return '<div class="e1wb" dir="ltr">'.concat(w.map((y) => "<span>".concat(esc(y), "</span>")).join(""), "</div>");
+    }
+    return "";
+  };
+  if (E1) {
+    Object.assign(KIND_T, { rq: "أسئلة النصوص", fill: "الإسقاطات والقواعد والمعاكسات", dar: "أجب بحسب المطلوب", ord: "ترتيب الكلمات", mean: "معاني الكلمات", sp: "الإملاء (الحروف الناقصة)", wr: "الكتابة" });
+    Object.assign(KW_T, { rq: 1.8, tf: 1.1, mc: 0.8, fill: 0.9, mean: 0.7, sp: 0.6, ord: 1.4, dar: 1.6, wr: 9 });
+    Object.assign(MCAP, { rq: 4, mc: 3, fill: 4, tf: 4, mean: 3, sp: 3, ord: 4, dar: 5 });
+  }
+  const e1T = (u) => u <= 4 ? 1 : 2, E1TN = ["", "الفصل الدراسي الأول", "الفصل الدراسي الثاني"];
+  const e1Terms = (f) => [1, 2].map((t) => '<div class="sec-h"><h2>'.concat(E1TN[t], "</h2><small>الوحدات ").concat(t === 1 ? "١ – ٤" : "٥ – ٨", "</small></div>").concat(UNITS.filter((u) => e1T(u.n) === t).map(f).join(""))).join("");
+  const e1Tag = (u) => '<h3><span class="tag">'.concat(UL(u), "</span>").concat(esc(u.t), "</h3>");
+  const e1Hd = (t, s) => '<div class="sec-h" style="margin-top:0"><h2>'.concat(t, "</h2><small>").concat(s, "</small></div>");
+  if (E1) {
+    const i = NAV.findIndex((x) => x[0] === "units");
+    NAV.splice(i + 1, 0, ["etexts", "book", "القطع النصية", "etext"], ["eclozes", "target", "الإسقاطات", "ecloze"], ["esb", "doc", "حلول كتاب الطالب", "esb"], ["eab", "pen", "حلول كتاب النشاط", "eab"], ["egrams", "layers", "القواعد", "egram"], ["evocab", "globe", "الكلمات والمعاكسات", "evocab"], ["esched", "clock", "جدول الدراسة", "esched"]);
+  }
+  PAGES.etexts = () => {
+    $("#view").innerHTML = e1Hd("القطع النصية", "".concat(n(Object.keys(E1D.tx).length), " نصًّا من الكتابين مع الصوت والترجمة والأسئلة")) + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:240px">').concat(Object.values(E1D.tx).filter((t) => +t.ls.split("-")[0] === u.n).map((t) => '<a class="card acard" href="#/etext/'.concat(t.id, '"><div class="ic">').concat(ui(t.k === "d" ? "users" : t.k === "p" ? "star" : "book", 22), '</div><div style="min-width:0"><b dir="ltr">').concat(esc(t.t), "</b><small>").concat(esc((e1L(t.ls) || { l: { t: "" } }).l.t), " · ").concat(e1Src(t), "</small></div></a>")).join(""), "</div></section>"));
+  };
+  PAGES.etext = (id) => {
+    const t = E1D.tx[id];
+    if (!t) return go("etexts");
+    const L = e1L(t.ls), R = QB().filter((x) => x.ls === t.ls && x.k === "rq"), F = QB().filter((x) => x.ls === t.ls && x.k === "tf"), cz = t.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3;
+    $("#view").innerHTML = '<div class="'.concat(L.cls, ' e1pg">').concat(back("etexts", "كل النصوص"), '<div class="play-h"><div class="ic">').concat(ui("book", 22), '</div><h2 style="font-size:22px" dir="ltr">').concat(esc(t.t), '</h2><span class="sp"></span><a class="btn ghost sm" href="#/lesson/').concat(L.id, '">').concat(ui("lesson", 16), " الدرس: ").concat(esc(L.l.t), '</a></div>\n <section class="card pad">').concat(e1Text(id), "</section>").concat(cz ? '<div class="row" style="margin:14px 0"><a class="btn c" href="#/ecloze/'.concat(id, '">').concat(ui("target", 18), " ").concat(e1G("حُلّي إسقاطات هذا النصّ", "حُلّ إسقاطات هذا النصّ"), "</a></div>") : "", "\n ").concat(R.length ? '<div class="sec-h"><h2>أسئلة النصّ وحلولها</h2><small>'.concat(e1G("أجيبي أولًا ثم أظهري الحلّ", "أجب أولًا ثم أظهر الحلّ"), '</small></div><section class="card pad"><div class="row noprint" style="margin-bottom:10px"><button class="btn ghost sm" data-e1all>').concat(ui("eye", 16), ' <span>أظهر كل الحلول</span></button></div><ol class="e1it">').concat(R.map((x) => '<li><p dir="ltr" class="e1q">'.concat(esc(x.q), '</p><div class="e1an" hidden><span dir="auto">').concat(esc(x.a), '</span></div><button class="btn ghost sm e1sh" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join("")).concat(F.map((x) => '<li><p dir="ltr" class="e1q">'.concat(esc(x.q), ' <small>(True / False)</small></p><div class="e1an" hidden><span dir="ltr">').concat(x.a ? "True" : "False. " + esc(x.fix), '</span></div><button class="btn ghost sm e1sh" data-e1sh>').concat(ui("eye", 14), " الحلّ</button></li>")).join(""), "</ol></section>") : "", '\n <div class="sec-h"><h2>تمارين الكتابين على الدرس</h2></div><div class="row"><a class="btn ghost" href="#/esb/').concat(t.ls, '">').concat(ui("doc", 16), ' حلول كتاب الطالب</a><a class="btn ghost" href="#/eab/').concat(t.ls, '">').concat(ui("pen", 16), " حلول كتاب النشاط</a></div></div>");
+  };
+  PAGES.eclozes = () => {
+    const D = LS.get("e1cz", {});
+    $("#view").innerHTML = e1Hd("الإسقاطات", "".concat(e1G("ضعي", "ضع"), " الكلمة المناسبة في مكانها من قطع الكتاب")) + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:240px">').concat(Object.values(E1D.tx).filter((t) => +t.ls.split("-")[0] === u.n && t.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3).map((t) => {
+      const P2 = e1Parts(t), d = P2.filter((_, i) => D[t.id + "/" + i]).length;
+      return '<a class="card acard" href="#/ecloze/'.concat(t.id, '"><div class="ic">').concat(ui(d === P2.length ? "check" : "target", 22), '</div><div style="min-width:0"><b dir="ltr">').concat(esc(t.t), "</b><small>").concat(n(P2.length), " ").concat(P2.length === 1 ? "جزء" : "أجزاء", " · أُنجز ").concat(n(d), "</small></div></a>");
+    }).join(""), "</div></section>"));
+  };
+  PAGES.ecloze = (id) => {
+    const t = E1D.tx[id];
+    if (!t) return go("eclozes");
+    const L = e1L(t.ls), A = Object.values(E1D.tx).filter((x) => x.ps.reduce((a, p) => a + (p[0].match(/\{/g) || []).length, 0) >= 3), i = A.findIndex((x) => x.id === id), nx = A[i + 1];
+    $("#view").innerHTML = '<div class="'.concat(L.cls, '">').concat(back("eclozes", "كل الإسقاطات"), '<div class="play-h"><div class="ic">').concat(ui("target", 22), '</div><div><h2 style="font-size:22px" dir="ltr">').concat(esc(t.t), '</h2><small class="muted">').concat(esc(L.l.t), " · ").concat(e1Src(t), '</small></div></div><section class="card pad">').concat(e1Cloze(id), "</section>").concat(nx ? '<div class="row" style="justify-content:center;margin-top:14px"><a class="btn ghost" href="#/ecloze/'.concat(nx.id, '">الإسقاط التالي ').concat(ui("next", 18), "</a></div>") : "", "</div>");
+  };
+  const e1Sol = (b, rt, ti) => (ls) => {
+    const L = e1L(ls);
+    if (!L || !(E1D.ex[ls] || []).some((x) => x.b === b)) {
+      $("#view").innerHTML = e1Hd(ti, b === "S" ? "حلول تمارين كتاب الطالب درسًا درسًا" : "حلول تمارين كتاب النشاط درسًا درسًا") + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:220px">').concat(LESSONS.filter((L2) => L2.u === u && (E1D.ex[L2.id] || []).some((x) => x.b === b)).map((L2) => {
+        const X = E1D.ex[L2.id].filter((x) => x.b === b);
+        return '<a class="card acard" href="#/'.concat(rt, "/").concat(L2.id, '"><div class="ic">').concat(ui(b === "S" ? "doc" : "pen", 22), '</div><div style="min-width:0"><b>').concat(esc(L2.l.t), '</b><small dir="ltr">').concat(esc(L2.l.e), "</small><small>").concat(n(X.length), " ").concat(X.length > 2 && X.length < 11 ? "تمارين" : "تمرينًا", "</small></div></a>");
+      }).join(""), "</div></section>"));
+      return;
+    }
+    const A = LESSONS.filter((z) => (E1D.ex[z.id] || []).some((x) => x.b === b)), i = A.indexOf(L);
+    $("#view").innerHTML = '<div class="'.concat(L.cls, ' e1pg">').concat(back(rt, "كل الدروس"), '<div class="play-h"><div class="ic">').concat(ui(b === "S" ? "doc" : "pen", 22), '</div><div><h2 style="font-size:22px">').concat(ti, ": ").concat(esc(L.l.t), '</h2><small class="muted">').concat(UL(L.u), '</small></div><span class="sp"></span><button class="btn ghost sm noprint" onclick="print()">').concat(ui("print", 16), ' طباعة</button><a class="btn ghost sm noprint" href="#/lesson/').concat(L.id, '">').concat(ui("lesson", 16), ' الدرس</a></div><section class="card pad">').concat(e1Ex(ls, b), '</section>\n <div class="lnav noprint">').concat(A[i - 1] ? '<a class="btn ghost" href="#/'.concat(rt, "/").concat(A[i - 1].id, '">').concat(ui("prev", 18), " السابق</a>") : "<span></span>").concat(A[i + 1] ? '<a class="btn c" href="#/'.concat(rt, "/").concat(A[i + 1].id, '">التالي ').concat(ui("next", 18), "</a>") : "", "</div></div>");
+  };
+  PAGES.esb = e1Sol("S", "esb", "حلول كتاب الطالب");
+  PAGES.eab = e1Sol("W", "eab", "حلول كتاب النشاط");
+  PAGES.egrams = () => {
+    $("#view").innerHTML = e1Hd("القواعد", "قواعد كل وحدة مع التركيب والأمثلة والأخطاء الشائعة وتدريب") + e1Terms((u) => '<section class="chap u'.concat(u.n, '">').concat(e1Tag(u), '<div class="grid" style="--min:250px">').concat((E1D.gr[u.n] || []).map((g) => '<a class="card acard" href="#/egram/'.concat(g.id, '"><div class="ic">').concat(ui("layers", 22), '</div><div style="min-width:0"><b>').concat(esc(g.t), '</b><small dir="ltr">').concat(esc(g.e), "</small></div></a>")).join(""), "</div></section>"));
+  };
+  PAGES.egram = (id) => {
+    const g = e1Gr(id);
+    if (!g) return go("egrams");
+    const u = Object.keys(E1D.gr).find((k) => E1D.gr[k].includes(g)), q = e1GrDrill(id), pg = String(g.pg || "").split(",");
+    $("#view").innerHTML = '<div class="u'.concat(u, ' e1pg">').concat(back("egrams", "كل القواعد"), '<div class="play-h"><div class="ic">').concat(ui("layers", 22), '</div><h2 style="font-size:22px">').concat(esc(g.t), '</h2><span class="sp"></span><small class="muted">الوحدة ').concat(n(u), '</small></div><section class="card pad">').concat(e1Gram(id), "</section>").concat(q.length ? '<div class="sec-h"><h2>تدريب</h2><small>'.concat(n(q.length), ' فقرات تتغير في كل مرة</small></div><section class="card pad">').concat(e1Dr(q), '<div class="row"><button class="btn ghost" id="e1rg">').concat(ui("refresh", 16), " فقرات أخرى</button></div></section>") : "", "</div>");
+    const b = $("#e1rg");
+    if (b) b.onclick = () => {
+      S.click();
+      PAGES.egram(id);
+    };
+  };
+  PAGES.evocab = (u0, tab) => {
+    const u = Math.max(1, Math.min(8, +u0 || 1));
+    tab = tab === "o" ? "o" : "w";
+    const U = UNITS.find((x) => x.n === u), V = E1D.vc[u] || [], O = E1D.op[u] || [];
+    $("#view").innerHTML = '<div class="u'.concat(u, '">').concat(e1Hd("الكلمات والمعاكسات", "مقسّمة على الفصلين والوحدات")).concat([1, 2].map((t) => '<div class="e1ut"><b>'.concat(E1TN[t], "</b>").concat(UNITS.filter((x) => e1T(x.n) === t).map((x) => '<a class="chip u'.concat(x.n, " ").concat(x.n === u ? "on" : "", '" href="#/evocab/').concat(x.n, "/").concat(tab, '">الوحدة ').concat(n(x.n), "</a>")).join(""), "</div>")).join(""), '\n <div class="play-h"><div class="ic">').concat(ui("globe", 22), '</div><h2 style="font-size:20px">').concat(UL(U), ": ").concat(esc(U.t), '</h2></div><div class="e1tabs"><a class="').concat(tab === "w" ? "on" : "", '" href="#/evocab/').concat(u, '/w">الكلمات الجديدة (').concat(n(V.length), ')</a><a class="').concat(tab === "o" ? "on" : "", '" href="#/evocab/').concat(u, '/o">المعاكسات (').concat(n(O.length), ")</a></div>\n ").concat(tab === "o" ? '<section class="card pad">'.concat(e1Op(O), "</section>") : LESSONS.filter((L) => L.u === U).map((L) => {
+      const w = V.filter((x) => x[2] === L.i + 1);
+      return w.length ? '<div class="sec-h"><h2 style="font-size:18px">'.concat(esc(L.l.t), '</h2></div><section class="card pad">').concat(e1Voc(w), "</section>") : "";
+    }).join(""), '\n <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn c" href="#/lab/ecard:').concat(u, '">').concat(ui("grid", 17), ' بطاقات الكلمات</a><a class="btn c" href="#/lab/eopp:').concat(u, '">').concat(ui("link", 17), " ").concat(e1G("صلي المعاكسات", "صِل المعاكسات"), '</a><a class="btn c" href="#/lab/edict:').concat(u, '">').concat(ui("sound", 17), " ").concat(e1G("استمعي واكتبي", "استمع واكتب"), "</a></div></div>");
+  };
+  const E1S = [[1, "١ – ٣"], [2, "٤ – ٦"], [3, "٧ – ٩"], [4, "١٠"], [5, "١ – ٣"], [6, "٤ – ٦"], [7, "٧ – ٩"], [8, "١٠"]];
+  const e1In = (x) => x.id[0] === "u" ? "ملخص الوحدة" : x.id[0] === "o" ? "المعاكسات" : x.id[0] === "w" ? "الكلمات " + n(x.id.split("-")[1]) : x.t.replace(/^.*?: /, "");
+  PAGES.esched = () => {
+    const I = typeof INFOS !== "undefined" ? INFOS : [];
+    $("#view").innerHTML = e1Hd("جدول الدراسة ومراجعة الإنفوكرافيك", "خطة مقترحة: ثلاثة أسابيع لكل وحدة كبيرة وأسبوع لوحدة المراجعة") + [1, 2].map((t) => '<div class="sec-h"><h2>'.concat(E1TN[t], '</h2></div><section class="card pad e1scr"><table class="cmp"><tr><th>الأسبوع</th><th>الوحدة</th><th>الدروس</th><th>لوحات الإنفوكرافيك</th></tr>').concat((E1D.sc || []).filter((x) => x.t === t).map((x) => "<tr><td>".concat(n(x.w), '</td><td><a href="#/unit/').concat(x.u, '">').concat(UL(UNITS[x.u - 1]), "</a></td><td>").concat(x.ls.map((l) => {
+      const L = LESSONS.find((z) => z.id === l);
+      return L ? '<a href="#/lesson/'.concat(l, '">').concat(esc(L.l.t), "</a>") : "";
+    }).join("، "), "</td><td>").concat(x.i.map((k) => I.find((z) => z.id === k)).filter(Boolean).map((z) => '<a href="#/infos" data-e1i="'.concat(z.id, '">').concat(esc(e1In(z)), "</a>")).join("، ") || "—", "</td></tr>")).join(""), "</table></section>")).join("");
+    $$("[data-e1i]").forEach((a) => a.onclick = (ev) => {
+      const z = I.find((q) => q.id === a.dataset.e1i);
+      if (!z) return;
+      ev.preventDefault();
+      infoZoom(z);
+    });
+  };
+  const e1Uv = (u) => (E1D.vc[u] || []).filter(([e]) => !/[\/(]/.test(e));
+  const e1F = (a) => String(a).replace(/\(.*?\)/g, "").split(/[؛،]/)[0].trim();
+  if (E1) Object.assign(LABS, {
+    ecard: (h, u) => {
+      const V = shuffle(e1Uv(u));
+      let i = 0, ok = /* @__PURE__ */ new Set(), b = 0;
+      const d = () => {
+        const [e, a] = V[i];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("grid", 18), ' بطاقات الكلمات</div><p class="muted" style="text-align:center">').concat(n(i + 1), " / ").concat(n(V.length), " · عرفتَ ").concat(n(ok.size), '</p><button class="e1fc ').concat(b ? "bk" : "", '" data-f>').concat(b ? '<span dir="rtl">'.concat(esc(a), "</span>") : "<i>".concat(e1Emo(e), '</i><span dir="ltr">').concat(esc(e), "</span>"), '</button><div class="s1btns" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" data-e1say="').concat(esc(e), '">').concat(ui("sound", 17), " ").concat(e1G("استمعي", "استمع"), '</button><button class="btn ok" data-k>').concat(ui("check", 17), ' أعرفها</button><button class="btn c" data-n>التالية ').concat(ui("next", 17), "</button></div></div>").replace("عرفتَ", e1G("عرفتِ", "عرفتَ"));
+        $("[data-f]", h).onclick = () => {
+          b = !b;
+          S.flip();
+          d();
+        };
+        const nx = () => {
+          b = 0;
+          i = (i + 1) % V.length;
+          d();
+        };
+        $("[data-n]", h).onclick = () => {
+          S.click();
+          nx();
+        };
+        $("[data-k]", h).onclick = () => {
+          ok.add(e);
+          S.ok();
+          if (ok.size === V.length) {
+            S.win();
+            fx();
+            ok.clear();
+          }
+          nx();
+        };
+      };
+      d();
+    },
+    eorder: (h, u) => {
+      const Q = shuffle(QB().filter((x) => x.c === +u && x.k === "ord"));
+      let i = 0, sc = 0, P2, W;
+      const nw = () => {
+        const x = Q[i % Q.length];
+        P2 = [];
+        W = x.q.split(" / ").map((w, j) => ({ w, j }));
+        d();
+      };
+      const d = (r) => {
+        const x = Q[i % Q.length];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("list", 18), ' رتّب الجملة</div><p class="muted" style="text-align:center">الجملة ').concat(n(i % Q.length + 1), " من ").concat(n(Q.length), " · النقاط ").concat(n(sc), '</p><div class="e1ln ').concat(r == null ? "" : r ? "ok" : "bad", '" dir="ltr">').concat(P2.map((p) => '<button class="e1b" data-u="'.concat(p.j, '">').concat(esc(p.w), "</button>")).join("") || "<small>…</small>", '</div><div class="e1bank" dir="ltr">').concat(W.filter((w) => !P2.includes(w)).map((w) => '<button class="e1b" data-p="'.concat(w.j, '">').concat(esc(w.w), "</button>")).join(""), "</div>").concat(r === false ? '<p class="e1fb bad">الصواب: <b dir="ltr">'.concat(esc(x.a), "</b></p>") : "", '<div class="row" style="justify-content:center">').concat(r == null ? '<button class="btn c" data-c '.concat(P2.length === W.length ? "" : "disabled", ">").concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), "</button>") : '<button class="btn c" data-n>التالية '.concat(ui("next", 17), '</button><button class="btn ghost" data-e1say="').concat(esc(x.a), '">').concat(ui("sound", 17), " ").concat(e1G("استمعي", "استمع"), "</button>"), "</div></div>");
+        if (r == null) {
+          $$("[data-p]", h).forEach((b) => b.onclick = () => {
+            P2.push(W.find((w) => w.j === +b.dataset.p));
+            S.pop();
+            d();
+          });
+          $$("[data-u]", h).forEach((b) => b.onclick = () => {
+            P2 = P2.filter((w) => w.j !== +b.dataset.u);
+            S.click();
+            d();
+          });
+          $("[data-c]", h).onclick = () => {
+            const ok = e1Same(P2.map((p) => p.w).join(" "), x.a);
+            ok ? (sc++, S.ok()) : S.bad();
+            markQ && 0;
+            d(ok);
+          };
+        } else $("[data-n]", h).onclick = () => {
+          i++;
+          S.whoosh();
+          nw();
+        };
+      };
+      nw();
+    },
+    edict: (h, u) => {
+      const V = shuffle(e1Uv(u));
+      let i = 0, sc = 0;
+      const d = () => {
+        const [e, a] = V[i % V.length];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("sound", 18), ' الإملاء السمعي</div><p class="muted" style="text-align:center">الكلمة ').concat(n(i % V.length + 1), " من ").concat(n(V.length), " · الصحيح ").concat(n(sc), '</p><div style="text-align:center"><button class="btn c lg" data-e1say="').concat(esc(e), '">').concat(ui("sound", 22), " ").concat(e1G("استمعي", "استمع"), ' إلى الكلمة</button><p class="muted">المعنى: ').concat(esc(a), '</p></div><div class="row" style="justify-content:center"><input class="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:280px;text-align:center" aria-label="الكلمة"><button class="btn c" data-c>').concat(ui("check", 17), " ").concat(e1G("تحقّقي", "تحقّق"), '</button></div><div class="e1fb" hidden></div><div class="row" style="justify-content:center"><button class="btn ghost" data-n>التالية ').concat(ui("next", 17), "</button></div></div>");
+        const I = $("input", h), c = () => {
+          if (!I.value.trim()) return;
+          const ok = e1Same(I.value, e), f = $(".e1fb", h);
+          if (!I._d && ok) sc++;
+          I._d = 1;
+          f.hidden = false;
+          f.className = "e1fb " + (ok ? "ok" : "bad");
+          f.innerHTML = ok ? "✓ أحسنت" : '✗ الصواب: <b dir="ltr">'.concat(esc(e), "</b>");
+          ok ? S.ok() : S.bad();
+        };
+        $("[data-c]", h).onclick = c;
+        I.onkeydown = (ev) => {
+          if (ev.key === "Enter") c();
+        };
+        $("[data-n]", h).onclick = () => {
+          i++;
+          S.click();
+          d();
+        };
+      };
+      d();
+    },
+    eopp: (h, u) => {
+      const nw = () => {
+        const O = pick(E1D.op[u] || [], 6), seen = /* @__PURE__ */ new Set(), P2 = O.filter((o) => {
+          const k = [o[0], o[1]].some((x) => seen.has(x));
+          seen.add(o[0]);
+          seen.add(o[1]);
+          return !k;
+        });
+        h.innerHTML = '<div class="row"><b>'.concat(e1G("صلي كل كلمة بمعاكسها", "صِل كل كلمة بمعاكسها"), '</b><span class="sp"></span><div class="sc" id="sc"></div></div><div class="board" dir="ltr"></div>');
+        matchGame($(".board", h), { pairs: P2.map((o) => [o[0], o[1]]) }, "eopp/" + u);
+      };
+      nw();
+    },
+    etense: (h, k) => {
+      const D = { ps: { t: "المضارع والماضي", o: [["every day", "They play football every day.", "عادة تتكرر: المضارع البسيط"], ["now", "They are playing football now.", "حدث يجري الآن: المضارع المستمر"], ["yesterday", "They played football yesterday.", "حدث انتهى: الماضي البسيط"]] }, pp: { t: "المضارع التام", o: [["yesterday", "She cooked the rice yesterday.", "وقت محدد انتهى: الماضي البسيط"], ["just now", "She has just cooked the rice.", "انتهى قبل قليل وأثره باقٍ: المضارع التام"], ["not yet", "She hasn't cooked the rice yet.", "لم يحدث حتى الآن: المضارع التام المنفي"]] }, fc: { t: "المستقبل المستمر", o: [["now", "I am wearing a blue shirt now.", "يحدث الآن: المضارع المستمر"], ["tomorrow at 5", "I will be wearing a blue shirt tomorrow at 5.", "سيكون جاريًا في وقت محدد: المستقبل المستمر"]] }, if: { t: "الجملة الشرطية الأولى", o: [["touch the fire", "If you touch the fire, you will burn your hand.", "الشرط مضارع بسيط والجواب will"], ["don't look", "If you don't look, you might fall.", "might: النتيجة ممكنة غير مؤكدة"], ["study", "If you study, you will pass.", "نتيجة متوقعة: will"]] } }[k];
+      let i = 0;
+      const d = () => {
+        const o = D.o[i];
+        h.innerHTML = '<div class="mlab"><div class="mlab-h">'.concat(ui("clock", 18), " ").concat(D.t, '</div><p class="hint">').concat(e1G("اختاري الموقف ولاحظي تغيّر الفعل.", "اختر الموقف ولاحظ تغيّر الفعل."), '</p><div class="e1tl" dir="ltr">').concat(D.o.map((x, j) => '<button class="'.concat(j === i ? "on" : "", '" data-j="').concat(j, '"><i></i>').concat(esc(x[0]), "</button>")).join(""), '</div><div class="e1big" dir="ltr">').concat(esc(o[1]), " ").concat(e1Sp(o[1]), '</div><p style="text-align:center"><b>').concat(esc(o[2]), "</b></p></div>");
+        $$("[data-j]", h).forEach((b) => b.onclick = () => {
+          i = +b.dataset.j;
+          S.pop();
+          d();
+        });
+      };
+      d();
+    }
+  });
   const SHK = { def: "التعاريف", why: "التعليلات", diff: "المقارنات" };
   if (SUBJ === "arb") Object.assign(SHK, { mean: "معاني المفردات", rule: "القواعد المختصرة", shw: "الشواهد" });
   const SHX = { rule: 1, shw: 1 };

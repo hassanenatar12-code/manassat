@@ -1,4 +1,144 @@
-t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="f">rowspan للخلية الأولى<input type="range" min="0" max="').concat(st.r, '" value="').concat(st.rs, '" data-k="rs"><b>').concat(st.rs || "—", "</b></label></div></div></div>"));
+abs">'.concat([["basic", "أساسيات"], ["text", "تنسيق النصوص"], ["table", "الجداول والروابط"]].map(([kk, t]) => '<button data-k="'.concat(kk, '" class="').concat(k === kk ? "on" : "", '">').concat(t, "</button>")).join(""), '</div><span class="sp"></span><button class="btn ghost sm" id="rst">').concat(ui("refresh", 16), ' استعادة المثال</button></div>\n   <div class="row" style="gap:6px;direction:ltr">').concat(SN.map(([c, t]) => '<button class="btn ghost sm" data-sn="'.concat(esc(c), '" style="font-family:var(--mono)">&lt;').concat(t, "&gt;</button>")).join(""), '</div>\n   <div class="ed"><textarea id="ta" spellcheck="false"></textarea><iframe id="fr" sandbox="allow-same-origin"></iframe></div><div class="panel"><h4>').concat(ui("target", 18), ' التحديات</h4><div class="chal" id="ch"></div></div></div>'));
+    const ta = $("#ta", h), fr = $("#fr", h);
+    const key = "html-" + k;
+    const load = () => {
+      ta.value = LS.get("html-" + k, PRE[k].code);
+      upd();
+    };
+    let last = -1;
+    const upd = () => {
+      fr.srcdoc = ta.value.replace("<head>", "<head><style>body{font-family:Tahoma,Arial;padding:8px}</style>");
+      LS.set("html-" + k, ta.value);
+      const c = PRE[k].ch;
+      const d = c.filter((x) => x[1].test(ta.value)).length;
+      $("#ch", h).innerHTML = c.map((x) => '<div class="'.concat(x[1].test(ta.value) ? "ok" : "", '">').concat(x[1].test(ta.value) ? ui("check", 16) : ui("target", 16), " ").concat(x[0], "</div>")).join("");
+      if (last >= 0 && d > last) S.ok();
+      if (d === c.length && last < d && last >= 0) {
+        S.win();
+        fx("burst");
+      }
+      last = d;
+    };
+    let tmr;
+    ta.oninput = () => {
+      clearTimeout(tmr);
+      tmr = setTimeout(upd, 250);
+    };
+    ta.onkeydown = (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const s = ta.selectionStart;
+        ta.setRangeText("  ", s, ta.selectionEnd, "end");
+      }
+    };
+    $$("[data-sn]", h).forEach((b) => b.onclick = () => {
+      const s = ta.selectionStart;
+      ta.setRangeText(b.dataset.sn, s, ta.selectionEnd, "end");
+      ta.focus();
+      upd();
+    });
+    $$("[data-k]", h).forEach((b) => b.onclick = () => {
+      k = b.dataset.k;
+      $$("[data-k]", h).forEach((x) => x.classList.toggle("on", x === b));
+      last = -1;
+      load();
+    });
+    $("#rst", h).onclick = () => {
+      LS.del("html-" + k);
+      last = -1;
+      load();
+    };
+    load();
+  };
+  LABS.hex = (h) => {
+    let r = 255, g = 0, b = 0;
+    const T = [["FF0000", "أحمر"], ["00FF00", "أخضر"], ["0000FF", "أزرق"], ["FFFF00", "أصفر"], ["FFFFFF", "أبيض"], ["000000", "أسود"], ["C0C0C0", "رمادي"], ["FF00FF", "بنفسجي"]];
+    let tg = pick(T, 1)[0];
+    const hx = (v) => v.toString(16).toUpperCase().padStart(2, "0");
+    const draw = () => {
+      const code = hx(r) + hx(g) + hx(b);
+      const ok = code === tg[0];
+      H(h, '<div class="labgrid"><div class="labbox">'.concat([["R", "الأحمر Red", r, "#ef4444"], ["G", "الأخضر Green", g, "#22c55e"], ["B", "الأزرق Blue", b, "#3b82f6"]].map(([k, t, v, c]) => '<div class="panel"><div class="row"><b style="color:'.concat(c, '">').concat(t, '</b><span class="sp"></span><span class="pill" style="font-family:var(--mono);font-size:16px">').concat(hx(v), '</span><small class="muted">(').concat(v, ')</small></div><input type="range" min="0" max="255" value="').concat(v, '" data-c="').concat(k, '" style="accent-color:').concat(c, '"><div class="row" style="gap:4px">').concat(["00", "33", "66", "99", "CC", "FF"].map((x) => '<button class="chip" data-c2="'.concat(k, '" data-v="').concat(parseInt(x, 16), '" style="font-family:var(--mono)">').concat(x, "</button>")).join(""), "</div></div>")).join(""), '</div>\n   <div class="labbox"><div style="height:180px;border-radius:18px;background:#').concat(code, ';border:1px solid var(--line);display:grid;place-items:center;transition:background .2s"><b style="font-family:var(--mono);font-size:30px;color:').concat(r + g + b > 380 ? "#000" : "#fff", '">#').concat(code, '</b></div>\n   <div class="codeb">&lt;body style="background-color: #').concat(code, '"&gt;</div>\n   <div class="panel ').concat(ok ? "" : "", '"><h4>').concat(ui("target", 18), " التحدي: كوّن اللون <b>").concat(tg[1], "</b></h4>").concat(ok ? '<div class="fb ok">'.concat(ui("check", 18), " أحسنت! ").concat(tg[1], " = #").concat(tg[0], '</div><button class="btn c sm" id="nt">تحدٍّ آخر</button>') : '<p class="hint" style="margin:0">حرّك المؤشرات حتى يتطابق الرمز.</p>', '</div>\n   <p class="hint">كل لون من الألوان الثلاثة يأخذ رمزين من 00 (أقل قيمة) إلى FF (أعلى قيمة = 255).</p></div></div>'));
+      $$("[data-c]", h).forEach((s) => s.oninput = () => {
+        const v = +s.value;
+        if (s.dataset.c === "R") r = v;
+        if (s.dataset.c === "G") g = v;
+        if (s.dataset.c === "B") b = v;
+        draw2();
+      });
+      $$("[data-c2]", h).forEach((s) => s.onclick = () => {
+        const v = +s.dataset.v;
+        if (s.dataset.c2 === "R") r = v;
+        if (s.dataset.c2 === "G") g = v;
+        if (s.dataset.c2 === "B") b = v;
+        S.click();
+        draw2();
+      });
+      const nt = $("#nt", h);
+      if (nt) nt.onclick = () => {
+        tg = pick(T.filter((x) => x !== tg), 1)[0];
+        draw();
+      };
+    };
+    let was = false;
+    const draw2 = () => {
+      const ok = hx(r) + hx(g) + hx(b) === tg[0];
+      if (ok && !was) {
+        S.win();
+        fx("burst");
+      }
+      was = ok;
+      draw();
+    };
+    draw();
+  };
+  LABS.imgfloat = (h) => {
+    let fl = "none", ht = 120, w = 0;
+    const pic = "data:image/svg+xml,".concat(encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#bfdbfe"/><circle cx="120" cy="30" r="16" fill="#fde047"/><path d="M0 120 50 55 85 95 110 70 160 120z" fill="#16a34a"/><path d="M60 120c0-30 10-40 20-55" stroke="#78350f" stroke-width="6" fill="none"/></svg>'));
+    const draw = () => {
+      const attr = "".concat(w ? ' width="'.concat(w, '"') : ' height="'.concat(ht, '"')).concat(fl !== "none" ? ' style="float: '.concat(fl, '"') : "");
+      H(h, '<div class="labgrid"><div class="panel" style="background:#fff;color:#222;min-height:260px;direction:rtl;font-family:Tahoma"><img src="'.concat(pic, '" style="').concat(w ? "width:" + w + "px" : "height:" + ht + "px", ";").concat(fl !== "none" ? "float:" + fl + ";" : "", 'margin:4px 8px" alt=""><h3 style="color:#1e3a8a">الطبيعة في العراق</h3><p>تمتاز الطبيعة في العراق بتنوعها بين الجبال في الشمال والسهول والأهوار في الجنوب. لاحظ كيف يلتف هذا النص حول الصورة عندما تستخدم الخاصية float، وكيف يتغير حجم الصورة عند ضبط الارتفاع أو العرض بالبكسل.</p></div>\n   <div class="labbox"><div class="panel"><h4>float</h4><div class="chips">').concat([["none", "بدون"], ["right", "right يمين"], ["left", "left يسار"]].map(([k, t]) => '<button class="chip '.concat(fl === k ? "on" : "", '" data-f="').concat(k, '">').concat(t, "</button>")).join(""), '</div></div>\n   <div class="panel"><h4>الحجم بالبكسل</h4><div class="tabs"><button class="').concat(w ? "" : "on", '" data-m="h">height</button><button class="').concat(w ? "on" : "", '" data-m="w">width</button></div><input type="range" min="40" max="300" value="').concat(w || ht, '" id="sz"><b class="ltr">').concat(w || ht, ' px</b></div>\n   <div class="codeb">').concat(hlHTML('<img src="leaf.jpg"'.concat(attr, ">")), "</div></div></div>"));
+      $$("[data-f]", h).forEach((b) => b.onclick = () => {
+        fl = b.dataset.f;
+        S.click();
+        draw();
+      });
+      $$("[data-m]", h).forEach((b) => b.onclick = () => {
+        if (b.dataset.m === "w") w = w || 200;
+        else {
+          w = 0;
+        }
+        draw();
+      });
+      $("#sz", h).oninput = (e) => {
+        if (w) w = +e.target.value;
+        else ht = +e.target.value;
+        draw();
+      };
+    };
+    draw();
+  };
+  LABS.tablelab = (h) => {
+    let st = { r: 3, c: 3, border: 1, sp: 2, bg: "#FFFFFF", al: "center", w: 80, cs: 0, rs: 0, hb: "#C0C0C0" };
+    const draw = () => {
+      const cells = [];
+      for (let i = 0; i < st.r; i++) {
+        const row = [];
+        for (let j = 0; j < st.c; j++) {
+          if (i === 0 && j > 0 && j <= st.cs - 1) continue;
+          if (j === 0 && i > 0 && i <= st.rs - 1) continue;
+          let a = "";
+          if (i === 0 && j === 0) {
+            if (st.cs > 1) a += ' colspan="'.concat(st.cs, '"');
+            if (st.rs > 1) a += ' rowspan="'.concat(st.rs, '"');
+          }
+          if (i === 0) a += ' bgcolor="'.concat(st.hb, '"');
+          row.push("<td".concat(a, ">").concat(i === 0 && j === 0 ? "<b>عنوان</b>" : "خلية " + (i * st.c + j + 1), "</td>"));
+        }
+        cells.push("  <tr>\n    " + row.join("\n    ") + "\n  </tr>");
+      }
+      const code = '<table border="'.concat(st.border, '" width="').concat(st.w, '%" align="').concat(st.al, '" cellspacing="').concat(st.sp, '" bgcolor="').concat(st.bg, '">\n').concat(cells.join("\n"), "\n</table>");
+      H(h, '<div class="labgrid"><div class="labbox"><div class="panel" style="background:#fff;color:#222;min-height:200px;font-family:Tahoma" dir="rtl"><style>.tl td{padding:8px;text-align:center}</style><div class="tl">'.concat(code, '</div></div><div class="codeb" style="max-height:240px">').concat(hlHTML(code), '</div></div>\n   <div class="panel labbox">').concat([["r", "الصفوف tr", 1, 6], ["c", "الأعمدة td", 1, 6], ["border", "border", 0, 8], ["sp", "cellspacing", 0, 15], ["w", "width %", 30, 100]].map(([k, t, a, b]) => '<label class="f">'.concat(t, ': <b class="ltr">').concat(st[k], '</b><input type="range" min="').concat(a, '" max="').concat(b, '" value="').concat(st[k], '" data-k="').concat(k, '"></label>')).join(""), '\n   <label class="f">align<select class="sel" data-k="al">').concat(["right", "center", "left"].map((x) => "<option ".concat(st.al === x ? "selected" : "", ">").concat(x, "</option>")).join(""), '</select></label>\n   <div class="f2"><label class="f">bgcolor الجدول<input type="color" data-k="bg" value="').concat(st.bg, '"></label><label class="f">bgcolor الصف الأول<input type="color" data-k="hb" value="').concat(st.hb, '"></label></div>\n   <div class="f2"><label class="f">colspan للخلية الأولى<input type="range" min="0" max="').concat(st.c, '" value="').concat(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="f">rowspan للخلية الأولى<input type="range" min="0" max="').concat(st.r, '" value="').concat(st.rs, '" data-k="rs"><b>').concat(st.rs || "—", "</b></label></div></div></div>"));
       $$("[data-k]", h).forEach((e) => e.oninput = e.onchange = () => {
         const k = e.dataset.k;
         st[k] = e.type === "range" ? +e.value : e.value.toUpperCase ? e.value.toUpperCase() : e.value;
@@ -9574,10 +9714,10 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     b: (b) => {
       let I1 = 32, I2 = 128, D = 1.8, x = 0.6;
       const draw = () => {
-        const E1 = I1 / (x * x), E2 = I2 / (D - x) ** 2;
-        const eq = Math.abs(E1 - E2) / Math.max(E1, E2) < 0.04;
+        const E12 = I1 / (x * x), E2 = I2 / (D - x) ** 2;
+        const eq = Math.abs(E12 - E2) / Math.max(E12, E2) < 0.04;
         const X = (v) => 30 + v / D * 400;
-        HM(b, '<div class="labbox"><p class="hint">فوتوميتر بقعة الزيت بين مصباحين. حرّك الفوتوميتر حتى <b>تختفي البقعة</b> (تتساوى شدة الاستضاءة على وجهيه)، عندها: '.concat(eqx("I₁/r₁² = I₂/r₂²"), '</p>\n  <svg viewBox="0 0 460 170" width="460" class="ph-svg"><rect x="20" y="120" width="420" height="10" fill="#94a3b8"/>').concat([0, 0.5, 1, 1.5].filter((v) => v <= D).map((v) => '<text x="'.concat(X(v), '" y="148" font-size="10" text-anchor="middle">').concat(n(v), " m</text>")).join(""), '\n   <g transform="translate(').concat(X(0), ' 80)"><circle r="').concat(8 + I1 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I1 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₁ = ').concat(n(I1), ' cd</text></g><g transform="translate(').concat(X(D), ' 80)"><circle r="').concat(8 + I2 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I2 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₂ = ').concat(n(I2), ' cd</text></g>\n   <g transform="translate(').concat(X(x), ' 80)"><rect x="-4" y="-34" width="8" height="74" fill="#f8fafc" stroke="#334155"/><circle r="10" fill="').concat(eq ? "#f8fafc" : E1 > E2 ? "#cbd5e1" : "#64748b", '" stroke="').concat(eq ? "#16a34a" : "#334155", '" stroke-width="').concat(eq ? 3 : 1, '"/></g></svg>\n  ').concat(sl("px", "موضع الفوتوميتر من المصباح الأول r₁ (m)", 0.1, D - 0.1, 0.01, x, "m", 2)).concat(sl("i1", "I₁ (cd)", 4, 200, 4, I1, "cd", 0)).concat(sl("i2", "I₂ (cd)", 4, 200, 4, I2, "cd", 0), '\n  <div class="ph-cards"><div class="panel"><small>E₁ = I₁/r₁²</small><b class="ltr">').concat(pf(E1, 1), ' Lux</b></div><div class="panel"><small>E₂ = I₂/r₂²</small><b class="ltr">').concat(pf(E2, 1), ' Lux</b></div><div class="panel"><small>الحالة</small><b>').concat(eq ? "✓ اختفت البقعة" : "البقعة ظاهرة", "</b></div></div>").concat(eq ? fbx(true, "تساوت الاستضاءة عند r₁ = ".concat(pf(x, 2), " m و r₂ = ").concat(pf(D - x, 2), " m.")) : "", "</div>"));
+        HM(b, '<div class="labbox"><p class="hint">فوتوميتر بقعة الزيت بين مصباحين. حرّك الفوتوميتر حتى <b>تختفي البقعة</b> (تتساوى شدة الاستضاءة على وجهيه)، عندها: '.concat(eqx("I₁/r₁² = I₂/r₂²"), '</p>\n  <svg viewBox="0 0 460 170" width="460" class="ph-svg"><rect x="20" y="120" width="420" height="10" fill="#94a3b8"/>').concat([0, 0.5, 1, 1.5].filter((v) => v <= D).map((v) => '<text x="'.concat(X(v), '" y="148" font-size="10" text-anchor="middle">').concat(n(v), " m</text>")).join(""), '\n   <g transform="translate(').concat(X(0), ' 80)"><circle r="').concat(8 + I1 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I1 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₁ = ').concat(n(I1), ' cd</text></g><g transform="translate(').concat(X(D), ' 80)"><circle r="').concat(8 + I2 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I2 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₂ = ').concat(n(I2), ' cd</text></g>\n   <g transform="translate(').concat(X(x), ' 80)"><rect x="-4" y="-34" width="8" height="74" fill="#f8fafc" stroke="#334155"/><circle r="10" fill="').concat(eq ? "#f8fafc" : E12 > E2 ? "#cbd5e1" : "#64748b", '" stroke="').concat(eq ? "#16a34a" : "#334155", '" stroke-width="').concat(eq ? 3 : 1, '"/></g></svg>\n  ').concat(sl("px", "موضع الفوتوميتر من المصباح الأول r₁ (m)", 0.1, D - 0.1, 0.01, x, "m", 2)).concat(sl("i1", "I₁ (cd)", 4, 200, 4, I1, "cd", 0)).concat(sl("i2", "I₂ (cd)", 4, 200, 4, I2, "cd", 0), '\n  <div class="ph-cards"><div class="panel"><small>E₁ = I₁/r₁²</small><b class="ltr">').concat(pf(E12, 1), ' Lux</b></div><div class="panel"><small>E₂ = I₂/r₂²</small><b class="ltr">').concat(pf(E2, 1), ' Lux</b></div><div class="panel"><small>الحالة</small><b>').concat(eq ? "✓ اختفت البقعة" : "البقعة ظاهرة", "</b></div></div>").concat(eq ? fbx(true, "تساوت الاستضاءة عند r₁ = ".concat(pf(x, 2), " m و r₂ = ").concat(pf(D - x, 2), " m.")) : "", "</div>"));
         $("#px", b).oninput = (e) => {
           x = +e.target.value;
           const nowEq = Math.abs(I1 / (x * x) - I2 / (D - x) ** 2) / Math.max(I1 / (x * x), I2 / (D - x) ** 2) < 0.04;
@@ -10762,7 +10902,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     return '<svg class="circ" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#e6c65c" stroke-width="1.5">'.concat([0, 1, 2, 3, 4, 5, 6].map((i) => '<path d="M'.concat(-20 + i * 60, " 300 V").concat(200 - i * 12, " h").concat(40 + i * 6, " V").concat(80 + i * 10, ' h60" stroke-dasharray="400" stroke-dashoffset="400" style="animation:dash ').concat(3 + i * 0.4, "s ").concat(i * 0.3, 's ease forwards"/>')).join(""), '</g><g fill="#e6c65c">').concat([0, 1, 2, 3, 4, 5, 6].map((i) => '<circle cx="'.concat(80 + i * 60 + i * 6, '" cy="').concat(80 + i * 10, '" r="3"/>')).join(""), "</g></svg>");
   }
   function heroDevices() {
-    const it = SUBJ === "arb" ? [["book", "#5b6b1f", 20, 30, 0], ["balance", "#1f3a6e", 150, 10, 0.6], ["lamp", "#7b1e3a", 260, 40, 1.2], ["quill", "#8a6410", 80, 130, 0.3], ["pen", "#0f6f73", 210, 135, 0.9], ["scroll", "#3d4763", 320, 120, 1.5]] : SUBJ === "soc" ? [["globe", "#1e3a8a", 20, 30, 0], ["map", "#00A6A6", 150, 10, 0.6], ["clock", "#c9a227", 260, 40, 1.2], ["book", "#2563eb", 80, 130, 0.3], ["home", "#C62828", 210, 135, 0.9], ["star", "#334155", 320, 120, 1.5]] : SUBJ === "isl" ? [["book", "#1e3a8a", 20, 30, 0], ["star", "#c9a227", 150, 10, 0.6], ["heart", "#0e7490", 260, 40, 1.2], ["sun", "#2563eb", 80, 130, 0.3], ["users", "#1d4ed8", 210, 135, 0.9], ["moon", "#334155", 320, 120, 1.5]] : SUBJ === "math" ? [["calc", "#0891b2", 20, 30, 0], ["ruler", "#ea580c", 150, 10, 0.6], ["shapes", "#7c3aed", 260, 40, 1.2], ["chart", "#059669", 80, 130, 0.3], ["variable", "#db2777", 210, 135, 0.9], ["dice", "#ca8a04", 320, 120, 1.5]] : SUBJ === "phys" ? [["lens", "#0891b2", 20, 30, 0], ["bolt", "#ea580c", 150, 10, 0.6], ["thermo", "#dc2626", 260, 40, 1.2], ["gauge", "#7c3aed", 80, 130, 0.3], ["spring", "#16a34a", 210, 135, 0.9], ["prism", "#db2777", 320, 120, 1.5]] : SUBJ === "chem" ? [["atom", "#059669", 20, 30, 0], ["flask", "#ea580c", 150, 10, 0.6], ["ptable", "#16a34a", 260, 40, 1.2], ["beaker", "#7c3aed", 80, 130, 0.3], ["scale", "#2563eb", 210, 135, 0.9], ["burner", "#db2777", 320, 120, 1.5]] : SUBJ === "bio" ? [["microscope", "#059669", 20, 30, 0], ["cell", "#ea580c", 150, 10, 0.6], ["dna", "#16a34a", 260, 40, 1.2], ["leaf", "#7c3aed", 80, 130, 0.3], ["firstaid", "#2563eb", 210, 135, 0.9], ["flask", "#db2777", 320, 120, 1.5]] : [["cpu", "#059669", 20, 30, 0], ["slides", "#ea580c", 150, 10, 0.6], ["loop", "#16a34a", 260, 40, 1.2], ["globe", "#7c3aed", 80, 130, 0.3], ["shield", "#2563eb", 210, 135, 0.9], ["code", "#db2777", 320, 120, 1.5]];
+    const it = SUBJ === "eng" ? [["book", "#00808A", 20, 30, 0], ["globe", "#1F3A93", 150, 10, 0.6], ["sound", "#C62828", 260, 40, 1.2], ["users", "#B45309", 80, 130, 0.3], ["pen", "#6D28D9", 210, 135, 0.9], ["star", "#15803D", 320, 120, 1.5]] : SUBJ === "arb" ? [["book", "#5b6b1f", 20, 30, 0], ["balance", "#1f3a6e", 150, 10, 0.6], ["lamp", "#7b1e3a", 260, 40, 1.2], ["quill", "#8a6410", 80, 130, 0.3], ["pen", "#0f6f73", 210, 135, 0.9], ["scroll", "#3d4763", 320, 120, 1.5]] : SUBJ === "soc" ? [["globe", "#1e3a8a", 20, 30, 0], ["map", "#00A6A6", 150, 10, 0.6], ["clock", "#c9a227", 260, 40, 1.2], ["book", "#2563eb", 80, 130, 0.3], ["home", "#C62828", 210, 135, 0.9], ["star", "#334155", 320, 120, 1.5]] : SUBJ === "isl" ? [["book", "#1e3a8a", 20, 30, 0], ["star", "#c9a227", 150, 10, 0.6], ["heart", "#0e7490", 260, 40, 1.2], ["sun", "#2563eb", 80, 130, 0.3], ["users", "#1d4ed8", 210, 135, 0.9], ["moon", "#334155", 320, 120, 1.5]] : SUBJ === "math" ? [["calc", "#0891b2", 20, 30, 0], ["ruler", "#ea580c", 150, 10, 0.6], ["shapes", "#7c3aed", 260, 40, 1.2], ["chart", "#059669", 80, 130, 0.3], ["variable", "#db2777", 210, 135, 0.9], ["dice", "#ca8a04", 320, 120, 1.5]] : SUBJ === "phys" ? [["lens", "#0891b2", 20, 30, 0], ["bolt", "#ea580c", 150, 10, 0.6], ["thermo", "#dc2626", 260, 40, 1.2], ["gauge", "#7c3aed", 80, 130, 0.3], ["spring", "#16a34a", 210, 135, 0.9], ["prism", "#db2777", 320, 120, 1.5]] : SUBJ === "chem" ? [["atom", "#059669", 20, 30, 0], ["flask", "#ea580c", 150, 10, 0.6], ["ptable", "#16a34a", 260, 40, 1.2], ["beaker", "#7c3aed", 80, 130, 0.3], ["scale", "#2563eb", 210, 135, 0.9], ["burner", "#db2777", 320, 120, 1.5]] : SUBJ === "bio" ? [["microscope", "#059669", 20, 30, 0], ["cell", "#ea580c", 150, 10, 0.6], ["dna", "#16a34a", 260, 40, 1.2], ["leaf", "#7c3aed", 80, 130, 0.3], ["firstaid", "#2563eb", 210, 135, 0.9], ["flask", "#db2777", 320, 120, 1.5]] : [["cpu", "#059669", 20, 30, 0], ["slides", "#ea580c", 150, 10, 0.6], ["loop", "#16a34a", 260, 40, 1.2], ["globe", "#7c3aed", 80, 130, 0.3], ["shield", "#2563eb", 210, 135, 0.9], ["code", "#db2777", 320, 120, 1.5]];
     return '<svg viewBox="0 0 380 230">'.concat(it.map(([ic, c, x, y, d]) => '<g style="animation:float '.concat(3.2 + d, "s ").concat(d, 's ease-in-out infinite;transform-box:fill-box"><rect x="').concat(x, '" y="').concat(y, '" width="66" height="66" rx="18" fill="').concat(c, '" opacity=".95"/><rect x="').concat(x, '" y="').concat(y, '" width="66" height="66" rx="18" fill="url(#hg)"/><g transform="translate(').concat(x + 17, " ").concat(y + 17, ') scale(1.35)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">').concat(IC[ic], "</g></g>")).join(""), '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   }
   PAGES.dash = () => {
@@ -10776,7 +10916,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
   };
   const unitCard = (u) => {
     const ls = LESSONS.filter((L) => L.u === u), pg = unitProg(u);
-    return '<a class="card ucard u'.concat(u.n, '" href="#/unit/').concat(u.n, '"><span class="num">').concat(UN(u), '</span><div class="ic lg">').concat(ui(u.ic || "book", 28), '</div><div class="eb" style="margin-top:12px">').concat(UL(u), "</div><h3>").concat(esc(u.t), '</h3><div class="en">').concat(esc(u.e), '</div><div class="row"><div class="bar" style="flex:1"><i style="width:').concat(pg, '%"></i></div><b style="font-size:13px">').concat(n(pg), '٪</b></div><div class="row" style="margin-top:6px">').concat(ONEU ? "" : '<span class="pill c">'.concat(n(u.chapters.length), " فصل</span>"), '<span class="pill c">').concat(n(ls.length), " دروس</span></div></a>");
+    return '<a class="card ucard u'.concat(u.n, '" href="#/unit/').concat(u.n, '"><span class="num">').concat(UN(u), '</span><div class="ic lg">').concat(ui(u.ic || "book", 28), '</div><div class="eb" style="margin-top:12px">').concat(UL(u), "</div><h3>").concat(esc(u.t), '</h3><div class="en">').concat(esc(u.e), '</div><div class="row"><div class="bar" style="flex:1"><i style="width:').concat(pg, '%"></i></div><b style="font-size:13px">').concat(n(pg), '٪</b></div><div class="row" style="margin-top:6px">').concat(ONEU ? "" : '<span class="pill c">'.concat(n(u.chapters.length), " فصل</span>"), '<span class="pill c">').concat(n(ls.length), " ").concat(ls.length > 10 ? "درسًا" : "دروس", "</span></div></a>");
   };
   function dailyCard() {
     const q = dailyQ();
@@ -11137,7 +11277,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
         case "html":
           return h + "<ul>".concat(s.parts.map((x) => '<li><b class="ltr">'.concat(esc(x.tag), "</b> ").concat(esc(x.t), ": ").concat(md(x.d), "</li>")).join(""), "</ul>");
         default:
-          return "";
+          return typeof e1Sh === "function" && E1 ? e1Sh(s, h) : "";
       }
     };
     $("#view").innerHTML = '<div class="noprint row" style="margin-bottom:14px">'.concat(back("lesson/" + L.id, "رجوع إلى الدرس"), '<span class="sp"></span><button class="btn" onclick="print()">').concat(ui("print", 18), ' طباعة / حفظ PDF</button></div>\n  <article class="sheet"><div class="hd"><span>منصة ').concat(esc(C.title), " – ").concat(esc(C.grade), "</span><span>").concat(esc(p.name || ""), "</span></div><h1>ورقة مراجعة: ").concat(esc(l.t), "</h1><p><b>الفكرة الرئيسة:</b> ").concat(md(l.idea || ""), "</p>\n  ").concat((l.vocab || []).length ? "<p><b>المفردات:</b> ".concat(l.vocab.map(([a, e]) => "".concat(esc(a), ' <span class="ltr">(').concat(esc(e), ")</span>")).join(" — "), "</p>") : "", "\n  ").concat(l.slides.filter((s) => s.s !== "lab").map((s) => typeof a4Sh === "function" ? a4Sh(s, blk) : blk(s)).join(""), "\n  ").concat((l.check || []).length ? '<h3 style="border-top:2px solid #1e3a8a;padding-top:10px;margin-top:18px">أختبر معلوماتي</h3><ol>'.concat(l.check.map((c) => "<li><b>".concat(esc(c.q), "</b><br>").concat(md(c.a), "</li>")).join(""), "</ol>") : "", '\n  <p style="margin-top:20px;font-size:12px;color:#777;text-align:center">').concat(esc(C.role || "إعداد"), ": ").concat(esc(C.author), "</p></article>");
@@ -12048,7 +12188,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     math: [[/كسر|كسور/, "🍕"], [/النسبة|نسبة|تناسب|مئوي/, "💯"], [/الأس|أسس|قوى|جذر/, "🔢"], [/معادل|متباين|مجهول/, "⚖️"], [/مثلث|زاوي|هندس|مستقيم|مضلع/, "📐"], [/دائرة|محيط/, "⭕"], [/مساحة|حجم|مجسم|مكعب/, "🧊"], [/إحصاء|تمثيل|مدرج|قطاع/, "📊"], [/احتمال|تجربة/, "🎲"], [/مجموعة|مجموعات/, "🧺"], [/إحداث|مستوي|دالة|دوال/, "📈"], [/عدد|أعداد|صحيح|نسبي/, "🔢"]],
     gen: [[/حضارة|العصر|القديم/, "🏛️"], [/حرب|معركة|جيش|ثورة/, "⚔️"], [/الدولة |دولة |خليفة|خلافة|سلطان|الملك /, "👑"], [/خريطة|جغراف|نهر/, "🗺️"], [/الكتاب|قراءة|القراءة|الأدب|الشعر/, "📖"], [/إسلام|نبي|قرآن/, "🕌"], [/اكتشاف|تلسكوب/, "🔭"], [/زمن|الوقت|الساعة/, "⏰"]]
   };
-  const IGS = { comp: ["💻", "🖱️", "🌐", "💾", "🧑‍💻", "📁"], bio: ["🔬", "🧬", "🌿", "🦠", "🫀", "🐾"], chem: ["⚗️", "🧪", "⚛️", "💧", "🔥", "🧫"], phys: ["🚀", "⚡", "💡", "🧲", "🔭", "⚙️"], math: ["📐", "🔢", "📊", "➗", "🧮", "📏"] };
+  const IGS = { comp: ["💻", "🖱️", "🌐", "💾", "🧑‍💻", "📁"], bio: ["🔬", "🧬", "🌿", "🦠", "🫀", "🐾"], chem: ["⚗️", "🧪", "⚛️", "💧", "🔥", "🧫"], phys: ["🚀", "⚡", "💡", "🧲", "🔭", "⚙️"], eng: ["🔤", "📖", "🗣️", "✏️", "🌍", "💬"], math: ["📐", "🔢", "📊", "➗", "🧮", "📏"] };
   const igAll = (t) => {
     t = igTxt(t);
     const o = IGE[SUBJ] ? [SUBJ, "gen"] : Object.keys(IGE), r = [];
@@ -13016,7 +13156,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       round();
     }
   }
-  const GUARD = () => SUBJ === "soc" ? { t: "حارس الآثار", base: "home", foe: "alert", d: gv("لصوص الآثار يقتربون من المتحف! أجب بصحة لتحمي كنوز الحضارة.", "لصوص الآثار يقتربون من المتحف! أجيبي بصحة لتحمي كنوز الحضارة.") } : SUBJ === "arb" ? { t: "حارس الضاد", base: "quill", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "isl" ? { t: "حارس القيم", base: "book", foe: "alert", d: gv("أخطاء تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "bio" ? { t: "حارس الخلية", base: "cell", foe: "virus", d: gv("الفيروسات تهاجم الخلية! أجب بسرعة وصحة لتطلق الأجسام المضادة وتحميها.", "الفيروسات تهاجم الخلية! أجيبي بسرعة وصحة لتطلقي الأجسام المضادة وتحميها.") } : SUBJ === "math" ? { t: "حارس الأعداد", base: "calc", foe: "bug", d: gv("أخطاء حسابية تهاجم آلتك الحاسبة! أجب بصحة لتصحّحها قبل أن تصل.", "أخطاء حسابية تهاجم آلتك الحاسبة! أجيبي بصحة لتصحّحيها قبل أن تصل.") } : SUBJ === "chem" ? { t: "حارس المختبر", base: "flask", foe: "alert", d: gv("ملوِّثات تقترب من دورقك! أجب بصحة لتعادلها قبل أن تصل.", "ملوِّثات تقترب من دورقك! أجيبي بصحة لتعادليها قبل أن تصل.") } : SUBJ === "phys" ? { t: "حارس الطاقة", base: "atom", foe: "bolt", d: gv("شحنات شاردة تقترب من مفاعلك! أجب بصحة لتعترضها.", "شحنات شاردة تقترب من مفاعلك! أجيبي بصحة لتعترضيها.") } : { t: "حارس الحاسوب", base: "monitor", foe: "bug", d: gv("الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.", "الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.") };
+  const GUARD = () => SUBJ === "eng" ? { t: "حارس الكلمات", base: "book", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "soc" ? { t: "حارس الآثار", base: "home", foe: "alert", d: gv("لصوص الآثار يقتربون من المتحف! أجب بصحة لتحمي كنوز الحضارة.", "لصوص الآثار يقتربون من المتحف! أجيبي بصحة لتحمي كنوز الحضارة.") } : SUBJ === "arb" ? { t: "حارس الضاد", base: "quill", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "isl" ? { t: "حارس القيم", base: "book", foe: "alert", d: gv("أخطاء تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "bio" ? { t: "حارس الخلية", base: "cell", foe: "virus", d: gv("الفيروسات تهاجم الخلية! أجب بسرعة وصحة لتطلق الأجسام المضادة وتحميها.", "الفيروسات تهاجم الخلية! أجيبي بسرعة وصحة لتطلقي الأجسام المضادة وتحميها.") } : SUBJ === "math" ? { t: "حارس الأعداد", base: "calc", foe: "bug", d: gv("أخطاء حسابية تهاجم آلتك الحاسبة! أجب بصحة لتصحّحها قبل أن تصل.", "أخطاء حسابية تهاجم آلتك الحاسبة! أجيبي بصحة لتصحّحيها قبل أن تصل.") } : SUBJ === "chem" ? { t: "حارس المختبر", base: "flask", foe: "alert", d: gv("ملوِّثات تقترب من دورقك! أجب بصحة لتعادلها قبل أن تصل.", "ملوِّثات تقترب من دورقك! أجيبي بصحة لتعادليها قبل أن تصل.") } : SUBJ === "phys" ? { t: "حارس الطاقة", base: "atom", foe: "bolt", d: gv("شحنات شاردة تقترب من مفاعلك! أجب بصحة لتعترضها.", "شحنات شاردة تقترب من مفاعلك! أجيبي بصحة لتعترضيها.") } : { t: "حارس الحاسوب", base: "monitor", foe: "bug", d: gv("الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.", "الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.") };
   function guardGame(B, _, key, ch) {
     const pool = gPool(ch);
     const G = GUARD();
@@ -13503,28 +13643,216 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     LSQ = LSQ || new Set(QB().map((x) => String(x.ls || "").replace("-", "-1-")));
     return LSQ.has(L.id);
   };
-  const cusLs = (c) => c && c.ls && c.pg ? LESSONS.find((L) => L.id === c.ls) : null;
-  const lsTpl = (pg) => {
-    if (!ONEU || !pg || !C.lsT) return null;
-    const L = LESSONS.filter((z) => {
+  const lsTpl = (pg, lss) => {
+    if (!ONEU || !(pg || lss) || !C.lsT) return null;
+    const L = lss ? LESSONS.filter((z) => lss.includes(z.id)) : LESSONS.filter((z) => {
       const r = lsPg(z);
       return r && r[0] <= pg[1] && r[1] >= pg[0];
     });
     const b = [...new Set(L.map((z) => z.l.br))];
-    return b.length === 1 ? C.lsT[b[0]] : null;
+    if (b.length === 1) return C.lsT[b[0]];
+    if (!lss) return null;
+    const T = b.map((x) => C.lsT[x]).filter(Boolean);
+    if (T.length !== b.length) return null;
+    const o = [];
+    for (let i = 0; o.length < Math.max(4, T.length) && i < 6; i++) T.forEach((t) => {
+      if (t[i] && o.length < Math.max(4, T.length)) o.push(t[i]);
+    });
+    return o;
+  };
+  const cusLss = (c) => {
+    if (!c) return null;
+    let a = Array.isArray(c.lss) ? c.lss : c.ls ? [c.ls] : [];
+    const L = LESSONS.filter((z) => a.includes(z.id));
+    if (!L.length) return null;
+    const h = L[0].ch;
+    return L.filter((z) => z.ch === h).map((z) => z.id);
+  };
+  let QLS = null;
+  function qLes(x) {
+    if (/^\d+-\d+-\d+$/.test(x.ls || "")) return x.ls;
+    if (ONEU && /^\d+-\d+$/.test(x.ls || "")) return String(x.ls).replace("-", "-1-");
+    if (!QLS) {
+      QLS = {};
+      const per = CHS.map((ch) => LESSONS.filter((L) => L.ch === ch)), tk = per.map((P2) => P2.map((L) => new Set(exToks(JSON.stringify([L.l.t, L.l.idea, L.l.vocab, L.l.slides, L.l.check]).replace(/[{}"\[\]:,]/g, " ")))));
+      const df = tk.map((ls) => {
+        const m = {};
+        ls.forEach((S2) => S2.forEach((t) => m[t] = (m[t] || 0) + 1));
+        return m;
+      }), nq = (s) => norm(tidy(String(s || ""))).replace(/[^\u0621-\u064Aa-z0-9]/g, "");
+      const own = {};
+      CHS.forEach((ch) => (ch.c.bank || []).forEach((q) => {
+        if (q.ls) own[ch.id + "|" + nq(q.q)] = q.ls;
+      }));
+      QB().forEach((q) => {
+        const ci = q.c - 1, P2 = per[ci];
+        if (!P2 || !P2.length) return;
+        const o = own[CHS[ci].id + "|" + nq(q.q)];
+        if (o && P2[o - 1]) {
+          QLS[q.id] = P2[o - 1].id;
+          return;
+        }
+        let ix = P2.map((_, i) => i);
+        if (q.pg && typeof lsPg === "function") {
+          const f = ix.filter((i) => {
+            const r = lsPg(P2[i]);
+            return r && r[0] <= q.pg && r[1] >= q.pg;
+          });
+          if (f.length) ix = f;
+        }
+        let best = ix[0], bs = -1;
+        if (ix.length > 1) {
+          const T = new Set(exToks([q.q, q.a, (q.o || []).join(" ")].join(" ")));
+          ix.forEach((i) => {
+            let sc = 0;
+            T.forEach((t) => {
+              if (tk[ci][i].has(t)) sc += 1 / (df[ci][t] || 1);
+            });
+            if (sc > bs) {
+              bs = sc;
+              best = i;
+            }
+          });
+        }
+        QLS[q.id] = P2[best].id;
+      });
+    }
+    return QLS[x.id] || "";
+  }
+  const cusLsT = (a) => {
+    const L = LESSONS.filter((z) => a.includes(z.id)), h = L[0].ch, all = LESSONS.filter((z) => z.ch === h);
+    return (L.length === 1 ? "الدرس «".concat(L[0].l.t, "»") : L.length === all.length ? "جميع دروس" : "الدروس: " + L.map((z) => "«".concat(z.l.t, "»")).join("، ")) + (L.length === all.length && L.length > 1 ? " " : " – ") + (ONEU ? UL(h.u) : "الفصل " + ORDM[h.c.no || CHS.indexOf(h) + 1]);
   };
   const exCus = () => {
     const c = LS.get("excus", null);
     if (!c) return null;
-    const pg = pgOK(c.pg) ? c.pg : null;
-    if (pg && cusLs(c)) pg.ls = c.ls;
-    const ch = pg ? pgChs(pg) : c.ch || [];
+    const lss = cusLss(c), pg = !lss && pgOK(c.pg) ? c.pg : null;
+    const ch = lss ? [CHS.indexOf(LESSONS.find((z) => z.id === lss[0]).ch) + 1] : pg ? pgChs(pg) : c.ch || [];
     if (!ch.length) return null;
     const big = c.kind !== "mon";
-    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || kBase(big ? "big" : "mon"), ch: ch.slice().sort((a, b) => a - b), pg, scope: pg ? (cusLs(c) ? "الدرس «".concat(cusLs(c).l.t, "» – ") : "") + "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg) || exTpl(big ? "big" : "mon"), cus: 1 };
+    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || kBase(big ? "big" : "mon"), ch: ch.slice().sort((a, b) => a - b), pg, lss, scope: lss ? cusLsT(lss) : pg ? "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg, lss) || exTpl(big ? "big" : "mon"), cus: 1 };
+  };
+  const MCAP = { mc: 4, tf: 4, fill: 4, short: 5, def: 6, why: 6, form: 4, bal: 5, mean: 3 }, mCap = (k) => MCAP[k] || 10;
+  const CMAT = {};
+  function cusMat(e) {
+    const over = (F) => e.eq || F.qs.some((q) => q.some((p) => p.m > mCap(p.k) && !e.qs.some((z) => z.some((o) => o.k === p.k && o.m >= p.m && p.items.length >= o.of))));
+    if (!over(genForm(e, 1))) return e;
+    const ck = [e.kind, e.min, e.fk || "", e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
+    if (CMAT[ck]) return CMAT[ck];
+    const PR = {};
+    e.qs.concat(exTpl("big")).flat().forEach((p) => {
+      if (!p.ks && !p.L && !p.lsq) PR[p.k + "|" + (p.tg || "")] = PR[p.k + "|" + (p.tg || "")] || p;
+    });
+    const cnt = {};
+    QE(e).forEach((x) => {
+      const k = x.k + "|" + (x.tg || "");
+      if ((e.eq ? PR[k] && x.k !== "wr" : PR[k] || !x.tg) && exPoolOK(e, x, x.k, { k: x.k, tg: x.tg })) {
+        (cnt[k] = cnt[k] || /* @__PURE__ */ new Set()).add(x.dg || x.id);
+      }
+    });
+    if (e.eq) Object.keys(cnt).forEach((k) => {
+      const A = [...cnt[k]], v = A.filter((g) => /^v:/.test(g)).length;
+      const z = Math.floor((A.length - v + v * (k === "mc|" ? 0.4 : 0.42)) * (e.sh || 1));
+      if (z < A.length) cnt[k] = { size: z };
+      if (!z) delete cnt[k];
+    });
+    const K = Object.keys(cnt).map((k) => ({ k, n: cnt[k].size, p: PR[k] || { k: k.split("|")[0] } })).sort((a, b) => b.n - a.n);
+    if (!K.length) return e;
+    const T0 = exTotal(e), cap = K.reduce((a, x) => a + x.n * mCap(x.p.k), 0), need0 = e.qs.reduce((a, q) => a + q.reduce((b, p) => b + p.need, 0), 0) / e.qs.length * (e.choose || e.qs.length);
+    const Ts = [T0, ...(e.eq ? [4, 3, 2, 1].map((z) => z * e.eq) : [60, 50, 40, 30, 25, 20, 15, 10, 5]).filter((t) => t < T0 && t <= cap)];
+    for (const T of Ts) {
+      if (T > cap) continue;
+      for (const c of [5, 4, 3, 2, 1]) {
+        if (T % c || c > e.qs.length || e.eq && T / c !== e.eq) continue;
+        const M = T / c, left = {};
+        K.forEach((x) => left[x.k] = x.n);
+        const Q = [];
+        for (let i = 0; i < c; i++) {
+          const A = K.filter((x) => left[x.k] > 0).sort((a, b) => left[b.k] - left[a.k]);
+          let best = null;
+          const w = Math.max(2, need0 / c);
+          const nOf = (x) => {
+            const o = [];
+            const top = Math.min(left[x.k], 7);
+            for (let z = 1; z <= Math.min(6, top); z++) o.push(z);
+            return o;
+          };
+          for (let a = 0; a < A.length; a++) {
+            for (const z of nOf(A[a])) {
+              if (M % z === 0 && M / z <= mCap(A[a].p.k)) {
+                const cost = Math.abs(z - w) + 1.5 + (A.length > 1 ? 1 : 0);
+                if (!best || cost < best.cost) best = { cost, q: [[A[a], z, M / z]] };
+              }
+              for (let b = a + 1; b < A.length; b++) for (const y of nOf(A[b])) for (let m = 1; m <= mCap(A[a].p.k) && m * z < M; m++) {
+                const r = M - m * z;
+                if (r % y === 0 && r / y <= mCap(A[b].p.k)) {
+                  const cost = Math.abs(z + y - w) + 0.15 * Math.abs(m * z - M / 2) + (z < 2) + (y < 2);
+                  if (!best || cost < best.cost) best = { cost, q: [[A[a], z, m], [A[b], y, r / y]] };
+                }
+              }
+            }
+          }
+          if (!best) break;
+          best.q.forEach(([x, z]) => left[x.k] -= Math.min(left[x.k], z + 1));
+          Q.push(best.q.map(([x, z, m]) => __spreadProps(__spreadValues({}, x.p), { alt: void 0, need: z, of: z + 1, m })));
+        }
+        if (Q.length !== c) continue;
+        const f = (x) => __spreadProps(__spreadValues({}, e), { qs: x, choose: 0, note: "أجب عن جميع الأسئلة.", fk: "m" + T + "-" + c });
+        let ok = f(Q);
+        const pr = e.pre || [], G = (e.eq ? [1, 2, 7, 42, 99] : [1, 7, 99]).map((sd) => {
+          if (!pr.length) return genForm(ok, sd);
+          const F = genForm(__spreadProps(__spreadValues({}, ok), { qs: pr.concat(ok.qs), fk: ok.fk + "p" }), sd);
+          return { qs: F.qs.slice(pr.length) };
+        });
+        if (G.some((F) => F.qs.length !== c || F.qs.some((q, i) => q.length !== Q[i].length || q.some((p, j) => p.items.length < Q[i][j].need)))) continue;
+        ok = f(Q.map((q, i) => q.map((p, j) => __spreadProps(__spreadValues({}, p), { of: Math.min(...G.map((F) => F.qs[i][j].items.length)) }))));
+        ok.fk += "z";
+        return CMAT[ck] = ok;
+      }
+    }
+    return CMAT[ck] = e;
+  }
+  const EMAT = {};
+  const cusEng = (e) => {
+    const ok = (x, sd) => {
+      const F = genForm(x, sd);
+      return F.qs.length === x.qs.length && F.qs.every((q, i) => q.length === x.qs[i].length && q.every((p, j) => p.items.length >= p.need && p.m <= mCap(p.k)));
+    };
+    const SD = [1, 2, 3, 7, 42, 99];
+    if (SD.every((s) => ok(e, s))) return e;
+    const ck = [e.kind, e.min, e.fk || "", e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
+    if (EMAT[ck]) return EMAT[ck];
+    let alt = null;
+    const c0 = e.qs.length;
+    for (const kd of e.kind === "mon" ? ["mon", "big"] : ["big"]) for (const rdOn of [1, 0]) for (const sh of [1, 0.75, 0.55, 0.4]) {
+      const rd = exTpl(kd)[0], B = qTot(rd);
+      if (rdOn && !SD.every((s) => ok(__spreadProps(__spreadValues({}, e), { qs: [rd], fk: "rd" + kd }), s))) break;
+      const b = __spreadProps(__spreadValues({}, e), { qs: e.qs.filter((q) => !q.some((p) => p.lsq)).slice(0, c0 - rdOn), fk: (e.fk || "") + "e" + kd + sh + rdOn, eq: B, sh, pre: rdOn ? [rd] : [] }), x = cusMat(b);
+      if (x === b) continue;
+      const r = __spreadProps(__spreadValues({}, x), { qs: (rdOn ? [rd] : []).concat(x.qs), choose: 0, note: void 0, fk: (x.fk || "") + kd + sh + rdOn });
+      if (!SD.every((s) => ok(r, s))) continue;
+      if (r.qs.length > 1) return EMAT[ck] = r;
+      alt = alt || r;
+    }
+    if (!alt) for (const kd of ["mon", "big"]) {
+      const r = __spreadProps(__spreadValues({}, e), { qs: [exTpl(kd)[0]], choose: 0, note: void 0, fk: "only" + kd });
+      if (SD.every((s) => ok(r, s))) {
+        alt = r;
+        break;
+      }
+    }
+    return EMAT[ck] = alt || e;
   };
   const cusFit = (e) => {
-    if (!e || SUBJ === "arb") return e;
+    if (!e || SUBJ === "arb" && !e.lss) return e;
+    if (SUBJ === "eng") {
+      const m = cusEng(e);
+      if (m !== e) return m;
+    }
+    if (SUBJ !== "arb") {
+      const m = cusMat(e);
+      if (m !== e) return m;
+    }
     const Q = genForm(e, 1).qs;
     if (!Q.length || Q.length === e.qs.length && Q.every((q, i) => q.length === e.qs[i].length)) return e;
     const qs = Q.map((q) => q.map((_a) => {
@@ -13590,7 +13918,6 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     return QPG[x.id];
   }
   const qIn = (x, pg) => {
-    if (pg.ls && /^\d+-\d+-\d+$/.test(x.ls || "")) return x.ls === pg.ls;
     const r = qPg(x);
     return !r || r[0] <= pg[1] && r[1] >= pg[0];
   };
@@ -13663,7 +13990,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const f = e.min / base;
     if (FITK) return __spreadProps(__spreadValues({}, e), { fit: f });
     if (f < 1) return exFit1(e, f, 0);
-    const mk = [e.id, e.min, e.kind, e.ch.join(), e.pg ? e.pg.join("-") + (e.pg.ls || "") : ""].join("|");
+    const mk = [e.id, e.min, e.kind, e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
     if (FITM[mk]) return FITM[mk];
     const b = __spreadProps(__spreadValues({}, e), { fit: 1, fk: "b" });
     let F = null;
@@ -13714,13 +14041,13 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
         }
         const pw = q.map((p, j) => ns[j] * (KW_T[p.k] || 2)), W = pw.reduce((a, b) => a + b, 0);
         const mk = (j, left) => {
-          if (j === q.length - 1) return left >= ns[j] && left * 2 % ns[j] === 0 ? [[left]] : [];
+          if (j === q.length - 1) return left >= ns[j] && left % ns[j] === 0 ? [[left]] : [];
           const o = [];
-          for (let v = 1; v < left; v++) if (v >= ns[j] && v * 2 % ns[j] === 0) mk(j + 1, left - v).forEach((t) => o.push([v, ...t]));
+          for (let v = 1; v < left; v++) if (v >= ns[j] && v % ns[j] === 0) mk(j + 1, left - v).forEach((t) => o.push([v, ...t]));
           return o;
         };
         mk(0, M).forEach((ms) => {
-          const cost = Math.abs(W - w) + 0.3 * q.reduce((a, p, j) => a + Math.abs(ns[j] - p.need), 0) + (f < 1 ? 20 : 8) * ms.reduce((a, v, j) => a + Math.abs(v / M - pw[j] / W), 0) + (T === 100 ? 0.8 * ms.filter((v, j) => v % ns[j]).length : 0);
+          const cost = Math.abs(W - w) + 0.3 * q.reduce((a, p, j) => a + Math.abs(ns[j] - p.need), 0) + (f < 1 ? 20 : 8) * ms.reduce((a, v, j) => a + Math.abs(v / M - pw[j] / W), 0) + 3 * ms.reduce((a, v, j) => a + Math.max(0, v / ns[j] - mCap(q[j].k)), 0);
           if (!best || cost < best.cost - 1e-9) best = { cost, ns, ms };
         });
       };
@@ -13872,7 +14199,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       return !!k && (a === k || arHas(v, k) || exStrip(a) === exStrip(k) || k.includes(a) && a.length >= Math.max(3, k.length * 0.6));
     });
   };
-  const r5 = (x) => Math.round(x * 2) / 2;
+  const r5 = (x) => Math.round(x), rP = (x, m) => Math.min(Math.max(m - 1, 0), Math.round(x));
   const SUBD = "₀₁₂₃₄₅₆₇₈₉";
   const fNz = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[₀-₉]/g, (d) => SUBD.indexOf(d)).replace(/[\s·.]/g, "").replace(/[（]/g, "(").replace(/[）]/g, ")");
   const nucF = (f) => !!window.NUCC && NUCC.is(f), orgF = (f) => !!window.ORGC && (/[-=≡]/.test(f) || nucF(f));
@@ -13932,13 +14259,17 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const h = (x) => exHas(v, x) || /^فعل /.test(exNs(x)) && exHas(v, exNs(x).slice(4)), z = Z.filter(h).length;
     if (z === Z.length) {
       const t = K.filter(h).length, need = Math.max(1, Math.ceil(K.length * 0.6));
-      return t >= need ? m : Math.min(m, r5(t / need * m));
+      return t >= need ? m : rP(t / need * m, m);
     }
     const Y = K.filter((x) => !Z.includes(x));
     return Math.min(m, r5(m * (0.7 * z / Z.length + 0.3 * (Y.length ? Y.filter(h).length / Y.length : z / Z.length))));
   }
   function exGrade(it, v, m) {
     const k = it.k;
+    if (SUBJ === "eng") {
+      const g = e1Grade(it, v, m);
+      if (g != null) return g;
+    }
     if (k === "mc") return v === it.a ? m : 0;
     if (k === "tf") {
       const b = v && typeof v === "object" ? v.b : v;
@@ -13949,12 +14280,12 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       const K2 = [...new Set(exToks(it.fix).filter((x) => x.length >= 3))];
       const T = exToks(fx2);
       const hit2 = K2.filter((K1) => T.some((S2) => S2 === K1 || S2.length >= 3 && (S2.includes(K1) || K1.includes(S2)))).length;
-      return hit2 >= Math.max(1, Math.ceil(K2.length * 0.4)) ? m : r5(m * 0.6);
+      return hit2 >= Math.max(1, Math.ceil(K2.length * 0.4)) ? m : m > 1 ? rP(m * 0.6, m) : tidy(fx2) ? 1 : 0;
     }
     if (SUBJ === "arb" && (k === "fill" || k === "short") && String(it.a).includes("،") && (it.q.match(/\.{4,}|…{2,}/g) || []).length > 1) {
       const A = String(it.a).split("،").map((x) => x.trim()).filter(Boolean);
       const h = A.filter((x) => exHas(v, x) || exFill(v, x)).length;
-      return h === A.length ? m : Math.min(m, r5(h / A.length * m));
+      return h === A.length ? m : rP(h / A.length * m, m);
     }
     if (k === "fill" || k === "short") return exFill(v, it.a) ? m : 0;
     if (k === "form") return exForm(v, it.a) ? m : 0;
@@ -13969,9 +14300,9 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     }
     const hit = K.filter((x) => exHas(v, x)).length;
     const need = Math.max(1, Math.ceil(K.length * 0.6));
-    return hit >= need ? m : Math.min(m, r5(hit / need * m));
+    return hit >= need ? m : rP(hit / need * m, m);
   }
-  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? ((x) => orgF(x) ? "⟦" + x + "⟧" : x)(String(it.a).split("|")[0]) : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
+  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? ((x) => orgF(x) ? "⟦" + x + "⟧" : x)(String(it.a).split("|")[0]) : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" || SUBJ === "eng" && it.k !== "wr" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
   const exCls = (e) => "u" + (e.kind === "fin" ? 4 : e.kind === "mid" ? 2 : Math.min(4, Math.ceil(e.ch[0] / 2.3)));
   const qTot = (q) => q.reduce((a, p) => a + p.need * p.m, 0);
   const exTotal = (e) => {
@@ -13990,6 +14321,10 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
   const partTitle = (p) => SUBJ === "arb" ? a4Pt(p, partTitle0(p)) : partTitle0(p);
   const partTitle0 = (p) => {
     if (p.t) return p.t;
+    if (SUBJ === "eng") {
+      const z = e1Pt(p);
+      if (z) return z;
+    }
     const N = "(".concat(NUMW[p.need], ") فقط");
     return p.k === "def" ? "عرّف ".concat(N, " مما يأتي:") : p.k === "why" ? "علّل ".concat(N, " مما يأتي:") : p.k === "fill" ? "املأ الفراغات الآتية بما يناسبها ".concat(N, ":") : p.k === "mc" ? "اختر الإجابة الصحيحة لـ".concat(N, " مما يأتي:") : p.k === "tf" ? "ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة مع تصحيح الخطأ إن وُجد، أجب عن ".concat(N, ":") : p.k === "short" ? "أجب عن ".concat(N, " مما يأتي بإيجاز:") : p.k === "form" && (p.items || []).some((x) => nucF(x.a)) ? p.items.every((x) => nucF(x.a)) ? "اكتب الرمز النووي المطلوب أو المفقود لـ".concat(N, " مما يأتي (عدد الكتلة/العدد الذري ثم الرمز):") : "اكتب الصيغة أو الرمز النووي المطلوب لـ".concat(N, " مما يأتي:") : p.k === "form" ? "اكتب الصيغة الكيميائية لـ".concat(N, " من المركبات الآتية:") : p.k === "bal" ? "زن ".concat(N, " من المعادلات الكيميائية الآتية:") : p.k === "num" ? SUBJ === "math" ? "جد الناتج أو قيمة المجهول لـ".concat(N, " مما يأتي:") : "حُلّ ".concat(N, " من المسائل الآتية (اكتب الناتج عددًا بوحدته المعطاة):") : p.k === "prac" ? "اكتب الخطوات أو الخوارزمية لـ".concat(N, " مما يأتي:") : p.k === "exp" ? "أجب عن ".concat(N, " مما يأتي بشكل وافٍ:") : "أجب عن ".concat(N, " مما يأتي:");
   };
@@ -14018,7 +14353,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
   const FORMS = {};
   function genForm(e, seed, L) {
     L = L || 0;
-    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.pg ? e.pg.join("-") + (e.pg.ls ? "@" + e.pg.ls : "") + ":" : "") + seed + (e.fit ? "t" + e.min + (e.fk || "") : "") + (L ? "~" + MDL[L] : "");
+    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.lss ? "@" + e.lss.join() + ":" : e.pg ? e.pg.join("-") + ":" : "") + seed + (e.fit || e.fk ? "t" + e.min + (e.fk || "") : "") + (L ? "~" + MDL[L] : "");
     if (FORMS[ck]) return FORMS[ck];
     const AV = {};
     for (let j = 0; j < L; j++) genForm(exL(e.e0 || e, j), seed, j).src.forEach((i) => AV[i] = (AV[i] || 0) + 1);
@@ -14032,7 +14367,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const pool = (k, pp) => {
       const pk = k + "|" + (pp && pp.tg || "") + "|" + (pp && pp.ks || "") + "|" + (pp && pp.L || "");
       if (pools[pk]) return pools[pk];
-      const S2 = shuf(QB().filter((x) => exPoolOK(e, x, k, pp)), R);
+      const S2 = shuf(QE(e).filter((x) => exPoolOK(e, x, k, pp)), R);
       const cnt = {};
       const tag = S2.map((x) => {
         cnt[x.c] = (cnt[x.c] || 0) + 1;
@@ -14050,7 +14385,18 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const F = { seed, qs: e.qs.map((q) => {
       if (q.some((p) => p.lsq)) {
         const q0 = q.find((p) => p.lsq);
-        const C0 = [...new Set(QB().filter((x) => exPoolOK(e, x, q0.k, __spreadProps(__spreadValues({}, q0), { L: null }))).map((x) => x.ls).filter(Boolean))];
+        const C0 = [...new Set(QE(e).filter((x) => exPoolOK(e, x, q0.k, __spreadProps(__spreadValues({}, q0), { L: null }))).map((x) => x.ls).filter(Boolean))];
+        if (SUBJ === "eng") {
+          const LP = q.filter((p) => p.lsq).map((p) => {
+            const m = {}, p0 = __spreadProps(__spreadValues({}, p), { L: null });
+            QE(e).forEach((x) => {
+              if (x.k === p.k && exPoolOK(e, x, p.k, p0)) m[x.ls] = (m[x.ls] || 0) + 1;
+            });
+            return [m, p.of];
+          });
+          const Z = C0.filter((l) => LP.every(([m, o]) => (m[l] || 0) >= o));
+          if (Z.length) C0.splice(0, C0.length, ...Z);
+        }
         let C1 = shuf(C0.filter((l) => !usedL.has(l)), R);
         if (!C1.length) C1 = shuf(C0, R);
         const L2 = C1[0];
@@ -14066,17 +14412,19 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       const items = [];
       for (const x of P0) {
         if (items.length >= p.of) break;
-        if (free(x)) {
+        if (free(x) && !(SUBJ === "eng" && p.tg === "cz" && usedL.has(x.ls))) {
           take(x);
           items.push(x);
         }
       }
       if (items.length < p.of && items.length) {
-        const tot = p.need * p.m, need = Math.min(p.need, Math.max(1, items.length - (items.length > 2 ? 1 : 0)));
-        return __spreadProps(__spreadValues({}, p), { of: items.length, need, m: tot / need, items });
+        const tot = p.need * p.m, N = items.length;
+        let need = 0;
+        for (const x of [N > 2 ? N - 1 : N, N > 2 ? N : N - 1, ...Array.from({ length: N }, (_, i) => N - i)]) if (!need && x > 0 && x <= p.need && tot % x === 0) need = x;
+        return __spreadProps(__spreadValues({}, p), { of: N, need: need || 1, m: tot / (need || 1), items });
       }
       return __spreadProps(__spreadValues({}, p), { items });
-    }).filter((p) => p.items.length)).filter((q) => q.length || !e.cus || SUBJ === "arb") };
+    }).filter((p) => p.items.length)).filter((q) => q.length || !e.cus || SUBJ === "arb" && !e.lss) };
     F.ck = ck;
     F.src = F.qs.flat().flatMap((p) => p.items.map((i) => i.id));
     const sw = (LS.get("exsw", {}) || {})[ck];
@@ -14093,13 +14441,25 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     }
     return FORMS[ck] = F;
   }
-  const exPoolOK = (e, x, k, p) => (p && p.ks ? p.ks.includes(x.k) : x.k === k) && (p && p.tg ? x.tg === p.tg : !x.tg) && (!p || !p.L || x.ls === p.L) && e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (!e.pg || qIn(x, e.pg));
+  const exPoolOK = (e, x, k, p) => (p && p.ks ? p.ks.includes(x.k) : x.k === k) && (p && p.tg ? x.tg === p.tg : !x.tg) && (!p || !p.L || x.ls === p.L) && e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (e.lss ? e.lss.includes(qLes(x)) : !e.pg || qIn(x, e.pg)) && oneBl(x) && (SUBJ !== "eng" || x.tg !== "cz" || !e.lss || e.lss.length > 1);
+  const QEM = /* @__PURE__ */ new Map();
+  const QE = (e) => {
+    const k = [e.ch.join(), e.only ? 1 : 0, e.lss ? "l" + e.lss.join() : e.pg ? "p" + e.pg.join() : ""].join("|");
+    let r = QEM.get(k);
+    if (!r) {
+      if (!QEM.size) setTimeout(() => QEM.clear(), 0);
+      r = QB().filter((x) => e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (e.lss ? e.lss.includes(qLes(x)) : !e.pg || qIn(x, e.pg)) && oneBl(x));
+      QEM.set(k, r);
+    }
+    return r;
+  };
+  const oneBl = (x) => x.k !== "fill" || (String(x.q).match(/\.{4,}|…{2,}/g) || []).length < 2;
   function swapPart(e, F, qi, pi, oth4) {
     const P2 = F.qs[qi][pi];
     const used = new Set(F.qs.flat().flatMap((p) => p.items.map((i) => i.id)));
     const oth = F.qs.flat().filter((p) => p !== P2).flatMap((p) => p.items);
     const uG = new Set(oth.map((i) => i.dg).filter(Boolean)), uV = new Set(oth.flatMap((i) => i.vs || []));
-    const pool = shuf(QB().filter((x) => exPoolOK(e, x, P2.k, P2) && !used.has(x.id) && !(x.dg && uG.has(x.dg)) && !(x.vs && x.vs.some((v) => uV.has(v)))), rng(Date.now() % 1e5 + qi * 31 + pi));
+    const pool = shuf(QE(e).filter((x) => exPoolOK(e, x, P2.k, P2) && !used.has(x.id) && !(x.dg && uG.has(x.dg)) && !(x.vs && x.vs.some((v) => uV.has(v)))), rng(Date.now() % 1e5 + qi * 31 + pi));
     if (!pool.length) return false;
     if (oth4) pool.sort((a, b) => oth4.has(a.id) - oth4.has(b.id));
     const it = [];
@@ -14138,6 +14498,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     return { items, pSc, qSc, counted, score };
   }
   const qtx = (it, blank) => {
+    if (SUBJ === "eng" && it.k === "mean") return e1Mn(it);
     if (it.k === "bal") return '<span class="ltr eq">'.concat(esc(balTxt(it)), "</span>").concat(it.q ? ' <small class="muted">(' + esc(it.q) + ")</small>" : "");
     if (it.k === "form") return esc(it.q);
     const t = (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + escq(it.q);
@@ -14190,26 +14551,34 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     if (!(TS().exCustom === false && LOCKED)) cusWire();
   };
   const exComp = (e, F) => {
-    if (!ONEU || e.cus && e.pg && lsTpl(e.pg)) return "";
+    if (!ONEU || e.cus && (e.pg || e.lss) && lsTpl(e.pg, e.lss)) return "";
     const T = e.ch.flatMap((c) => (CHS[c - 1] || { c: {} }).c.topics || []);
     if (!T.length) return "";
     const S2 = shuf(T, rng(F.seed * 31 + 7)).slice(0, 2);
     return '<section class="ep-sec"><h3>س'.concat(n(F.qs.length + 1), '/ <small>(………… درجة)</small></h3><div class="ep-part"><h4>التعبير: ').concat(S2.length > 1 ? "اكتبي في (واحد) فقط من الموضوعين الآتيين" : "اكتبي في الموضوع الآتي", ":</h4><ol>").concat(S2.map((t) => "<li>".concat(escq(t), "</li>")).join(""), "</ol></div></section>");
   };
+  function cusLsBox(c, all) {
+    const sel = cusLss(c) || [], h = sel.length ? LESSONS.find((z) => z.id === sel[0]).ch : null, have = new Set(QB().filter(oneBl).map(qLes));
+    return '<div class="ex-cus-row ex-les"><b>أو دروس من فصل واحد:</b><select class="tin" id="clc" style="max-width:100%"><option value="">— اختر '.concat(CW1.replace(/ واحدًا| واحدة/g, ""), " لتظهر دروسه —</option>").concat(all.map((ch) => {
+      const X = CHS[ch - 1];
+      return X ? '<option value="'.concat(X.id, '" ').concat(X === h ? "selected" : "", ">").concat(esc((ONEU ? UL(X.u) : "الفصل " + ORDM[X.c.no || ch]) + " – " + X.c.t), "</option>") : "";
+    }).join(""), "</select>\n  ").concat(all.map((ch) => {
+      const X = CHS[ch - 1];
+      if (!X) return "";
+      const ls = LESSONS.filter((L) => L.ch === X && have.has(L.id));
+      return '<div class="ex-lsg" data-lg="'.concat(X.id, '" ').concat(X === h ? "" : "hidden", '><div class="ex-chs">').concat(ls.map((L) => {
+        const r = typeof lsPg === "function" && lsPg(L);
+        return '<label class="chip '.concat(sel.includes(L.id) ? "on" : "", '"><input type="checkbox" data-ls value="').concat(L.id, '" ').concat(sel.includes(L.id) ? "checked" : "", " hidden>").concat(n(L.i + 1), ". ").concat(esc(L.l.t)).concat(r ? "<small>ص ".concat(pgR(r), "</small>") : "", "</label>");
+      }).join(""), '</div><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-lsa="1">كل الدروس</button><button type="button" class="btn ghost sm" data-lsa="0">مسح</button></div></div>');
+    }).join(""), '\n  <small class="muted">اختيار درس واحد أو أكثر يجعل الامتحان من هذه الدروس وحدها.</small></div>');
+  }
   function cusBox() {
     const c = LS.get("excus", { ch: [], kind: "mon", min: kBase("mon") });
     const all = exAllCh();
     return '<section class="card pad ex-cus"><div class="row"><div class="ic">'.concat(ui("settings", 22), '</div><div style="flex:1"><h3 style="margin:0">امتحان من اختيارك</h3><small class="muted">حدّد المادة المقررة بنفسك: اختر ').concat(CWS, ' ونوع الامتحان والزمن، فيُولَّد امتحان بالنمط نفسه من بنك الأسئلة.</small></div></div>\n  <div class="ex-cus-row"><b>المادة المقررة:</b><div class="ex-chs">').concat(all.map((ch) => {
       const x = CHS[ch - 1];
       return '<label class="chip '.concat(c.ch.includes(ch) ? "on" : "", '"><input type="checkbox" value="').concat(ch, '" ').concat(c.ch.includes(ch) ? "checked" : "", " hidden>").concat(esc(ONEU && x ? UL(x.u) : ORDM[x && x.c.no || ch]), "<small>").concat(esc(x ? x.c.t : ""), "</small></label>");
-    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>شهري (المعتاد ").concat(minTxt(kBase("mon")), ')</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>فصلي (المعتاد ").concat(minTxt(kBase("big")), ')</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || kBase(c.kind === "mon" ? "mon" : "big"))).concat(XG4 ? '<small class="muted">'.concat(FITK ? "توزيع الدرجات الرسمي ثابت، فيبقى عدد الأسئلة كما هو، وتُختار للزمن الأقصر الفقرات القصيرة." : "يتغيّر عدد الأسئلة والفقرات بحسب الزمن: امتحان ٣٠ دقيقة أقصر وأسهل من امتحان ".concat(minTxt(kBase("mon") > 45 ? 60 : 45)).concat(NOMK ? "" : "، والدرجة الكلية ثابتة", "."), "</small>") : "", "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>").concat(typeof lsPg === "function" ? '<div class="ex-cus-row"><b>أو درس معيّن:</b><select class="tin" id="cls" style="max-width:100%"><option value="">— اختر درساً —</option>'.concat(all.map((ch) => {
-      const X = CHS[ch - 1];
-      const ls = LESSONS.filter((L) => L.ch === X && lsPg(L) && lsQ(L));
-      return ls.length ? '<optgroup label="'.concat(esc((ONEU && X ? UL(X.u) : ORDM[X && X.c.no || ch]) + " – " + (X ? X.c.t : "")), '">').concat(ls.map((L) => {
-        const r = lsPg(L);
-        return '<option value="'.concat(L.id, '" ').concat(c.ls === L.id ? "selected" : "", ">").concat(esc(L.l.t), " (ص ").concat(pgR(r), ")</option>");
-      }).join(""), "</optgroup>") : "";
-    }).join(""), '</select><small class="muted">يملأ صفحات الدرس تلقائياً، فيكون الامتحان من هذا الدرس وحده.</small></div>') : "") : "", '\n  <div class="row" style="flex-wrap:wrap"><button class="btn c" id="cgo">').concat(ui("play", 16), ' ابدأ الامتحان</button><button class="btn ghost" id="cpp">').concat(ui("print", 16), ' ورقة للطباعة</button><span class="muted" id="cinfo"></span></div></section>');
+    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>شهري (المعتاد ").concat(minTxt(kBase("mon")), ')</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>فصلي (المعتاد ").concat(minTxt(kBase("big")), ')</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || kBase(c.kind === "mon" ? "mon" : "big"))).concat(XG4 ? '<small class="muted">'.concat(FITK ? "توزيع الدرجات الرسمي ثابت، فيبقى عدد الأسئلة كما هو، وتُختار للزمن الأقصر الفقرات القصيرة." : "يتغيّر عدد الأسئلة والفقرات بحسب الزمن: امتحان ٣٠ دقيقة أقصر وأسهل من امتحان ".concat(minTxt(kBase("mon") > 45 ? 60 : 45)).concat(NOMK ? "" : "، والدرجة الكلية ثابتة", "."), "</small>") : "", "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>") : "").concat(cusLsBox(c, all), '\n  <div class="row" style="flex-wrap:wrap"><button class="btn c" id="cgo">').concat(ui("play", 16), ' ابدأ الامتحان</button><button class="btn ghost" id="cpp">').concat(ui("print", 16), ' ورقة للطباعة</button><span class="muted" id="cinfo"></span></div></section>');
   }
   const fitTxt = (e) => "".concat(qCnt(e.qs.length)).concat(e.choose ? " يُجاب عن ".concat(n(e.choose)) : "", "، ").concat(n(Math.round(e.qs.reduce((a, q) => a + q.reduce((b, p) => b + p.need, 0), 0) * (e.choose ? e.choose / e.qs.length : 1))), " فقرة مطلوبة في ").concat(minTxt(e.min));
   const fitRec = (e) => {
@@ -14223,30 +14592,22 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const box = $(".ex-cus");
     if (!box) return;
     const st = () => {
-      const ch0 = $$(".ex-chs input:checked", box).map((i) => +i.value);
+      const lss = $$("[data-ls]:checked", box).map((i) => i.value);
+      const ch0 = $$(".ex-chs input:checked:not([data-ls])", box).map((i) => +i.value);
       const kind = ($("input[name=ck]:checked", box) || {}).value || "mon";
       const min = +$("#cmin", box).value || 45;
       const p1 = $("#pg1", box), p2 = $("#pg2", box);
       const po = +(($("#pgp", box) || {}).value || 0);
       let pg = p1 && p2 && +p1.value && +p2.value ? [po + Math.min(+p1.value, +p2.value), po + Math.max(+p1.value, +p2.value)] : null;
-      const sl3 = $("#cls", box);
-      let ls = sl3 && sl3.value || "";
-      if (ls) {
-        const L = LESSONS.find((z) => z.id === ls), r = L && lsPg(L);
-        if (!r || !pg || r[0] !== pg[0] || r[1] !== pg[1]) {
-          ls = "";
-          sl3.value = "";
-        }
-      }
-      LS.set("excus", { ch: ch0, kind, min, pg, ls });
-      if (pg && ls) pg.ls = ls;
-      const ch = pg ? pgChs(pg) : ch0;
+      if (lss.length) pg = null;
+      LS.set("excus", { ch: ch0, kind, min, pg, lss });
+      const ch = lss.length ? [CHS.indexOf(LESSONS.find((z) => z.id === lss[0]).ch) + 1] : pg ? pgChs(pg) : ch0;
       $$(".chip", box).forEach((l) => {
         const i = $("input", l);
         if (i) l.classList.toggle("on", i.checked);
       });
-      const k = QB().filter((x) => ch.includes(x.c) && (!pg || qIn(x, pg))).length;
-      $("#cinfo", box).textContent = ch.length ? "".concat(n(k), " سؤالًا في البنك ضمن المادة المختارة").concat(pg ? " (الصفحات " + pgR(pg) + ")" : "") + (k < 60 ? " — المادة قليلة، فقد تتكرر بعض الأسئلة" : "") : "اختر ".concat(CW1, " في الأقل");
+      const k = QB().filter((x) => ch.includes(x.c) && oneBl(x) && (lss.length ? lss.includes(qLes(x)) : !pg || qIn(x, pg))).length;
+      $("#cinfo", box).textContent = ch.length ? "".concat(n(k), " سؤالًا في البنك ضمن المادة المختارة").concat(lss.length ? " (" + (lss.length === 1 ? "درس واحد" : lss.length === 2 ? "درسان" : n(lss.length) + (lss.length < 11 ? " دروس" : " درسًا")) + ")" : pg ? " (الصفحات " + pgR(pg) + ")" : "") + (k < 60 ? " — المادة قليلة، فقد تتكرر بعض الأسئلة" : "") : "اختر ".concat(CW1, " في الأقل");
       if (XG4 && ch.length && k) {
         const x = exFind("cus"), m = cusRec();
         if (x && x.qs.length) $("#cinfo", box).textContent += " — الامتحان: ".concat(fitTxt(x)) + (m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "");
@@ -14263,10 +14624,37 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       }) ? "هذه الصفحات في الكتاب للفرع الأدبي فقط، فلا أسئلة منها" : "لا أسئلة في هذه الصفحات؛ فهي درس تعبير يُكتب ويقوّمه المدرّس" : "اختر ".concat(CW1, " في الأقل"));
       return true;
     };
+    const lsOff = () => {
+      $$("[data-ls]", box).forEach((i) => i.checked = false);
+      const c = $("#clc", box);
+      if (c) c.value = "";
+      $$(".ex-lsg", box).forEach((g) => g.hidden = true);
+    }, pgOff = () => ["#pg1", "#pg2"].forEach((q) => {
+      const i = $(q, box);
+      if (i) i.value = "";
+    });
     $$("input,#pgp", box).forEach((i) => i.onchange = () => {
       S.click();
+      if (i.hasAttribute("data-ls")) {
+        if (i.checked) pgOff();
+      } else if (/^pg/.test(i.id) ? i.value && i.id !== "pgp" : i.type === "checkbox") lsOff();
       st();
     });
+    {
+      const c = $("#clc", box);
+      if (c) c.onchange = () => {
+        $$("[data-ls]", box).forEach((i) => i.checked = false);
+        $$(".ex-lsg", box).forEach((g) => g.hidden = g.dataset.lg !== c.value);
+        S.click();
+        st();
+      };
+      $$("[data-lsa]", box).forEach((b) => b.onclick = () => {
+        S.click();
+        $$("[data-ls]", b.closest(".ex-lsg")).forEach((i) => i.checked = b.dataset.lsa === "1");
+        if (b.dataset.lsa === "1") pgOff();
+        st();
+      });
+    }
     tpWire(box, "cmin", st);
     if (XG4) $$("input[name=ck]", box).forEach((i) => i.onchange = () => {
       S.click();
@@ -14280,22 +14668,6 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       $("#pg2", box).value = "";
       st();
     };
-    const sl2 = $("#cls", box);
-    if (sl2) sl2.onchange = () => {
-      const L = LESSONS.find((z) => z.id === sl2.value), r = L && lsPg(L);
-      if (r) {
-        if (C.parts) {
-          $("#pgp", box).value = r[0] > 1e3 ? "1000" : "0";
-        }
-        $("#pg1", box).value = C.parts ? r[0] % 1e3 : r[0];
-        $("#pg2", box).value = C.parts ? r[1] % 1e3 : r[1];
-      } else {
-        $("#pg1", box).value = "";
-        $("#pg2", box).value = "";
-      }
-      S.click();
-      st();
-    };
     $$("[data-sel]", box).forEach((b) => b.onclick = () => {
       const v = b.dataset.sel;
       let set = [];
@@ -14304,7 +14676,8 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
         const u = UNITS[+v.slice(1)];
         set = CHS.map((c, i) => c.u === u ? i + 1 : 0).filter(Boolean);
       }
-      $$(".ex-chs input", box).forEach((i) => i.checked = set.includes(+i.value));
+      $$(".ex-chs input:not([data-ls])", box).forEach((i) => i.checked = set.includes(+i.value));
+      lsOff();
       S.click();
       st();
     });
@@ -14324,7 +14697,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     if (!e) return go("exams");
     const att = LS.get("exatt", {}), mx = exAtt(e), used = att[id] || 0;
     const dr = exDraft(e);
-    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(qCnt(e.qs.length)).concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? e.choose === 5 ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : " إن أجبت عن أكثر من المطلوب يُحتسب أفضل ".concat(chW(e.choose), ".") : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "arb" && GEN0 === "f" ? "عرّفي" : "عرّف", " (ثلاثة) فقط»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
+    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(qCnt(e.qs.length)).concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? e.choose === 5 ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : " إن أجبت عن أكثر من المطلوب يُحتسب أفضل ".concat(chW(e.choose), ".") : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "eng" ? "أجب عن (أربعة) فقط" : SUBJ === "arb" && GEN0 === "f" ? "عرّفي (ثلاثة) فقط" : "عرّف (ثلاثة) فقط", "»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(SUBJ === "eng" ? "<li>إجابات أسئلة النصّ والكتابة تُصحَّح تقريبيًا بالكلمات المفتاحية، وتُقبل الاختصارات مثل don't وصيغها الكاملة.</li>" : ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
     const st = $("#st");
     st.onclick = () => {
       if (st.disabled) return;
@@ -14365,10 +14738,11 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
         const vv = v || {};
         return '<div class="ex-bal ltr" dir="ltr">'.concat(it.sp.map((x, i) => "".concat(i === it.r ? '<b class="ar">→</b>' : i ? "<b>+</b>" : "", '<span><input class="tin ex-co" data-k="').concat(k, '" data-i="').concat(i, '" value="').concat(esc(vv[i] == null ? "" : vv[i]), '" inputmode="numeric" maxlength="2" placeholder="1">').concat(subF(x), "</span>")).join(""), "</div>");
       }
+      if (SUBJ === "eng" && ["fill", "mean", "sp", "ord", "dar"].includes(it.k)) return '<input class="tin ex-in" dir="ltr" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(it.k === "mean" ? "first letter: " + esc(it.h || it.a[0]) : "…", '" autocomplete="off" autocapitalize="off" spellcheck="false">');
       if (it.k === "fill" || it.k === "short") return '<input class="tin ex-in" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(it.k === "fill" ? "اكتب الكلمة المناسبة" : "إجابة قصيرة", '" autocomplete="off">');
       return '<textarea class="tin ex-ta" data-k="'.concat(k, '" rows="').concat(["diff", "list", "prac", "exp", "irb", "txt", "hif"].includes(it.k) ? 4 : 2, '" placeholder="اكتب إجابتك هنا…">').concat(esc(v || ""), "</textarea>");
     };
-    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(dgW(qTot(q)), "</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(dgW(p.need * p.m), "</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
+    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(dgW(qTot(q)), "</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(dgW(p.need * p.m), "</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>').concat(SUBJ === "eng" ? e1Box(p, q) : "", '\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
       const k = qi + "-" + pi + "-" + ii;
       return '<li><div class="ex-q">'.concat(mxQ(it, p) || (it.k === "def" ? (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + "<b>" + esc(it.q) + "</b>" : qtx(it))).concat(qImg(it), "</div>").concat(field(it, k), "</li>");
     }).join(""), "</ol></div>")).join(""), "</section>")).join(""), '\n  <div class="row" style="justify-content:center;margin:20px 0"><button class="btn ok lg" id="sub2">').concat(ui("flag", 18), " تسليم الامتحان</button></div></div>");
@@ -14546,6 +14920,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       LS.set("ephT", T);
     };
     const body = (it, p) => {
+      if (SUBJ === "eng" && it.k === "mean") return e1Mn(it) + (K ? '<div class="ep-key">'.concat(esc(exKey(it)), "</div>") : "");
       const mx = mxQ(it, p);
       if (mx) return mx + (K ? '<div class="ep-key">'.concat(escq(it.k === "def" ? it.a : exKey(it)).replace(/\n/g, "<br>"), "</div>") : "");
       if (it.k === "mc") return "".concat(escq(it.q)).concat(qImg(it), '<div class="ep-mc">').concat(it.o.map((o, j) => '<span class="'.concat(K && j === it.a ? "ep-ok" : "", '">').concat(LET[j], ") ").concat(escq(o), "</span>")).join(""), "</div>");
@@ -14734,7 +15109,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       const ids = MS.flatMap((M) => M.F.qs.flat().flatMap((p) => p.items.map((i) => i.id))), rep = ids.length - new Set(ids).size;
       $("#view").innerHTML = '<div class="noprint ep-tools">\n  <div class="row" style="flex-wrap:wrap">'.concat(back("exams", "الامتحانات"), '<span class="sp"></span><span class="pill c">النموذج رقم ').concat(n(seed), '</span><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed()).concat(K ? "/key" : "", '">').concat(ui("refresh", 18), " نموذج آخر</a>").concat(T ? '<a class="btn ghost" href="#/exampaper/'.concat(e.id, "/").concat(seed).concat(K ? "" : "/key", '">').concat(ui(K ? "doc" : "check", 18), " ").concat(K ? "ورقة الأسئلة" : "الأجوبة النموذجية", "</a>") : "", '<button class="btn" id="prb">').concat(ui("print", 18), " طباعة / حفظ PDF</button></div>\n  ").concat(T ? '<div class="card pad ep-set"><div class="ep-grid">\n   <label>نوع الأسئلة <select class="tin" id="hty">'.concat(TYPES.map((t, i) => '<option value="'.concat(i, '" ').concat(i === ty ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>\n   <label ").concat(term() ? "" : "hidden", ' id="rdw">الدور <select class="tin" id="hrd">').concat(["الدور الأول", "الدور الثاني", "الدور الثالث"].map((x) => "<option ".concat(x === rd ? "selected" : "", ">").concat(x, "</option>")).join(""), '</select></label>\n   <label>السنة الدراسية <input class="tin" id="hyr" value="').concat(esc(yr), '"></label>\n   <label>اسم الأستاذ <input class="tin" id="htc" value="').concat(esc(tch), '"></label>\n   <label>الطباعة <select class="tin" id="hly"><option value="auto" ').concat(lay === "auto" ? "selected" : "", '>تلقائي حسب الطول</option><option value="one" ').concat(lay === "one" ? "selected" : "", '>صفحة A4 واحدة</option><option value="two" ').concat(lay === "two" ? "selected" : "", ">صفحتان (وجه وظهر)</option></select></label>").concat(XG4 ? '<label>النماذج <select class="tin" id="hnm">'.concat(["نموذج واحد", "نموذجان: A ، B", "ثلاثة: A ، B ، C", "أربعة: A ، B ، C ، D"].map((t, i) => '<option value="'.concat(i + 1, '" ').concat(nm === i + 1 ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>") : "", '<label class="ep-chk"><input type="checkbox" id="hstm" ').concat(stm ? "checked" : "", '> الوقت المقترح لكل سؤال</label></div>\n   <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><b>الزمن:</b>').concat(timePick("pmin", e.min)).concat(XG4 ? '<small class="muted">'.concat(fitTxt(e)).concat(((m) => m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "")(fitRec(e)), "</small>") : "", "</div>").concat(nm > 1 ? '<div class="ep-rep">'.concat(rep ? "النماذج مختلفة في ترتيب الأسئلة والفروع، وتكررت ".concat(n(rep), " من ").concat(n(ids.length), " فقرة لأن أسئلة هذا النوع في المادة المحددة لا تكفي ").concat(n(nm), " نماذج بلا تكرار.") : "النماذج مختلفة تمامًا: لا تتكرر أي فقرة بين نموذج وآخر.", "</div>") : "", '\n   <div class="row" style="margin-top:6px;gap:10px;flex-wrap:wrap"><small class="muted" id="layi"></small><span class="sp"></span><small class="muted">لتبديل سؤال أو فرع معيّن انقر ').concat(ui("refresh", 13), ' بجانبه.</small><button class="btn ghost sm" id="swr">إعادة النموذج الأصلي</button></div></div>') : "", "</div>\n  ").concat(MS.map(({ L, e: e2, F }) => {
         const EPL = exPlan(e2);
-        return '<article class="sheet exam-paper iq">'.concat(L >= 0 ? '<div class="ep-model m'.concat(MDL[L], '">النموذج <b>').concat(MDL[L], "</b></div>") : "", '\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e2), '</b></span><span class="ep-sd">').concat(L >= 0 ? "الرقم" : "النموذج", " (").concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e2))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e2), "</p>").concat(e2.cus && e2.pg ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e2.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(dgW(qTot(q)), ")"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(dgW(p.need * p.m), ")</small>")).concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", '</h4><ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : "", '">').concat(p.items.map((it) => "<li>".concat(body(mcV(it, L), p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e2, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
+        return '<article class="sheet exam-paper iq">'.concat(L >= 0 ? '<div class="ep-model m'.concat(MDL[L], '">النموذج <b>').concat(MDL[L], "</b></div>") : "", '\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e2), '</b></span><span class="ep-sd">').concat(L >= 0 ? "الرقم" : "النموذج", " (").concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e2))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e2), "</p>").concat(e2.cus && (e2.pg || e2.lss) ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e2.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(dgW(qTot(q)), ")"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(dgW(p.need * p.m), ")</small>")).concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", "</h4>").concat(SUBJ === "eng" ? e1Box(p, q) : "", '<ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : SUBJ === "eng" && (p.tg === "op" || p.k === "sp" || p.k === "mean") ? "e1c2" : "", '">').concat(p.items.map((it) => "<li>".concat(body(mcV(it, L), p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e2, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
       }).join(""));
       $("#prb").onclick = () => {
         fit();
@@ -14861,7 +15236,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
   }
   function bookA(pg, txt) {
     if (!C.book || !pg) return "";
-    return '<a class="bk-a" href="'.concat(encodeURI(C.book), "#page=").concat(pg[0], '" target="_blank" rel="noopener" title="افتح كتاب المنهج على الصفحة ').concat(pg[0], '">').concat(ui("bookp", 15), " ").concat(txt || "الكتاب", " ص ").concat(n(pg[0])).concat(pg[1] && pg[1] !== pg[0] ? "–" + n(pg[1]) : "", "</a>");
+    return '<a class="bk-a" href="'.concat(encodeURI(C.book), "#page=").concat(pg[0], '" target="_blank" rel="noopener" title="افتح كتاب المنهج على الصفحة ').concat(C.parts ? pg[0] % 1e3 : pg[0], '">').concat(ui("bookp", 15), " ").concat(txt || "الكتاب", " ").concat(C.parts ? pg[0] > 1e3 ? "ج٢ " : "ج١ " : "", "ص ").concat(n(C.parts ? pg[0] % 1e3 : pg[0])).concat(pg[1] && pg[1] !== pg[0] ? "–" + n(C.parts ? pg[1] % 1e3 : pg[1]) : "", "</a>");
   }
   const bookChA = (c, t) => bookA(chPg(c), t);
   const stripQ = (s) => String(s || "").replace(/^\s*س\s*\/\s*/, "").trim();
@@ -15577,7 +15952,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     const strArr = (arr, path, t) => '<div class="panel labbox"><b>'.concat(t, "</b>").concat(arr.map((s, i) => '<div class="row" style="flex-wrap:nowrap"><input class="tin" data-p="'.concat(path, ".").concat(i, '" value="').concat(esc(s), '"><button class="mini-b del" data-rm="').concat(path, ".").concat(i, '">').concat(ui("minus", 16), "</button></div>")).join(""), '<button class="lnk" data-push="').concat(path, '">').concat(ui("plus", 14), " إضافة</button></div>");
     const slideEd = (s, i) => {
       const p = "slides." + i;
-      let h = '<div class="edq"><div class="hd"><span class="n">'.concat(n(i + 1), '</span><span class="pill c">').concat({ def: "تعريف", list: "قائمة", steps: "خطوات", compare: "مقارنة", fault: "أعطال", qa: "سؤال وجواب", tip: "تلميح", lab: "مختبر", code: "شفرة", shapes: "أشكال", blocks: "لبنات", html: "هيكل HTML", cia: "مثلث", two: "بطاقتان", devices: "أجهزة", quick: "نشاط سريع", place: "جدول المراتب", text: "نصّ المطالعة", mq: "تحدٍّ (اختيار من متعدد)", map: "خريطة مفاهيم" }[s.s] || s.s, "</span></div>");
+      let h = '<div class="edq"><div class="hd"><span class="n">'.concat(n(i + 1), '</span><span class="pill c">').concat({ def: "تعريف", list: "قائمة", steps: "خطوات", compare: "مقارنة", fault: "أعطال", qa: "سؤال وجواب", tip: "تلميح", lab: "مختبر", code: "شفرة", shapes: "أشكال", blocks: "لبنات", html: "هيكل HTML", cia: "مثلث", two: "بطاقتان", devices: "أجهزة", quick: "نشاط سريع", place: "جدول المراتب", text: "نصّ المطالعة", mq: "تحدٍّ (اختيار من متعدد)", map: "خريطة مفاهيم", evoc: "الكلمات الجديدة", etxt: "نصّ الدرس", ecz: "إسقاطات", egr: "قاعدة", eex: "حلول تمارين" }[s.s] || s.s, "</span></div>");
       ["q", "term", "en", "a", "t", "note", "code", "ex"].forEach((k) => {
         if (typeof s[k] === "string") h += fld(s, k, p + "." + k, k === "a" || k === "code");
       });
@@ -16143,7 +16518,8 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
   }).join(""), '</g>\n<g class="eye"><circle cx="49" cy="').concat(mood === "sad" ? 64 : 61, '" r="7" fill="#fff"/><circle cx="71" cy="').concat(mood === "sad" ? 64 : 61, '" r="7" fill="#fff"/><circle cx="50" cy="').concat(mood === "sad" ? 65 : 62, '" r="3.4" fill="#0f172a"/><circle cx="72" cy="').concat(mood === "sad" ? 65 : 62, '" r="3.4" fill="#0f172a"/></g>\n<circle cx="41" cy="75" r="4" fill="#f9a8d4" opacity=".7"/><circle cx="79" cy="75" r="4" fill="#f9a8d4" opacity=".7"/>\n<path d="').concat(mood === "sad" ? "M52 82q8-5 16 0" : "M51 78q9 8 18 0", '" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<g class="arm"><path d="M96 78q12-2 14-14" stroke="#155e75" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M106 66l8-22 4 2-8 22z" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/><path d="M114 44l3-6 1 7z" fill="#0f172a"/></g>\n<path d="M24 78q-12 2-14 14" stroke="#155e75" stroke-width="5" stroke-linecap="round" fill="none"/>\n<text x="60" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#fef3c7" font-family="sans-serif">π</text>\n<defs><linearGradient id="mtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   const LANTY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="114" rx="28" ry="4" fill="rgba(30,58,138,.2)"/>\n<g class="ant"><path d="M60 3v7" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="4" r="3.4" fill="none" stroke="#c9a227" stroke-width="2.4"/></g>\n<path d="M60 10l-24 16h48z" fill="#1e3a8a" stroke="#c9a227" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="17" r="2.6" fill="#f2c94c"/>\n<rect x="30" y="25" width="60" height="7" rx="3" fill="#c9a227"/>\n<path d="M33 32h54l-3 58H36z" fill="#fff7d6" stroke="#1e3a8a" stroke-width="3.4" stroke-linejoin="round"/><path d="M33 32h54l-3 58H36z" fill="url(#lng)"/>\n<path d="M60 32v58M46 32l-2 58M74 32l2 58" stroke="#1e3a8a" stroke-width="1.2" opacity=".18"/>\n<g class="eye"><ellipse cx="49" cy="').concat(mood === "sad" ? 58 : 55, '" rx="4.6" ry="').concat(mood === "sad" ? 3 : 5.6, '" fill="#13265e"/><circle cx="50.6" cy="53" r="1.6" fill="#fff"/></g>\n<g class="eye"><ellipse cx="71" cy="').concat(mood === "sad" ? 58 : 55, '" rx="4.6" ry="').concat(mood === "sad" ? 3 : 5.6, '" fill="#13265e"/><circle cx="72.6" cy="53" r="1.6" fill="#fff"/></g>\n<circle cx="42" cy="65" r="4" fill="#f9a8d4" opacity=".7"/><circle cx="78" cy="65" r="4" fill="#f9a8d4" opacity=".7"/>\n<path d="').concat(mood === "sad" ? "M53 72q7-5 14 0" : "M52 67q8 8 16 0", '" stroke="#13265e" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<rect x="32" y="89" width="56" height="8" rx="3" fill="#c9a227"/><path d="M40 97h40l-6 9H46z" fill="#1e3a8a"/>\n<g class="arm"><path d="M89 62q12 0 16-12" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M98 46q7-5 14 0v11q-7-5-14 0z" fill="#fff" stroke="#c9a227" stroke-width="1.6"/><path d="M105 46v11" stroke="#c9a227" stroke-width="1.2"/></g>\n<path d="M31 62q-12 2-15 14" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/>\n<defs><radialGradient id="lng" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd54f" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
   const BULBY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="114" rx="26" ry="4" fill="rgba(234,88,12,.2)"/>\n<g class="ant" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M60 2v8M24 14l6 6M96 14l-6 6M12 44h8M100 44h8"/></g>\n<path d="M60 12c-24 0-38 17-38 36 0 14 8 22 14 30 3 4 4 8 4 12h40c0-4 1-8 4-12 6-8 14-16 14-30 0-19-14-36-38-36z" fill="#fde68a" stroke="#d97706" stroke-width="3.4"/>\n<path d="M60 12c-24 0-38 17-38 36 0 14 8 22 14 30 3 4 4 8 4 12h40c0-4 1-8 4-12 6-8 14-16 14-30 0-19-14-36-38-36z" fill="url(#blg)"/>\n<path d="M50 90V74l5-6 5 6 5-6 5 6v16" stroke="#b45309" stroke-width="1.8" fill="none" opacity=".55"/>\n<g class="eye"><ellipse cx="48" cy="').concat(mood === "sad" ? 46 : 43, '" rx="5" ry="').concat(mood === "sad" ? 3 : 6.4, '" fill="#1f2937"/><circle cx="50" cy="40.5" r="1.8" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="').concat(mood === "sad" ? 46 : 43, '" rx="5" ry="').concat(mood === "sad" ? 3 : 6.4, '" fill="#1f2937"/><circle cx="74" cy="40.5" r="1.8" fill="#fff"/></g>\n<circle cx="40" cy="55" r="4" fill="#fb923c" opacity=".55"/><circle cx="80" cy="55" r="4" fill="#fb923c" opacity=".55"/>\n<path d="').concat(mood === "sad" ? "M53 62q7-5 14 0" : "M51 56q9 9 18 0", '" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<rect x="40" y="90" width="40" height="7" rx="2.5" fill="#64748b"/><rect x="42" y="97" width="36" height="6" rx="2.5" fill="#475569"/><path d="M50 103h20l-4 6H54z" fill="#334155"/>\n<g class="arm"><path d="M93 66q12 0 15-12" stroke="#d97706" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M108 40l-6 10h6l-4 10 10-13h-6l4-7z" fill="#f59e0b"/></g>\n<path d="M27 66q-12 2-14 14" stroke="#d97706" stroke-width="5" stroke-linecap="round" fill="none"/>\n<defs><radialGradient id="blg" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fef3c7" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
-  const BITTO = (s = 90, mood = "happy", cls = "") => SUBJ === "soc" ? GLOBY(s, mood, cls) : SUBJ === "isl" ? LANTY(s, mood, cls) : SUBJ === "phys" ? BULBY(s, mood, cls) : SUBJ === "bio" ? CELLY(s, mood, cls) : SUBJ === "chem" ? ATOMY(s, mood, cls) : SUBJ === "math" ? MATHY(s, mood, cls) : '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(59,42,134,.18)"/>\n<g class="ant"><path d="M60 22V8" stroke="#5b3df5" stroke-width="4" stroke-linecap="round"/><path d="M60 3c-4-5-11 0-6 5l6 6 6-6c5-5-2-10-6-5z" fill="#ff4d8d"/></g>\n<rect x="24" y="20" width="72" height="56" rx="24" fill="#7c4dff"/><rect x="24" y="20" width="72" height="56" rx="24" fill="url(#btg)"/>\n<rect x="33" y="31" width="54" height="34" rx="16" fill="#ffffff"/>\n<g class="eye"><ellipse cx="48" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="50" cy="44" r="2" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="74" cy="44" r="2" fill="#fff"/></g>\n').concat(mood === "sad" ? '<path d="M52 60q8-6 16 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M50 56q10 9 20 0" stroke="#2b2350" stroke-width="3" fill="#ff85b3" stroke-linecap="round"/>', '\n<circle cx="38" cy="58" r="4" fill="#ffb3cf"/><circle cx="82" cy="58" r="4" fill="#ffb3cf"/>\n<rect x="38" y="76" width="44" height="28" rx="12" fill="#5b3df5"/><rect x="50" y="83" width="20" height="13" rx="4" fill="#ffd166"/><circle cx="60" cy="89" r="3" fill="#ff4d8d"/>\n<g class="arm"><path d="M84 82q16-4 20-18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="62" r="6" fill="#ffd166"/></g>\n<path d="M36 82q-12 6-14 18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="22" cy="101" r="6" fill="#ffd166"/>\n<defs><linearGradient id="btg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
+  const PARRY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="113" rx="28" ry="4.500" fill="rgba(6,60,64,.2)"/>\n<path d="M78 84q16 10 14 28q-14-4-24-18z" fill="#C62828"/><path d="M82 88q8 8 8 20q-9-4-15-13z" fill="#F2A900"/>\n<g class="ant"><path d="M58 18q-8-14 2-15q0 6 5 8q4-9 11-5q-6 5-6 13z" fill="#F2A900"/></g>\n<path d="M60 14c22 0 32 18 32 42 0 28-12 48-32 48S28 84 28 56c0-24 10-42 32-42z" fill="#00868C"/><path d="M60 58c12 0 19 10 19 22 0 13-8 22-19 22s-19-9-19-22c0-12 7-22 19-22z" fill="#d9f5f2"/>\n<ellipse cx="46" cy="42" rx="13" ry="14" fill="#fff"/><ellipse cx="74" cy="42" rx="13" ry="14" fill="#fff"/>\n<g class="eye"><ellipse cx="48" cy="43" rx="5.500" ry="').concat(mood === "sad" ? 3 : 6.5, '" fill="#14213d"/><circle cx="50" cy="40.500" r="1.900" fill="#fff"/></g><g class="eye"><ellipse cx="72" cy="43" rx="5.500" ry="').concat(mood === "sad" ? 3 : 6.5, '" fill="#14213d"/><circle cx="74" cy="40.500" r="1.900" fill="#fff"/></g>\n<path d="M52 53q8-7 16 0q1 9-8 15q-9-6-8-15z" fill="#F2A900" stroke="#b97f00" stroke-width="1.200"/>').concat(mood === "sad" ? "" : '<path d="M54.500 59q5.500 4 11 0" stroke="#7a4b00" stroke-width="1.800" fill="none" stroke-linecap="round"/>', '\n<g class="arm"><path d="M88 58q16-2 18-18q-14 2-21 9z" fill="#1F3A93"/></g><path d="M31 60q-14 6-13 22q12-2 17-10z" fill="#1F3A93"/>\n<path d="M38 84q11-6 22 1q11-7 22-1v17q-11-6-22 1q-11-7-22-1z" fill="#1F3A93" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M60 85v17" stroke="#fff" stroke-width="2"/><text x="49" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="sans-serif">A</text><text x="71" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#F2A900" font-family="sans-serif">Z</text>\n<path d="M50 104v7M54 104v7M66 104v7M70 104v7" stroke="#F2A900" stroke-width="3" stroke-linecap="round"/></svg>');
+  const BITTO = (s = 90, mood = "happy", cls = "") => SUBJ === "soc" ? GLOBY(s, mood, cls) : SUBJ === "eng" ? PARRY(s, mood, cls) : SUBJ === "isl" ? LANTY(s, mood, cls) : SUBJ === "phys" ? BULBY(s, mood, cls) : SUBJ === "bio" ? CELLY(s, mood, cls) : SUBJ === "chem" ? ATOMY(s, mood, cls) : SUBJ === "math" ? MATHY(s, mood, cls) : '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(59,42,134,.18)"/>\n<g class="ant"><path d="M60 22V8" stroke="#5b3df5" stroke-width="4" stroke-linecap="round"/><path d="M60 3c-4-5-11 0-6 5l6 6 6-6c5-5-2-10-6-5z" fill="#ff4d8d"/></g>\n<rect x="24" y="20" width="72" height="56" rx="24" fill="#7c4dff"/><rect x="24" y="20" width="72" height="56" rx="24" fill="url(#btg)"/>\n<rect x="33" y="31" width="54" height="34" rx="16" fill="#ffffff"/>\n<g class="eye"><ellipse cx="48" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="50" cy="44" r="2" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="74" cy="44" r="2" fill="#fff"/></g>\n').concat(mood === "sad" ? '<path d="M52 60q8-6 16 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M50 56q10 9 20 0" stroke="#2b2350" stroke-width="3" fill="#ff85b3" stroke-linecap="round"/>', '\n<circle cx="38" cy="58" r="4" fill="#ffb3cf"/><circle cx="82" cy="58" r="4" fill="#ffb3cf"/>\n<rect x="38" y="76" width="44" height="28" rx="12" fill="#5b3df5"/><rect x="50" y="83" width="20" height="13" rx="4" fill="#ffd166"/><circle cx="60" cy="89" r="3" fill="#ff4d8d"/>\n<g class="arm"><path d="M84 82q16-4 20-18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="62" r="6" fill="#ffd166"/></g>\n<path d="M36 82q-12 6-14 18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="22" cy="101" r="6" fill="#ffd166"/>\n<defs><linearGradient id="btg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   const sayBox = (txt, mood = "happy", s = 78) => '<div class="say-b rv">'.concat(BITTO(s, mood), '<div class="bub">').concat(txt, "</div></div>");
   let KIDS = C.theme === "kids";
   function sticker(t) {
@@ -16160,7 +16536,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     document.documentElement.classList.add("kids");
     const fl = document.createElement("div");
     fl.className = "floaters";
-    fl.innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="left:'.concat(Math.random() * 100, "%;font-size:").concat(18 + Math.random() * 26, "px;animation-duration:").concat(22 + Math.random() * 26, "s;animation-delay:").concat(-Math.random() * 40, "s;color:").concat(["#7c4dff", "#ff4d8d", "#00b4a6", "#ffb703", "#3a86ff"][i % 5], '">').concat((SUBJ === "bio" ? ["✿", "●", "❀", "◆", "✦", "♥", "☘", "◉"] : SUBJ === "chem" ? ["⚛", "●", "⬡", "◆", "✦", "H₂O", "⚗", "O₂"] : SUBJ === "math" ? ["π", "√", "÷", "×", "%", "∞", "½", "∑"] : SUBJ === "isl" ? ["★", "●", "☾", "◆", "✦", "♥", "❀", "✿"] : ["★", "●", "▲", "◆", "✦", "♥", "{ }", "01"])[i % 8], "</i>")).join("");
+    fl.innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="left:'.concat(Math.random() * 100, "%;font-size:").concat(18 + Math.random() * 26, "px;animation-duration:").concat(22 + Math.random() * 26, "s;animation-delay:").concat(-Math.random() * 40, "s;color:").concat(["#7c4dff", "#ff4d8d", "#00b4a6", "#ffb703", "#3a86ff"][i % 5], '">').concat((SUBJ === "bio" ? ["✿", "●", "❀", "◆", "✦", "♥", "☘", "◉"] : SUBJ === "chem" ? ["⚛", "●", "⬡", "◆", "✦", "H₂O", "⚗", "O₂"] : SUBJ === "math" ? ["π", "√", "÷", "×", "%", "∞", "½", "∑"] : SUBJ === "eng" ? ["A", "b", "C", "★", "e", "Hi", "✦", "?"] : SUBJ === "isl" ? ["★", "●", "☾", "◆", "✦", "♥", "❀", "✿"] : ["★", "●", "▲", "◆", "✦", "♥", "{ }", "01"])[i % 8], "</i>")).join("");
     document.body.prepend(fl);
     const TIPS = () => {
       const L = LESSONS[Math.random() * LESSONS.length | 0];
@@ -16168,7 +16544,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     };
     const hp = document.createElement("div");
     hp.className = "helper";
-    const KN = SUBJ === "soc" ? "رَحّالة" : SUBJ === "isl" ? "مِشكاة" : SUBJ === "phys" ? "وَمضة" : SUBJ === "bio" ? "نُوَيّة" : SUBJ === "chem" ? "ذُرَيْرة" : SUBJ === "math" ? "زاوية" : "بِتّو";
+    const KN = SUBJ === "soc" ? "رَحّالة" : SUBJ === "eng" ? "كِلمة" : SUBJ === "isl" ? "مِشكاة" : SUBJ === "phys" ? "وَمضة" : SUBJ === "bio" ? "نُوَيّة" : SUBJ === "chem" ? "ذُرَيْرة" : SUBJ === "math" ? "زاوية" : "بِتّو";
     hp.title = KN + (SUBJ === "comp" || !SUBJ ? " صديقك" : " صديقتك");
     hp.innerHTML = BITTO(78) + '<span class="hp-name">' + KN + '</span><div class="bub"></div>';
     document.body.appendChild(hp);
@@ -16246,7 +16622,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "eng" ? "أهلًا! أنا كِلمة، رفيقتك في رحلة اللغة الإنكليزية. Let's learn!" : SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
     window.__talk = talk;
     const react = (ok) => {
@@ -16783,6 +17159,7 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
     math: { n: "زاوية", role: "رفيقتك في منصة الرياضيات", svg: (s, m) => MATHY(s, m) }
   };
   FMASC.arb = { n: "ضاد", role: "رفيقتك في منصة اللغة العربية", svg: (s, m) => '<svg class="bitto fm '.concat(m, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="115" rx="24" ry="3.6" fill="rgba(20,26,43,.22)"/>\n<g class="ant"><path d="M60 1c4.4 5.4 6.6 8.3 6.6 11.6a6.6 6.6 0 0 1-13.2 0C53.4 9.3 55.6 6.4 60 1z" fill="#26345a"/><path d="M57 12.4a3 3 0 0 0 2.4 3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/></g>\n<path d="M42 23c12-4 24-4 36 0l3 52c0 8-10 19-21 36-11-17-21-28-21-36z" fill="url(#dqa)" stroke="#8a5a1c" stroke-width="2"/>\n<path d="M41.4 31c12 3 25 3 37.2 0M39.6 66c13 3 28 3 40.8 0" stroke="#a8742a" stroke-width="2.4" fill="none"/>\n<path d="M39.4 72c13 4 28 4 41.2 0c.5 9-10 21-20.6 39-10.600-18-21-30-20.600-39z" fill="#1f2740"/><path d="M60 86v18" stroke="#e6c65c" stroke-width="1.7" stroke-linecap="round"/><circle cx="60" cy="85" r="2.2" fill="#e6c65c"/>\n<g fill="none" stroke="#141a2b" stroke-width="2.200"><circle cx="50" cy="45" r="8" fill="#fffdf5"/><circle cx="70" cy="45" r="8" fill="#fffdf5"/><path d="M58 45h4M42 43l-3-2M78 43l3-2"/></g>\n<g class="eye"><circle cx="50" cy="').concat(m === "sad" ? 47 : 45, '" r="3" fill="#141a2b"/><circle cx="70" cy="').concat(m === "sad" ? 47 : 45, '" r="3" fill="#141a2b"/></g>\n<path d="').concat(m === "sad" ? "M53 61q7-3.500 14 0" : "M53 57.500q7 5.500 14 0", '" stroke="#141a2b" stroke-width="2.200" fill="none" stroke-linecap="round"/>\n<g class="arm"><path d="M80 66q13 0 15-14" stroke="#c98f3c" stroke-width="5.500" stroke-linecap="round" fill="none"/><path d="M89 33l14 3-3 19-14-3z" fill="#fffdf5" stroke="#b8862d" stroke-width="1.600"/><text x="95" y="48.500" text-anchor="middle" font-size="12" font-weight="800" fill="#7b1e3a" font-family="Kufi,Amiri,serif">ض</text></g>\n<path d="M40 66q-13 3-14 17" stroke="#c98f3c" stroke-width="5.500" stroke-linecap="round" fill="none"/>\n<defs><linearGradient id="dqa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a552"/><stop offset=".45" stop-color="#f3d79a"/><stop offset="1" stop-color="#c98f3c"/></linearGradient></defs></svg>') };
+  FMASC.eng = { n: "كِلمة", role: "رفيقتك في منصة اللغة الإنكليزية", svg: (s, m) => PARRY(s, m) };
   const FM_ = FMASC[SUBJ] || FMASC.comp;
   const HADITH = [
     ["طلبُ العلمِ فريضةٌ على كلِّ مسلم.", "رسول الله (صلى الله عليه وآله)", "الكافي"],
@@ -20114,182 +20491,4 @@ t(st.cs, '" data-k="cs"><b>').concat(st.cs || "—", '</b></label><label class="
           fu: "".concat(ur(560, -1)).concat(ur(560, 1)).concat(L(531, 330, 470, 300, "حالب", "L")),
           fo: "".concat(P2(cr([[590, 36], [560, 60], [556, 110], [572, 158], [606, 168], [630, 140], [636, 84], [620, 44]]), "#fde68a", "#92400e", 2.4)).concat([[578, 72, 11], [600, 56, 9], [618, 80, 17], [592, 96, 13], [572, 116, 10], [606, 122, 15], [586, 142, 11], [622, 120, 8], [566, 92, 7], [602, 150, 8]].map(([x, y, r]) => "".concat(E(x, y, r, r, "#fcd34d", "#b45309", 1.8), '<circle cx="').concat(x - r * 0.3, '" cy="').concat(y - r * 0.3, '" r="').concat(r12(r * 0.28), '" fill="#fffbeb"/>')).join("")).concat(L(616, 74, 660, 42, "مبيض أيسر")),
           fd: "".concat(P2(cr([[640, 150], [656, 112], [676, 84], [694, 92], [690, 124], [684, 160], [666, 178], [646, 172]]), "#f9a8d4", "#9d174d", 2.6)).concat(P2("M676 96C666 120 656 140 652 160", "none", "#831843", 2)).concat(P2("M668 168C690 190 694 216 678 236C658 250 638 236 646 218C656 206 672 216 666 226M684 230C692 250 690 262 678 276", "none", "#9d174d", 19)).concat(P2("M668 168C690 190 694 216 678 236C658 250 638 236 646 218C656 206 672 216 666 226M684 230C692 250 690 262 678 276", "none", "#f9a8d4", 14)).concat(P2(cr([[656, 274], [690, 272], [700, 300], [694, 330], [700, 360], [688, 398], [656, 400], [644, 370], [652, 340], [644, 308]], 1, 0.8), "#f472b6", "#9d174d", 2.6)).concat(rng2(6, (i) => P2("M648 ".concat(294 + i * 19, "q24 12 48 0"), "none", "#9d174d", 2))).concat(P2("M672 400C668 440 634 480 584 520", "none", "#9d174d", 18)).concat(P2("M672 400C668 440 634 480 584 520", "none", "#f9a8d4", 13)).concat(L(686, 116, 710, 130, "القمع", "R", 17)).concat(L(686, 214, 710, 222, "القطعة|المجعدة", "R", 17)).concat(L(694, 330, 710, 334, "الرحم", "R", 17)).concat(L(660, 440, 710, 430, "المهبل", "R", 17)).concat(P2("M762 110H770V440H762", "none", "#334155", 2)).concat(T(797, 270, "قناة", "middle", 17)).concat(T(797, 292, "البيض", "middle", 17)),
-          fv: "".concat(P2(cr([[498, 470], [508, 462], [518, 472], [524, 492], [536, 512], [526, 514], [508, 496]]), "#fbcfe8", "#9d174d", 2.2)).concat(L(504, 474, 482, 424, "مبيض أيمن|أثري", "L", 17)),
-          fc: "".concat(rec(560)).concat(cloa(560)).concat([547, 573].map((x) => E(x, 526, 4.4, 4.4, "#fff", "#854d0e", 2)).join("")).concat(E(582, 546, 5.4, 5.4, "#fff", "#be185d", 2.2)).concat(L(550, 446, 472, 366, "المستقيم", "L")).concat(L(532, 560, 474, 540, "المجمع", "L")).concat(L(552, 592, 474, 606, "فتحة المجمع", "L")).concat(L(575, 527, 664, 512, "فتحة الحالب", "R", 17)).concat(L(584, 547, 664, 556, "فتحة قناة البيض", "R", 17))
-        },
-        steps: [
-          { t: "في **الذكر**: زوج من **الكلى البعدية المفصصة**، لكل منها **ثلاثة فصوص**. [ص ١٠٥]", on: ["mk"] },
-          { t: "**الحالب** قصير يبدأ من **الفص الثاني** للكلية وينتهي عند المجمع، و**المثانة البولية مفقودة** لتخفيف الوزن.", on: ["mu"] },
-          { t: "**الخصيتان** بيضويتا الشكل، واليسرى أكبر من اليمنى غالبًا. [ص ١٠٦]", on: ["mt"] },
-          { t: "**القناة الناقلة للحيامن** كثيرة الالتواء، تسير محاذية للسطح الخارجي للحالب.", on: ["mv"] },
-          { t: "نرسم **المستقيم** و**المجمع**، وفيه **فتحة الحالب** و**فتحة قناة الحيامن**، وينتهي **بفتحة المجمع**.", on: ["mc"] },
-          { t: "في **الأنثى**: نرسم **الكليتين** بالطريقة نفسها…", on: ["fk"] },
-          { t: "…و**الحالبين**.", on: ["fu"] },
-          { t: "**المبيض الأيسر** هو العامل، ويحوي بيوضًا بأحجام مختلفة.", on: ["fo"] },
-          { t: "**قناة البيض** اليسرى، وأجزاؤها بالترتيب: **القمع** ← **القطعة المجعدة** ← **الرحم** ← **المهبل**.", on: ["fd"] },
-          { t: "أما **المبيض الأيمن فأثري** مضمحل.", on: ["fv"] },
-          { t: "وأخيرًا **المستقيم** و**المجمع**، وفيه **فتحة الحالب** و**فتحة قناة البيض**، ثم **فتحة المجمع**. (شكل ٦-١٨ للحفظ، ص ١٠٥)", on: ["fc"] }
-        ]
-      };
-    }
-    {
-      const S2 = "#450a0a";
-      DIA.b4pigh = {
-        t: "القلب في الحمامة",
-        vb: [800, 520],
-        base: '<g transform="matrix(-.4 0 0 .4 306 150)">'.concat(gleg(44, "#c2413a", "#5f1512")).concat(P2(GTL, "#7f90a6", "#334155", 4)).concat(gleg(0, "#e25b50", "#5f1512")).concat(P2(cr(GB, 1, 0.9), "#9fb0c3", "#334155", 5)).concat(P2(GWG, "#c3cedb", "#334155", 4)).concat(P2(GBK, "#57534e", "#1c1917", 3)).concat(E(178, 90, 11, 11, "#f97316", "#1f2937", 3), '<circle cx="178" cy="90" r="5" fill="#111827"/></g>'),
-        parts: {
-          loc: '<circle cx="196" cy="268" r="19" fill="#fff" stroke="#334155" stroke-width="2.4"/>'.concat(P2("M196 256C188 254 184 262 188 270L197 281L206 270C210 260 202 254 196 256z", "#dc2626", "#7f1d1d", 1.8)).concat(P2("M204 251L430 90M204 285L470 440", "none", "#94a3b8", 1.6)).concat(L(192, 286, 160, 416, "القلب", "B")),
-          shape: "".concat(P2(cr([[474, 176], [512, 162], [556, 168], [606, 176], [644, 226], [646, 300], [616, 372], [566, 440], [528, 430], [484, 378], [452, 306], [446, 226]]), "#fecaca", S2, 3.4)).concat(P2("M544 178C546 260 548 340 560 424", "none", "#b45353", 11)),
-          ra: "".concat(P2(cr([[470, 196], [500, 184], [528, 196], [532, 236], [504, 256], [468, 248], [458, 222]]), "#93c5fd", "#1e3a8a", 2.4)).concat(L(476, 226, 392, 216, "الأذين الأيمن", "L")),
-          la: "".concat(P2(cr([[562, 196], [592, 188], [624, 208], [634, 238], [606, 254], [566, 246], [556, 220]]), "#fca5a5", "#991b1b", 2.4)).concat(L(616, 226, 684, 216, "الأذين الأيسر")),
-          rv: "".concat(P2(cr([[470, 268], [506, 274], [530, 270], [540, 330], [548, 396], [526, 392], [492, 356], [470, 312]]), "#3b82f6", "#1e3a8a", 2.4)).concat(L(492, 322, 392, 322, "البطين الأيمن", "L")),
-          lv: "".concat(P2(cr([[572, 268], [606, 270], [620, 296], [606, 346], [580, 388], [566, 352], [562, 300]]), "#ef4444", "#7f1d1d", 2.4)).concat(L(598, 316, 684, 322, "البطين الأيسر")),
-          vin: "".concat(P2("M452 92C456 130 470 160 484 190M494 84C494 120 496 150 500 184", "none", "#1e3a8a", 18)).concat(P2("M452 92C456 130 470 160 484 190M494 84C494 120 496 150 500 184", "none", "#60a5fa", 13)).concat(arr(436, 52, 450, 96, "#1d4ed8", 4, 13)).concat(T(412, 44, "من الجسم", "middle", 17, "#1d4ed8")).concat(P2("M612 86C610 130 602 160 598 196M646 104C634 140 620 164 612 198", "none", "#7f1d1d", 16)).concat(P2("M612 86C610 130 602 160 598 196M646 104C634 140 620 164 612 198", "none", "#f87171", 11)).concat(arr(650, 52, 626, 92, "#b91c1c", 4, 13)).concat(T(680, 44, "من الرئتين", "middle", 17, "#b91c1c")),
-          out: "".concat(P2("M580 300C566 250 556 180 548 110M548 130C540 110 532 96 526 84M548 130C556 110 564 96 570 84", "none", "#7f1d1d", 18)).concat(P2("M580 300C566 250 556 180 548 110M548 130C540 110 532 96 526 84M548 130C556 110 564 96 570 84", "none", "#ef4444", 13)).concat(arr(548, 70, 548, 30, "#b91c1c", 4, 13)).concat(T(548, 20, "إلى الجسم", "middle", 17, "#b91c1c")).concat(P2("M518 300C518 250 526 190 570 160C610 140 660 146 694 142", "none", "#1e3a8a", 17)).concat(P2("M518 300C518 250 526 190 570 160C610 140 660 146 694 142", "none", "#60a5fa", 12)).concat(arr(696, 142, 738, 140, "#1d4ed8", 4, 13)).concat(T(736, 118, "إلى الرئتين", "middle", 17, "#1d4ed8"))
-        },
-        steps: [
-          { t: "يقع **القلب** في مقدمة التجويف الصدري. نحدد موقعه ثم نكبره. [ص ١٠٧]", on: ["loc"] },
-          { t: "نرسم القلب، ويفصل **حاجز كامل** بين جهتيه: اليمنى (يسار الرسم) واليسرى (يمين الرسم).", on: ["shape"] },
-          { t: "**الأذين الأيمن** رقيق الجدران…", on: ["ra"] },
-          { t: "…و**الأذين الأيسر** رقيق الجدران.", on: ["la"] },
-          { t: "**البطين الأيمن** عضلي سميك الجدران…", on: ["rv"] },
-          { t: "…و**البطين الأيسر** عضلي سميك الجدران.", on: ["lv"] },
-          { t: "يصل الدم غير المؤكسج **من الجسم** إلى الأذين الأيمن، والدم المؤكسج **من الرئتين** إلى الأذين الأيسر.", on: ["vin"] },
-          { t: "ويخرج الدم من البطين الأيمن **إلى الرئتين**، ومن البطين الأيسر **إلى الجسم**؛ فالانفصال **تام** بين الدورتين الرئوية والجهازية. (شكل ٦-١٩، ص ١٠٧)", on: ["out"] }
-        ]
-      };
-    }
-    {
-      const KF = "#e7d3c8", KS = "#8b6b5c", kd = (x, y0) => rng2(3, (i) => E(x, y0 + i * 40, 24, 25, KF, KS, 2.2)), v = (d, c, w, s) => "".concat(P2(d, "none", s || "#450a0a", w + 3.4)).concat(P2(d, "none", c, w));
-      DIA.b4piga = {
-        t: "الجهاز الشرياني في الحمامة",
-        vb: [680, 750],
-        base: "".concat(E(280, 240, 31, 27, "#fdeaea", "#c08a8a", 2)).concat(E(356, 236, 33, 29, "#fdeaea", "#c08a8a", 2)).concat(P2(cr([[264, 266], [314, 258], [370, 262], [366, 304], [334, 352], [310, 346], [278, 306]]), "#fdeaea", "#c08a8a", 2.2)).concat(P2("M318 262L326 348", "none", "#c08a8a", 1.8)).concat(kd(262, 486)).concat(kd(374, 486)),
-        parts: {
-          heart: "".concat(LM([[380, 240], [358, 306]], 484, 300, "قلب")),
-          pul: "".concat(v("M330 262C332 226 350 206 378 206M372 206C392 208 404 220 408 240M372 206C390 200 408 204 424 218", BLU, 9, "#1e3a8a")).concat(L(400, 204, 484, 232, "الأبهر الرئوي")),
-          arch: "".concat(v("M318 262C322 222 320 204 300 198C262 190 224 214 228 264C232 318 278 352 318 386", RED, 14)).concat(L(228, 270, 150, 276, "الأبهر الجهازي|(القوس الأبهري|الأيمن)", "L", 17)),
-          inn: "".concat(v("M304 200C300 178 286 166 262 166M314 214C322 182 344 166 378 166", RED, 11)).concat(LM([[290, 174], [338, 178]], 196, 84, "الشرايين|اللامسماة", "L")),
-          car: "".concat(v("M280 168C296 152 298 130 297 46M297 80L276 48M356 168C340 152 340 130 341 46M341 80L362 48", RED, 7)).concat(L(342, 110, 440, 86, "شريان سباتي")),
-          sub: "".concat(v("M262 166C228 168 210 204 206 252M246 169C232 150 212 130 176 128M378 166C414 168 432 204 436 252M396 169C410 150 430 130 466 128", RED, 8)).concat(L(424, 196, 484, 172, "شريان تحت ترقوي")),
-          dors: "".concat(v("M318 384V640", RED, 13)).concat(v("M318 396C352 410 392 408 432 394M318 414C356 428 392 434 424 458M392 436C410 428 424 428 440 436", RED, 6)).concat(L(318, 440, 178, 432, "الشريان الأبهر|الظهري", "L")).concat(L(430, 396, 484, 390, "إلى الجهاز الهضمي", "R", 17)),
-          ren: "".concat(v([0, 1, 2].map((i) => "M318 ".concat(476 + i * 40, "Q292 ").concat(486 + i * 40, " 250 ").concat(486 + i * 40, "M318 ").concat(476 + i * 40, "Q344 ").concat(486 + i * 40, " 386 ").concat(486 + i * 40)).join(""), RED, 5)).concat(LM([[262, 487], [262, 527], [262, 567]], 168, 540, "شرايين|كلوية", "L")).concat(L(394, 574, 484, 560, "كلية")),
-          tail: "".concat(v("M318 640V712", RED, 7)).concat(v("M318 622Q290 624 256 640M318 622Q346 624 380 640", RED, 6)).concat(L(318, 700, 220, 704, "شريان ذيلي", "L"))
-        },
-        steps: [
-          { t: "نرسم **القلب** والكليتين بخطوط خفيفة، ثم نبني الشرايين حولهما. [ص ١٠٧–١٠٨]", on: ["heart"] },
-          { t: "**الأبهر الرئوي**: ينشأ من **البطين الأيمن** ويتفرع إلى شريانين رئويين يدخل كل منهما إلى رئة.", on: ["pul"] },
-          { t: "**الأبهر الجهازي (القوس الأبهري) الأيمن**: ينشأ من **البطين الأيسر**، أما القوس الأيسر **فمفقود** في الطيور البالغة.", on: ["arch"] },
-          { t: "يتفرع من القوس زوج من الشرايين الكبيرة هي **الشرايين اللامسماة**، ويتفرع كل منها إلى فرعين:", on: ["inn"] },
-          { t: "**شريان سباتي** يذهب بفروعه إلى الرأس…", on: ["car"] },
-          { t: "…و**شريان تحت ترقوي** يذهب بفروعه إلى الجناح والمنطقة الصدرية.", on: ["sub"] },
-          { t: "ينحني القوس نحو اليسار ثم إلى الخلف مكونًا **الأبهر الظهري**، وتخرج منه أزواج من الشرايين تجهز **الجهاز الهضمي**…", on: ["dors"] },
-          { t: "…و**الكليتين** بـ**الشرايين الكلوية**…", on: ["ren"] },
-          { t: "…وينتهي **بالشريان الذيلي**. (شكل ٦-٢٠ أ للحفظ، ص ١٠٨)", on: ["tail"] }
-        ]
-      };
-      const B = "#3b82f6", BS = "#1e3a8a", b = (d, w) => v(d, B, w, BS), half = (d) => d;
-      DIA.b4pigv = {
-        t: "الجهاز الوريدي في الحمامة",
-        vb: [680, 750],
-        base: "".concat(P2(cr([[326, 300], [296, 280], [240, 284], [212, 322], [234, 372], [290, 380], [324, 356]]), "#e9d5c5", "#8b6b5c", 2.2)).concat(P2(cr(mir([[326, 300], [296, 280], [240, 284], [212, 322], [234, 372], [290, 380], [324, 356]], 330)), "#e9d5c5", "#8b6b5c", 2.2)).concat(kd(272, 500)).concat(kd(388, 500)).concat(P2(cr([[304, 186], [330, 178], [356, 186], [368, 212], [352, 246], [330, 262], [308, 246], [292, 212]]), "#fdeaea", "#c08a8a", 2.4)),
-        parts: {
-          heart: "".concat(L(312, 222, 186, 232, "قلب", "L")),
-          sup: "".concat(b("M306 146L322 190M354 146L338 190", 12)).concat(L(346, 166, 452, 96, "وريد أجوف أمامي")),
-          jug: "".concat(b("M268 40C274 86 288 118 306 146M392 40C386 86 372 118 354 146", 8)).concat(L(272, 74, 188, 54, "وريد ودجي", "L")),
-          scl: "".concat(b("M206 140C242 126 276 130 306 146M454 140C418 126 384 130 354 146", 8)).concat(L(228, 133, 158, 126, "وريد تحت|ترقوي", "L")),
-          inf: "".concat(b("M330 256V446", 13)).concat(L(334, 270, 476, 262, "وريد أجوف خلفي")),
-          liv: "".concat(b("M330 340C304 336 280 326 262 306M296 332C282 344 270 352 254 352M330 340C356 336 380 326 398 306M364 332C378 344 390 352 406 352", 6)).concat(L(226, 330, 154, 322, "كبد", "L")),
-          port: "".concat(b("M376 372C398 392 424 404 446 432C458 448 474 454 492 458M446 432C450 450 448 464 442 478", 8)).concat(L(420, 402, 486, 384, "وريد بابي كبدي")),
-          ren: "".concat(b("M330 440C300 452 284 478 280 520C278 556 280 588 272 620M330 440C360 452 376 478 380 520C382 556 380 588 388 620", 8)).concat(b("M281 500L258 494M280 540L256 540M279 576L258 584M379 500L402 494M380 540L404 540M381 576L402 584", 4.4)).concat(L(280, 530, 154, 512, "وريد كلوي", "L")).concat(L(404, 560, 486, 560, "كلية")),
-          fem: "".concat(b("M272 616C262 650 236 672 200 684M388 616C398 650 424 672 460 684", 8)).concat(L(446, 679, 520, 652, "وريد فخذي")),
-          tail: "".concat(b("M330 716V668C328 644 296 636 276 606M330 668C332 644 364 636 384 606", 7)).concat(L(330, 704, 430, 718, "وريد ذيلي")),
-          pul: "".concat(v("M452 196C422 192 398 198 380 208M452 232C422 230 398 220 380 208L360 210", RED, 7)).concat(L(440, 195, 486, 186, "الأوردة الرئوية"))
-        },
-        steps: [
-          { t: "نرسم **القلب** والكبد والكليتين بخطوط خفيفة، ثم نبني الأوردة. [ص ١٠٨]", on: ["heart"] },
-          { t: "**الأوردة الجوفاء الأمامية** تدخل القلب من الأمام…", on: ["sup"] },
-          { t: "…ويتكون كل منها من **وريد ودجي** يأتي بفروعه من الرأس والرقبة…", on: ["jug"] },
-          { t: "…و**وريد تحت ترقوي** يأتي بفروعه من الجناح وعضلات الصدر.", on: ["scl"] },
-          { t: "**الوريد الأجوف الخلفي** يتكون من اتحاد جميع الأوردة التي تجمع الدم من الجزء الخلفي للجسم.", on: ["inf"] },
-          { t: "يمر **بالكبد**…", on: ["liv"] },
-          { t: "…الذي يصله **الوريد البابي الكبدي** وفروعه.", on: ["port"] },
-          { t: "ومن الكليتين **الأوردة الكلوية** (وريدان بابيان كلويان وفروعهما)…", on: ["ren"] },
-          { t: "…ومن الأطراف الخلفية **الوريد الفخذي**…", on: ["fem"] },
-          { t: "…ومن الذيل **الوريد الذيلي المفرد**.", on: ["tail"] },
-          { t: "أما **الأوردة الرئوية** فزوج يعود بالدم من الرئتين ويتحد قبل دخوله **الأذين الأيسر** بفتحة واحدة. (شكل ٦-٢٠ ب للحفظ، ص ١٠٨)", on: ["pul"] }
-        ]
-      };
-    }
-    const bone = (x1, y1, x2, y2, w = 9, f = "#fffaf0", s = "#44403c") => {
-      const d = "M".concat(x1, " ").concat(y1, "L").concat(x2, " ").concat(y2), c = (x, y, k) => '<circle cx="'.concat(x, '" cy="').concat(y, '" r="').concat(r12(w * 0.82 + k), '" fill="').concat(k ? s : f, '"/>');
-      return "".concat(P2(d, "none", s, w + 4)).concat(c(x1, y1, 2)).concat(c(x2, y2, 2)).concat(P2(d, "none", f, w)).concat(c(x1, y1, 0)).concat(c(x2, y2, 0));
-    };
-    const musc = (x1, y1, x2, y2, w, n2 = 5, f = "#ef6a6a", s = "#7f1d1d") => {
-      const a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a), ny = Math.cos(a), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, q = (k) => "Q".concat(r12(mx + nx * w * k), " ").concat(r12(my + ny * w * k));
-      return "".concat(P2("M".concat(x1, " ").concat(y1).concat(q(1), " ").concat(x2, " ").concat(y2).concat(q(-1), " ").concat(x1, " ").concat(y1, "z"), f, s, 2.2)).concat(rng2(n2, (i) => {
-        const k = -0.72 + 1.44 * i / (n2 - 1);
-        return P2("M".concat(x1, " ").concat(y1).concat(q(k), " ").concat(x2, " ").concat(y2), "none", s, 1.1);
-      }));
-    };
-    DIA.b4pigm = {
-      t: "العضلات في الطيور",
-      vb: [800, 640],
-      base: "".concat(P2("M492 20V620", "none", "#cbd5e1", 1.6, 'stroke-dasharray="6 6"')).concat(P2("M350 176C366 130 392 92 420 66C408 104 396 140 376 184z", "#fffaf0", "#44403c", 2.4)).concat(P2("M336 184C356 172 376 180 380 196C384 280 398 370 424 436L402 446C372 380 352 290 340 214z", "#fffaf0", "#44403c", 2.4)).concat(bone(334, 196, 172, 262, 15)).concat(bone(172, 262, 46, 150, 10)).concat(P2("M398 440C410 466 424 476 424 490V604L436 604V490C436 476 450 466 462 440L450 436C444 452 438 460 430 462C422 460 416 452 410 436z", "#fffaf0", "#44403c", 2.6)).concat(bone(690, 70, 596, 150, 14)).concat(bone(596, 150, 694, 336, 13)).concat(bone(694, 336, 640, 462, 11)),
-      parts: {
-        fore: "".concat(musc(322, 186, 180, 238, 26)).concat(musc(300, 232, 182, 284, 18)).concat(musc(160, 238, 52, 142, 22)).concat(musc(152, 272, 40, 170, 18)).concat(L(112, 210, 92, 268, "عضلات الطرف|الأمامي", "B", 17)),
-        maj: "".concat(P2("M424 600C338 566 262 440 236 252C256 244 276 236 296 226C312 380 362 494 424 528z", "#ef6a6a", "#7f1d1d", 2.6)).concat(rng2(8, (i) => P2("M".concat(r12(242 + i * 7), " ").concat(r12(252 - i * 3), "C").concat(268 + i * 6, " ").concat(436 - i * 7, " ").concat(344 + i * 2.6, " ").concat(560 - i * 8, " 422 ").concat(594 - i * 9), "none", "#7f1d1d", 1.2))).concat(L(300, 464, 196, 506, "العضلة الصدرية|الكبرى", "L")),
-        min: "".concat(P2("M422 520C364 486 316 372 304 222C316 214 326 208 338 204C346 320 368 408 400 450L422 478z", "#fbbf24", "#92400e", 2.6)).concat(rng2(6, (i) => P2("M".concat(309 + i * 5, " ").concat(222 - i * 3, "C").concat(322 + i * 5, " ").concat(372 - i * 8, " ").concat(370 + i * 4, " ").concat(470 - i * 7, " 418 ").concat(514 - i * 7), "none", "#92400e", 1.2))).concat(P2("M318 214C322 184 316 172 296 184", "none", "#92400e", 7)).concat(P2("M318 214C322 184 316 172 296 184", "none", "#fef3c7", 3.4)).concat(L(352, 410, 196, 430, "العضلة الصدرية|الصغرى", "L")),
-        act: "".concat(arr(214, 304, 214, 380, "#b91c1c", 6, 18)).concat(T(150, 346, "الكبرى تخفض", "middle", 16, "#b91c1c")).concat(T(150, 368, "الجناح", "middle", 16, "#b91c1c")).concat(arr(214, 176, 214, 96, "#b45309", 6, 18)).concat(T(214, 60, "الصغرى ترفع", "middle", 16, "#b45309")).concat(T(214, 80, "الجناح", "middle", 16, "#b45309")),
-        hind: "".concat(musc(724, 46, 596, 158, 46, 7)).concat(musc(596, 150, 680, 308, 38, 6)).concat(L(660, 92, 574, 56, "الكتلة الرئيسة|في الفخذ", "T", 17)).concat(L(646, 222, 724, 206, "عضلات|الساق", "R", 17)).concat(LM([[614, 136], [634, 240]], 548, 290, "عضلات الطرف|الخلفي", "B", 17)),
-        tend: "".concat(P2("M676 300C704 330 704 340 690 362L650 462M664 290C684 326 688 338 676 362L632 460", "none", "#b91c1c", 3.4), '<circle cx="640" cy="520" r="32" fill="#a16207" stroke="#713f12" stroke-width="3"/><circle cx="640" cy="520" r="19" fill="none" stroke="#713f12" stroke-width="1.6"/><circle cx="640" cy="520" r="8" fill="none" stroke="#713f12" stroke-width="1.6"/>').concat(P2("M644 466C692 468 706 530 662 562M636 466C588 470 576 530 616 562", "none", "#44403c", 17)).concat(P2("M644 466C692 468 706 530 662 562M636 466C588 470 576 530 616 562", "none", "#fffaf0", 12)).concat(P2("M662 562l-14 -2M616 562l14 -2", "none", "#1f2937", 5)).concat(L(686, 368, 706, 404, "أربطة قوية|ورفيعة", "R", 17)).concat(L(676, 552, 690, 600, "الأصابع تحيط بالفرع", "B", 17)).concat(L(620, 520, 540, 470, "فرع", "T", 17))
-      },
-      steps: [
-        { t: "نبدأ بالعظام: القص وصفيحته، وعظام الكتف والجناح، ثم نضيف **عضلات الطرف الأمامي**. [ص ١٠٩]", on: ["fore"] },
-        { t: "**العضلة الصدرية الكبرى** أكبر عضلات الجناح، تمتد من القص إلى أسفل العضد.", on: ["maj"] },
-        { t: "**العضلة الصدرية الصغرى (فوق الغرابية)** تقع تحتها إلى الداخل.", on: ["min"] },
-        { t: "**الكبرى تخفض** الأجنحة في أثناء الطيران، و**الصغرى ترفع** الجناح.", on: ["act"] },
-        { t: "**عضلات الطرف الخلفي**: الكتلة العضلية الرئيسة في **الفخذ**، وكتلة أصغر منها فوق عظام الساق.", on: ["hind"] },
-        { t: "توجد **أربطة قوية ورفيعة** متجهة إلى الأسفل نحو الأصابع، فتحيط أصابع الأرجل بالفرع بحيث تمنع الطائر من السقوط **حتى عندما يستغرق في النوم**. (شكل ٦-٢١، ص ١٠٩)", on: ["tend"] }
-      ]
-    };
-    {
-      const F = "#fffaf0", S2 = "#44403c", NK = [[512, 78], [504, 96], [503, 115], [508, 134], [517, 152], [528, 169], [540, 186], [551, 203], [557, 220], [553, 236], [541, 248]];
-      DIA.b4pigsk = {
-        t: "الهيكل العظمي في الحمامة",
-        vb: [780, 650],
-        base: "",
-        parts: {
-          skull: "".concat(P2(cr([[510, 62], [508, 40], [522, 24], [544, 20], [564, 30], [574, 44], [568, 58], [548, 68], [526, 72]]), F, S2, 2.6)).concat(E(548, 43, 13, 12, "#cbd5e1", S2, 2.2)).concat(P2("M572 38C590 38 606 42 618 49C604 52 588 53 570 52M560 62C580 62 596 58 612 54", "none", S2, 2.6)).concat(L(516, 34, 436, 34, "الجمجمة", "L")),
-          neck: "".concat(NK.map(([x, y], i) => {
-            const n2 = NK[Math.min(i + 1, NK.length - 1)], p = NK[Math.max(0, i - 1)], a = Math.atan2(n2[1] - p[1], n2[0] - p[0]) * 180 / Math.PI;
-            return '<g transform="translate('.concat(x, ",").concat(y, ") rotate(").concat(r12(a), ')">').concat(P2("M-8 -7Q0 -4 8 -7L8 7Q0 4 -8 7zM-4 -6L-9 -13M4 7L-1 13", F, S2, 1.9), "</g>");
-          }).join("")).concat(LM([[510, 92], [556, 224]], 640, 150, "المنطقة العنقية")),
-          trunk: "".concat(P2(cr([[534, 244], [500, 250], [460, 258], [420, 266], [392, 276], [396, 288], [430, 280], [470, 272], [506, 266], [534, 258]]), F, S2, 2.4)).concat(rng2(6, (i) => P2("M".concat(502 - i * 17, " ").concat(262 + i * 3.6, "C").concat(486 - i * 15, " ").concat(296 + i * 3, " ").concat(482 - i * 9, " ").concat(326 + i * 3, " ").concat(494 - i * 15, " ").concat(346 + i * 4), "none", S2, 3.6) + P2("M".concat(502 - i * 17, " ").concat(262 + i * 3.6, "C").concat(486 - i * 15, " ").concat(296 + i * 3, " ").concat(482 - i * 9, " ").concat(326 + i * 3, " ").concat(494 - i * 15, " ").concat(346 + i * 4), "none", F, 1.4))).concat(P2("M322 296L308 284L296 296L284 282L272 292L262 278L252 286L240 272C230 262 224 268 226 280C230 292 240 298 252 300L322 312z", F, S2, 2.2)).concat(L(496, 332, 598, 356, "أضلاع", "R", 17)).concat(L(240, 290, 160, 330, "فقرات ذيلية", "L", 17)),
-          keel: "".concat(P2(cr([[504, 320], [522, 330], [534, 362], [528, 392], [492, 414], [440, 418], [396, 404], [404, 384], [440, 362], [476, 346]], 1, 0.9), "#f5ead2", S2, 2.8)).concat(P2("M518 338C500 366 460 388 404 396", "none", S2, 1.8)).concat(L(500, 404, 562, 440, "الجؤجؤ")),
-          sho: "".concat(P2("M538 250L522 326L508 322L522 246z", F, S2, 2.4)).concat(P2("M536 252C566 270 566 306 542 334L534 328C552 304 550 278 530 262z", F, S2, 2.2)).concat(P2("M530 240L452 246L448 254L528 256z", F, S2, 2.2)).concat(L(526, 290, 612, 300, "حزام الكتف")),
-          fore: "".concat(bone(524, 240, 412, 204, 11)).concat(bone(412, 204, 478, 128, 8)).concat(bone(420, 212, 488, 134, 5)).concat(bone(480, 128, 430, 80, 8)).concat(bone(430, 80, 384, 56, 5)).concat(bone(384, 56, 356, 46, 3.6)).concat(bone(476, 112, 452, 72, 3.6)).concat(L(440, 170, 330, 160, "الطرف الأمامي", "L")),
-          hip: "".concat(P2(cr([[440, 270], [396, 272], [350, 284], [320, 300], [300, 334], [278, 372], [318, 360], [352, 334], [392, 304], [432, 288]], 1, 0.9), "#f5ead2", S2, 2.6)).concat(E(368, 302, 8, 8, "#a8a29e", S2, 2)).concat(P2("M330 340C316 360 298 376 276 386", "none", S2, 4.4)).concat(L(330, 300, 232, 232, "حزام الحوض", "L")),
-          hind: "".concat(bone(368, 302, 426, 366, 11)).concat(bone(426, 366, 318, 476, 10)).concat(bone(424, 380, 356, 448, 3.4)).concat(bone(318, 476, 352, 580, 9)).concat(bone(352, 580, 440, 582, 5)).concat(bone(352, 580, 432, 604, 5)).concat(bone(352, 580, 408, 622, 5)).concat(bone(352, 580, 304, 596, 4.4)).concat([[440, 582, 1], [432, 604, 1], [408, 622, 1], [304, 596, -1]].map(([x, y, k]) => P2("M".concat(x, " ").concat(y, "q").concat(10 * k, " 0 ").concat(15 * k, " 8"), "none", "#1f2937", 4)).join("")).concat(L(346, 446, 236, 450, "الطرف الخلفي", "L"))
-        },
-        steps: [
-          { t: "**الهيكل المحوري**: **الجمجمة** خفيفة تزن ٠٫٢١٪ فقط من وزن الجسم، ومحجرا العينين فيها كبيران. [ص ١١٠]", on: ["skull"] },
-          { t: "**المنطقة العنقية** من العمود الفقري: ١٤ فقرة مرنة، الأولى **الأطلس** والثانية **المحور**.", on: ["neck"] },
-          { t: "ثم الفقرات الصدرية ومعها **الأضلاع**، وفي النهاية **الفقرات الذيلية**. وتلتحم ١٦ فقرة مكونة **العجز المتحد**. [ص ١١١]", on: ["trunk"] },
-          { t: "عظم القص صفائحي، يحمل على سطحه السفلي **الجؤجؤ** الذي ترتبط به عضلات الطيران الرئيسة.", on: ["keel"] },
-          { t: "**الهيكل الطرفي**: **حزام الكتف** ومنه الترقوتان المتصلتان في **الشعيبة**.", on: ["sho"] },
-          { t: "يتمفصل معه **الطرف الأمامي** (الجناح).", on: ["fore"] },
-          { t: "**حزام الحوض** متصل بالعجز المتحد. [ص ١١٢]", on: ["hip"] },
-          { t: "ويتمفصل معه **الطرف الخلفي** (الرجل). (شكل ٦-٢٢، ص ١١٠)", on: ["hind"] }
-        ]
-      };
-    }
-    {
-      const F = "#fffaf0", S2 = "#44403c";
-      DIA.b4wing = {
-        t: "الهيكل الطرفي في الحمامة: الجناح والرجل والحوض",
-        vb: [800, 600],
-        base: "".concat(P2("M530 20V580M262 20V580", "none", "#cbd5e1", 1.6, 'stroke-dasharray="6 6"')).concat(T(664, 588, "هيكل الطرف الأمامي (الجناح)", "middle", 17, "#0f766e")).concat(T(396, 588, "هيكل الطرف الخلفي", "middle", 17, "#0f766e")).concat(T(132, 588, "حزام الحوض", "middle", 17, "#0f766e")),
-        parts: {
-          gird: "".concat(P2("M700 440L560 478C552 482 554 490 564 490L704 462z", F, S2, 2.2)).concat(P2("M706 446L666 556C662 566 676 570 682 562L722 460z", F, S2, 2.4), '<circle cx="704" cy="452" r="12" fill="#e7e5e4" stroke="').concat(S2, '" stroke-width="2.4"/>').concat(L(706, 446, 744, 410, "حُق|الكتف", "
+          fv: "".concat(P2(cr([[498, 470], [508, 462], [518, 472], [524, 492], [536, 512], [526, 514], [508,

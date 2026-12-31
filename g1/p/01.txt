@@ -1,4 +1,108 @@
- (const ch of m) {
+e3d"/><circle cx="60" cy="60" r="56" fill="none" stroke="url(#').concat(id, 'a)" stroke-width="4"/><path d="M60 42C50 34 36 33 28 37V82c8-4 22-3 32 5c10-8 24-9 32-5V37c-8-4-22-3-32 5z" fill="#1e3a8a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M60 42V87" stroke="#fff" stroke-width="3"/><path d="M36 50c6-2 12-1 17 2M36 60c6-2 12-1 17 2M67 52c5-3 11-4 17-2M67 62c5-3 11-4 17-2" fill="none" stroke="#e6c65c" stroke-width="2" stroke-linecap="round"/><path d="M60 16l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#e6c65c"/></svg>') : SUBJ === "math" ? '<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'.concat(id, 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#062a3a"/><circle cx="60" cy="60" r="56" fill="none" stroke="url(#').concat(id, 'a)" stroke-width="4"/><path d="M60 24L94 86H26Z" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linejoin="round"/><text x="60" y="76" text-anchor="middle" font-size="30" font-weight="800" fill="#fde68a" font-family="serif">π</text><path d="M30 96h60" stroke="#e6c65c" stroke-width="3" stroke-linecap="round"/></svg>') : SUBJ === "phys" ? '<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'.concat(id, 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/></linearGradient><linearGradient id="').concat(id, 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#').concat(id, 'b)" stroke="url(#').concat(id, 'a)" stroke-width="4"/><path d="M14 88c7-12 14-12 21 0s14 12 21 0 14-12 21 0 14 12 21 0" fill="none" stroke="#e6c65c" stroke-width="2.4" opacity=".7"/><path d="M18 42H58L96 58M18 74H58L96 58" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/><path d="M58 22c11 12 11 60 0 72c-11-12-11-60 0-72z" fill="#e0f2fe" fill-opacity=".92" stroke="#fff" stroke-width="2.5"/><circle cx="96" cy="58" r="5" fill="#fde047"/><text x="58" y="64" text-anchor="middle" font-family="Kufi,Plex,sans-serif" font-weight="800" font-size="16" fill="#7c2d12">').concat(C.gradeNo || "٤", "</text></svg>") : SUBJ === "chem" ? '<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'.concat(id, 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/></linearGradient><linearGradient id="').concat(id, 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#').concat(id, 'b)" stroke="url(#').concat(id, 'a)" stroke-width="4"/><g fill="none" stroke="#e6c65c" stroke-width="2.2" opacity=".75"><ellipse cx="60" cy="58" rx="40" ry="14"/><ellipse cx="60" cy="58" rx="40" ry="14" transform="rotate(60 60 58)"/><ellipse cx="60" cy="58" rx="40" ry="14" transform="rotate(120 60 58)"/></g><circle cx="100" cy="58" r="4" fill="#7dd3fc"/><circle cx="40" cy="23" r="4" fill="#f9a8d4"/><circle cx="40" cy="93" r="4" fill="#86efac"/><path d="M52 40h16M55 40v14L44 76a6 6 0 0 0 5 8h22a6 6 0 0 0 5-8L65 54V40" fill="#e0f2fe" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M47 70h26l4 7a5 5 0 0 1-4 7H47a5 5 0 0 1-4-7z" fill="#22d3ee" opacity=".8"/><text x="60" y="82" text-anchor="middle" font-family="Kufi,Plex,sans-serif" font-weight="800" font-size="15" fill="#0f1e3d">').concat(C.gradeNo || "١", "</text></svg>") : SUBJ === "bio" ? '<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'.concat(id, 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/></linearGradient><linearGradient id="').concat(id, 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#').concat(id, 'b)" stroke="url(#').concat(id, 'a)" stroke-width="4"/><g fill="none" stroke="#e6c65c" stroke-width="2.4" opacity=".6"><path d="M20 30c0 14 16 14 16 28s-16 14-16 28"/><path d="M36 30c0 14-16 14-16 28s16 14 16 28"/><path d="M22 40h12M24 48h8M24 68h8M22 76h12"/></g><ellipse cx="70" cy="60" rx="30" ry="24" fill="#d9fbe9" stroke="#fff" stroke-width="3"/><g fill="#86efac"><ellipse cx="56" cy="70" rx="6" ry="3.5" transform="rotate(-20 56 70)"/><ellipse cx="86" cy="48" rx="5" ry="3" transform="rotate(25 86 48)"/></g><circle cx="74" cy="60" r="13" fill="#1e3a8a"/><text x="74" y="66.5" text-anchor="middle" font-family="Kufi,Plex,sans-serif" font-weight="800" font-size="18" fill="#e6c65c">').concat(C.gradeNo || "١", "</text></svg>") : '<svg class="lg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'.concat(id, 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/></linearGradient><linearGradient id="').concat(id, 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#').concat(id, 'b)" stroke="url(#').concat(id, 'a)" stroke-width="4"/><g stroke="#e6c65c" stroke-width="2.5" fill="none" opacity=".55"><path d="M14 60h14l6-8h8M106 60H92l-6 8h-8M60 14v12l8 6M60 106V94l-8-6"/></g><g fill="#e6c65c"><circle cx="42" cy="52" r="3"/><circle cx="78" cy="68" r="3"/><circle cx="68" cy="32" r="3"/><circle cx="52" cy="88" r="3"/></g><rect x="34" y="38" width="52" height="36" rx="5" fill="#0f1e3d" stroke="#fff" stroke-width="3"/><path d="M52 82h16M60 74v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="60" y="63" text-anchor="middle" font-family="Kufi,Plex,sans-serif" font-weight="800" font-size="22" fill="#e6c65c">').concat(C.gradeNo || "٤", "</text></svg>");
+  const DEV = {
+    keyboard: '<svg class="d" viewBox="0 0 70 56"><rect x="3" y="16" width="64" height="30" rx="5" fill="#1e3a8a"/><g fill="#fff">' + [0, 1, 2].map((r) => [0, 1, 2, 3, 4, 5].map((c) => '<rect x="'.concat(8 + c * 9.6, '" y="').concat(20 + r * 8, '" width="7" height="6" rx="1.5"/>')).join("")).join("") + "</g></svg>",
+    mouse: '<svg class="d" viewBox="0 0 70 56"><path d="M35 3c0 6 10 4 10 10" stroke="#555" stroke-width="2" fill="none"/><rect x="22" y="12" width="26" height="40" rx="13" fill="#2563eb"/><path d="M35 12v14M22 26h26" stroke="#fff" stroke-width="2"/></svg>',
+    screen: '<svg class="d" viewBox="0 0 70 56"><rect x="5" y="4" width="60" height="38" rx="4" fill="#1e3a8a"/><rect x="9" y="8" width="52" height="30" rx="2" fill="#dbe7ff"/><path d="M28 50h14M35 42v8" stroke="#1e3a8a" stroke-width="4"/></svg>',
+    fan: '<svg class="d" viewBox="0 0 70 56"><rect x="12" y="3" width="46" height="50" rx="6" fill="#334155"/><g transform="translate(35 28)" fill="#94a3b8"><circle r="5" fill="#e2e8f0"/><path d="M0-5C6-18 16-12 6-3zM5 0c13 6 7 16-2 6zM0 5c-6 13-16 7-6-2zM-5 0c-13-6-7-16 2-6z"/></g></svg>',
+    board: '<svg class="d" viewBox="0 0 70 56"><rect x="4" y="4" width="62" height="48" rx="3" fill="#0f7a4f"/><rect x="12" y="11" width="18" height="18" fill="#cbd5e1"/><rect x="38" y="10" width="22" height="5" fill="#111"/><rect x="38" y="19" width="22" height="5" fill="#111"/><g stroke="#e6c65c" stroke-width="1.5"><path d="M12 38h40M12 44h30M50 30v16"/></g></svg>',
+    printer: '<svg class="d" viewBox="0 0 70 56"><rect x="18" y="3" width="34" height="14" fill="#fff" stroke="#bbb"/><rect x="6" y="16" width="58" height="24" rx="4" fill="#ea580c"/><rect x="18" y="34" width="34" height="18" fill="#fff" stroke="#bbb"/><circle cx="56" cy="23" r="3" fill="#fde047"/></svg>',
+    scanner: '<svg class="d" viewBox="0 0 70 56"><path d="M8 24h54v22H8z" fill="#0e7490"/><path d="M10 24L16 8h38l6 16z" fill="#a5f3fc" stroke="#0e7490" stroke-width="2"/><rect x="14" y="32" width="38" height="4" rx="2" fill="#67e8f9"/></svg>',
+    cd: '<svg class="d" viewBox="0 0 70 56"><rect x="5" y="14" width="60" height="22" rx="3" fill="#475569"/><rect x="12" y="34" width="40" height="5" fill="#334155"/><circle cx="35" cy="47" r="8" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="35" cy="47" r="2" fill="#475569"/><circle cx="57" cy="25" r="2.5" fill="#22c55e"/></svg>',
+    laptop: '<svg class="d" viewBox="0 0 70 56"><rect x="12" y="6" width="46" height="32" rx="3" fill="#1e293b"/><rect x="15" y="9" width="40" height="26" fill="#bfdbfe"/><path d="M4 42h62l-5 8H9z" fill="#64748b"/></svg>',
+    cpu: '<svg class="d" viewBox="0 0 70 56"><g stroke="#94a3b8" stroke-width="3">' + [0, 1, 2, 3].map((i) => '<path d="M'.concat(23 + i * 8, " 2v6M").concat(23 + i * 8, " 48v6M13 ").concat(16 + i * 8, "h6M51 ").concat(16 + i * 8, 'h6"/>')).join("") + '</g><rect x="19" y="8" width="32" height="40" rx="4" fill="#059669"/><rect x="26" y="17" width="18" height="22" rx="2" fill="#d1fae5"/><text x="35" y="32" font-size="8" text-anchor="middle" font-family="Arial" font-weight="900" fill="#065f46">CPU</text></svg>'
+  };
+  const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const RAWEL = document.getElementById("course");
+  const RAW = RAWEL.textContent.trim();
+  const LOCKED = RAW[0] !== "{";
+  const KEYX = "h4-comp-2026";
+  const enc = (t) => {
+    const b = unescape(encodeURIComponent(t));
+    let o = "";
+    for (let i = 0; i < b.length; i++) o += String.fromCharCode(b.charCodeAt(i) ^ KEYX.charCodeAt(i % KEYX.length));
+    return btoa(o).split("").reverse().join("");
+  };
+  const dec = (t) => {
+    const b = atob(t.split("").reverse().join(""));
+    let o = "";
+    for (let i = 0; i < b.length; i++) o += String.fromCharCode(b.charCodeAt(i) ^ KEYX.charCodeAt(i % KEYX.length));
+    return decodeURIComponent(escape(o));
+  };
+  let C = JSON.parse(LOCKED ? dec(RAW) : RAW);
+  const SUBJ = C.subject || "comp";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const AD = "٠١٢٣٤٥٦٧٨٩";
+  const n = (x) => String(x).replace(/\d/g, (d) => AD[d]);
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const shuffle = (a) => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.random() * (i + 1) | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const pick = (a, k) => shuffle(a).slice(0, k);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const hash = (s) => {
+    let h = 2166136261;
+    for (const ch of String(s)) {
+      h ^= ch.charCodeAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  };
+  const LET = ["أ", "ب", "ج", "د", "هـ", "و"];
+  const ORD = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة"];
+  const ORDM = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
+  const mdB = (s) => {
+    if (s == null) return "";
+    let t = esc(s);
+    t = t.replace(/==(.+?)==/g, "$1");
+    t = t.replace(/[A-Za-z0-9\u0391-\u03a9\u03b1-\u03c9\u221a\[\u2212(][A-Za-z0-9\u2080-\u2089\u2070-\u2079\u00b9\u00b2\u00b3\u2090-\u209c\u1d62\u207a-\u207f\u1d2c-\u1d6a\u02b0-\u02b8\u02e2\u1d9c\u0391-\u03a9\u03b1-\u03c9\u00b0\u221d\u2264\u2265\u2032'\u00b7.,+\-\u2212\u00d7\u00f7/^()\uE000\uE001\[\]\u21cc\u2192\u221a\u221e\u2248 =:{}]*[A-Za-z0-9\u2080-\u2089\u2070-\u2079\u00b9\u00b2\u00b3\u2090-\u209c\u1d62\u207a-\u207f\u1d2c-\u1d6a\u02b0-\u02b8\u02e2\u1d9c\u0391-\u03a9\u03b1-\u03c9\u00b0\u2032')\]\uE001\u221e}]/g, (m) => {
+      let lead = "", tail = "";
+      {
+        let a = 0;
+        for (const c of m) {
+          if (c === "(") a++;
+          else if (c === ")") a--;
+        }
+        if (a > 0 && m[0] === "(") {
+          lead = "(";
+          m = m.slice(1);
+        }
+      }
+      {
+        const st = [];
+        for (let i = 0; i < m.length; i++) {
+          if (m[i] === "(") st.push(i);
+          else if (m[i] === ")") st.pop();
+        }
+        if (st.length) {
+          tail = m.slice(st[0]);
+          m = m.slice(0, st[0]);
+          const w = m.match(/\s+$/);
+          if (w) {
+            tail = w[0] + tail;
+            m = m.slice(0, -w[0].length);
+          }
+        }
+      }
+      {
+        let a = 0;
+        for (const c of m) {
+          if (c === "(") a++;
+          else if (c === ")") a--;
+        }
+        if (a < 0 && m.endsWith(")")) {
+          tail = ")" + tail;
+          m = m.slice(0, -1);
+        }
+      }
+      if (!(m.length >= 3 && /[=\/\u00d7\u21cc\u2192\[]/.test(m)) && !(m[0] === "−" && m.length > 1)) return lead + m + tail;
+      let d = 0, pre = "", inn = "", post = "";
+      for (const ch of m) {
         if (ch === "") d = 1;
         else if (ch === "") {
           if (!d) {
@@ -12068,10 +12172,10 @@
     b: (b) => {
       let I1 = 32, I2 = 128, D = 1.8, x = 0.6;
       const draw = () => {
-        const E1 = I1 / (x * x), E2 = I2 / (D - x) ** 2;
-        const eq = Math.abs(E1 - E2) / Math.max(E1, E2) < 0.04;
+        const E12 = I1 / (x * x), E2 = I2 / (D - x) ** 2;
+        const eq = Math.abs(E12 - E2) / Math.max(E12, E2) < 0.04;
         const X = (v) => 30 + v / D * 400;
-        HM(b, '<div class="labbox"><p class="hint">فوتوميتر بقعة الزيت بين مصباحين. حرّك الفوتوميتر حتى <b>تختفي البقعة</b> (تتساوى شدة الاستضاءة على وجهيه)، عندها: '.concat(eqx("I₁/r₁² = I₂/r₂²"), '</p>\n  <svg viewBox="0 0 460 170" width="460" class="ph-svg"><rect x="20" y="120" width="420" height="10" fill="#94a3b8"/>').concat([0, 0.5, 1, 1.5].filter((v) => v <= D).map((v) => '<text x="'.concat(X(v), '" y="148" font-size="10" text-anchor="middle">').concat(n(v), " m</text>")).join(""), '\n   <g transform="translate(').concat(X(0), ' 80)"><circle r="').concat(8 + I1 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I1 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₁ = ').concat(n(I1), ' cd</text></g><g transform="translate(').concat(X(D), ' 80)"><circle r="').concat(8 + I2 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I2 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₂ = ').concat(n(I2), ' cd</text></g>\n   <g transform="translate(').concat(X(x), ' 80)"><rect x="-4" y="-34" width="8" height="74" fill="#f8fafc" stroke="#334155"/><circle r="10" fill="').concat(eq ? "#f8fafc" : E1 > E2 ? "#cbd5e1" : "#64748b", '" stroke="').concat(eq ? "#16a34a" : "#334155", '" stroke-width="').concat(eq ? 3 : 1, '"/></g></svg>\n  ').concat(sl("px", "موضع الفوتوميتر من المصباح الأول r₁ (m)", 0.1, D - 0.1, 0.01, x, "m", 2)).concat(sl("i1", "I₁ (cd)", 4, 200, 4, I1, "cd", 0)).concat(sl("i2", "I₂ (cd)", 4, 200, 4, I2, "cd", 0), '\n  <div class="ph-cards"><div class="panel"><small>E₁ = I₁/r₁²</small><b class="ltr">').concat(pf(E1, 1), ' Lux</b></div><div class="panel"><small>E₂ = I₂/r₂²</small><b class="ltr">').concat(pf(E2, 1), ' Lux</b></div><div class="panel"><small>الحالة</small><b>').concat(eq ? "✓ اختفت البقعة" : "البقعة ظاهرة", "</b></div></div>").concat(eq ? fbx(true, "تساوت الاستضاءة عند r₁ = ".concat(pf(x, 2), " m و r₂ = ").concat(pf(D - x, 2), " m.")) : "", "</div>"));
+        HM(b, '<div class="labbox"><p class="hint">فوتوميتر بقعة الزيت بين مصباحين. حرّك الفوتوميتر حتى <b>تختفي البقعة</b> (تتساوى شدة الاستضاءة على وجهيه)، عندها: '.concat(eqx("I₁/r₁² = I₂/r₂²"), '</p>\n  <svg viewBox="0 0 460 170" width="460" class="ph-svg"><rect x="20" y="120" width="420" height="10" fill="#94a3b8"/>').concat([0, 0.5, 1, 1.5].filter((v) => v <= D).map((v) => '<text x="'.concat(X(v), '" y="148" font-size="10" text-anchor="middle">').concat(n(v), " m</text>")).join(""), '\n   <g transform="translate(').concat(X(0), ' 80)"><circle r="').concat(8 + I1 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I1 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₁ = ').concat(n(I1), ' cd</text></g><g transform="translate(').concat(X(D), ' 80)"><circle r="').concat(8 + I2 / 12, '" fill="#fde047" opacity=".9"/><text y="').concat(-14 - I2 / 12, '" text-anchor="middle" font-size="11" font-weight="800">I₂ = ').concat(n(I2), ' cd</text></g>\n   <g transform="translate(').concat(X(x), ' 80)"><rect x="-4" y="-34" width="8" height="74" fill="#f8fafc" stroke="#334155"/><circle r="10" fill="').concat(eq ? "#f8fafc" : E12 > E2 ? "#cbd5e1" : "#64748b", '" stroke="').concat(eq ? "#16a34a" : "#334155", '" stroke-width="').concat(eq ? 3 : 1, '"/></g></svg>\n  ').concat(sl("px", "موضع الفوتوميتر من المصباح الأول r₁ (m)", 0.1, D - 0.1, 0.01, x, "m", 2)).concat(sl("i1", "I₁ (cd)", 4, 200, 4, I1, "cd", 0)).concat(sl("i2", "I₂ (cd)", 4, 200, 4, I2, "cd", 0), '\n  <div class="ph-cards"><div class="panel"><small>E₁ = I₁/r₁²</small><b class="ltr">').concat(pf(E12, 1), ' Lux</b></div><div class="panel"><small>E₂ = I₂/r₂²</small><b class="ltr">').concat(pf(E2, 1), ' Lux</b></div><div class="panel"><small>الحالة</small><b>').concat(eq ? "✓ اختفت البقعة" : "البقعة ظاهرة", "</b></div></div>").concat(eq ? fbx(true, "تساوت الاستضاءة عند r₁ = ".concat(pf(x, 2), " m و r₂ = ").concat(pf(D - x, 2), " m.")) : "", "</div>"));
         $("#px", b).oninput = (e) => {
           x = +e.target.value;
           const nowEq = Math.abs(I1 / (x * x) - I2 / (D - x) ** 2) / Math.max(I1 / (x * x), I2 / (D - x) ** 2) < 0.04;
@@ -13256,7 +13360,7 @@
     return '<svg class="circ" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#e6c65c" stroke-width="1.5">'.concat([0, 1, 2, 3, 4, 5, 6].map((i) => '<path d="M'.concat(-20 + i * 60, " 300 V").concat(200 - i * 12, " h").concat(40 + i * 6, " V").concat(80 + i * 10, ' h60" stroke-dasharray="400" stroke-dashoffset="400" style="animation:dash ').concat(3 + i * 0.4, "s ").concat(i * 0.3, 's ease forwards"/>')).join(""), '</g><g fill="#e6c65c">').concat([0, 1, 2, 3, 4, 5, 6].map((i) => '<circle cx="'.concat(80 + i * 60 + i * 6, '" cy="').concat(80 + i * 10, '" r="3"/>')).join(""), "</g></svg>");
   }
   function heroDevices() {
-    const it = SUBJ === "arb" ? [["book", "#5b6b1f", 20, 30, 0], ["balance", "#1f3a6e", 150, 10, 0.6], ["lamp", "#7b1e3a", 260, 40, 1.2], ["quill", "#8a6410", 80, 130, 0.3], ["pen", "#0f6f73", 210, 135, 0.9], ["scroll", "#3d4763", 320, 120, 1.5]] : SUBJ === "soc" ? [["globe", "#1e3a8a", 20, 30, 0], ["map", "#00A6A6", 150, 10, 0.6], ["clock", "#c9a227", 260, 40, 1.2], ["book", "#2563eb", 80, 130, 0.3], ["home", "#C62828", 210, 135, 0.9], ["star", "#334155", 320, 120, 1.5]] : SUBJ === "isl" ? [["book", "#1e3a8a", 20, 30, 0], ["star", "#c9a227", 150, 10, 0.6], ["heart", "#0e7490", 260, 40, 1.2], ["sun", "#2563eb", 80, 130, 0.3], ["users", "#1d4ed8", 210, 135, 0.9], ["moon", "#334155", 320, 120, 1.5]] : SUBJ === "math" ? [["calc", "#0891b2", 20, 30, 0], ["ruler", "#ea580c", 150, 10, 0.6], ["shapes", "#7c3aed", 260, 40, 1.2], ["chart", "#059669", 80, 130, 0.3], ["variable", "#db2777", 210, 135, 0.9], ["dice", "#ca8a04", 320, 120, 1.5]] : SUBJ === "phys" ? [["lens", "#0891b2", 20, 30, 0], ["bolt", "#ea580c", 150, 10, 0.6], ["thermo", "#dc2626", 260, 40, 1.2], ["gauge", "#7c3aed", 80, 130, 0.3], ["spring", "#16a34a", 210, 135, 0.9], ["prism", "#db2777", 320, 120, 1.5]] : SUBJ === "chem" ? [["atom", "#059669", 20, 30, 0], ["flask", "#ea580c", 150, 10, 0.6], ["ptable", "#16a34a", 260, 40, 1.2], ["beaker", "#7c3aed", 80, 130, 0.3], ["scale", "#2563eb", 210, 135, 0.9], ["burner", "#db2777", 320, 120, 1.5]] : SUBJ === "bio" ? [["microscope", "#059669", 20, 30, 0], ["cell", "#ea580c", 150, 10, 0.6], ["dna", "#16a34a", 260, 40, 1.2], ["leaf", "#7c3aed", 80, 130, 0.3], ["firstaid", "#2563eb", 210, 135, 0.9], ["flask", "#db2777", 320, 120, 1.5]] : [["cpu", "#059669", 20, 30, 0], ["slides", "#ea580c", 150, 10, 0.6], ["loop", "#16a34a", 260, 40, 1.2], ["globe", "#7c3aed", 80, 130, 0.3], ["shield", "#2563eb", 210, 135, 0.9], ["code", "#db2777", 320, 120, 1.5]];
+    const it = SUBJ === "eng" ? [["book", "#00808A", 20, 30, 0], ["globe", "#1F3A93", 150, 10, 0.6], ["sound", "#C62828", 260, 40, 1.2], ["users", "#B45309", 80, 130, 0.3], ["pen", "#6D28D9", 210, 135, 0.9], ["star", "#15803D", 320, 120, 1.5]] : SUBJ === "arb" ? [["book", "#5b6b1f", 20, 30, 0], ["balance", "#1f3a6e", 150, 10, 0.6], ["lamp", "#7b1e3a", 260, 40, 1.2], ["quill", "#8a6410", 80, 130, 0.3], ["pen", "#0f6f73", 210, 135, 0.9], ["scroll", "#3d4763", 320, 120, 1.5]] : SUBJ === "soc" ? [["globe", "#1e3a8a", 20, 30, 0], ["map", "#00A6A6", 150, 10, 0.6], ["clock", "#c9a227", 260, 40, 1.2], ["book", "#2563eb", 80, 130, 0.3], ["home", "#C62828", 210, 135, 0.9], ["star", "#334155", 320, 120, 1.5]] : SUBJ === "isl" ? [["book", "#1e3a8a", 20, 30, 0], ["star", "#c9a227", 150, 10, 0.6], ["heart", "#0e7490", 260, 40, 1.2], ["sun", "#2563eb", 80, 130, 0.3], ["users", "#1d4ed8", 210, 135, 0.9], ["moon", "#334155", 320, 120, 1.5]] : SUBJ === "math" ? [["calc", "#0891b2", 20, 30, 0], ["ruler", "#ea580c", 150, 10, 0.6], ["shapes", "#7c3aed", 260, 40, 1.2], ["chart", "#059669", 80, 130, 0.3], ["variable", "#db2777", 210, 135, 0.9], ["dice", "#ca8a04", 320, 120, 1.5]] : SUBJ === "phys" ? [["lens", "#0891b2", 20, 30, 0], ["bolt", "#ea580c", 150, 10, 0.6], ["thermo", "#dc2626", 260, 40, 1.2], ["gauge", "#7c3aed", 80, 130, 0.3], ["spring", "#16a34a", 210, 135, 0.9], ["prism", "#db2777", 320, 120, 1.5]] : SUBJ === "chem" ? [["atom", "#059669", 20, 30, 0], ["flask", "#ea580c", 150, 10, 0.6], ["ptable", "#16a34a", 260, 40, 1.2], ["beaker", "#7c3aed", 80, 130, 0.3], ["scale", "#2563eb", 210, 135, 0.9], ["burner", "#db2777", 320, 120, 1.5]] : SUBJ === "bio" ? [["microscope", "#059669", 20, 30, 0], ["cell", "#ea580c", 150, 10, 0.6], ["dna", "#16a34a", 260, 40, 1.2], ["leaf", "#7c3aed", 80, 130, 0.3], ["firstaid", "#2563eb", 210, 135, 0.9], ["flask", "#db2777", 320, 120, 1.5]] : [["cpu", "#059669", 20, 30, 0], ["slides", "#ea580c", 150, 10, 0.6], ["loop", "#16a34a", 260, 40, 1.2], ["globe", "#7c3aed", 80, 130, 0.3], ["shield", "#2563eb", 210, 135, 0.9], ["code", "#db2777", 320, 120, 1.5]];
     return '<svg viewBox="0 0 380 230">'.concat(it.map(([ic, c, x, y, d]) => '<g style="animation:float '.concat(3.2 + d, "s ").concat(d, 's ease-in-out infinite;transform-box:fill-box"><rect x="').concat(x, '" y="').concat(y, '" width="66" height="66" rx="18" fill="').concat(c, '" opacity=".95"/><rect x="').concat(x, '" y="').concat(y, '" width="66" height="66" rx="18" fill="url(#hg)"/><g transform="translate(').concat(x + 17, " ").concat(y + 17, ') scale(1.35)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">').concat(IC[ic], "</g></g>")).join(""), '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   }
   PAGES.dash = () => {
@@ -13270,7 +13374,7 @@
   };
   const unitCard = (u) => {
     const ls = LESSONS.filter((L) => L.u === u), pg = unitProg(u);
-    return '<a class="card ucard u'.concat(u.n, '" href="#/unit/').concat(u.n, '"><span class="num">').concat(UN(u), '</span><div class="ic lg">').concat(ui(u.ic || "book", 28), '</div><div class="eb" style="margin-top:12px">').concat(UL(u), "</div><h3>").concat(esc(u.t), '</h3><div class="en">').concat(esc(u.e), '</div><div class="row"><div class="bar" style="flex:1"><i style="width:').concat(pg, '%"></i></div><b style="font-size:13px">').concat(n(pg), '٪</b></div><div class="row" style="margin-top:6px">').concat(ONEU ? "" : '<span class="pill c">'.concat(n(u.chapters.length), " فصل</span>"), '<span class="pill c">').concat(n(ls.length), " دروس</span></div></a>");
+    return '<a class="card ucard u'.concat(u.n, '" href="#/unit/').concat(u.n, '"><span class="num">').concat(UN(u), '</span><div class="ic lg">').concat(ui(u.ic || "book", 28), '</div><div class="eb" style="margin-top:12px">').concat(UL(u), "</div><h3>").concat(esc(u.t), '</h3><div class="en">').concat(esc(u.e), '</div><div class="row"><div class="bar" style="flex:1"><i style="width:').concat(pg, '%"></i></div><b style="font-size:13px">').concat(n(pg), '٪</b></div><div class="row" style="margin-top:6px">').concat(ONEU ? "" : '<span class="pill c">'.concat(n(u.chapters.length), " فصل</span>"), '<span class="pill c">').concat(n(ls.length), " ").concat(ls.length > 10 ? "درسًا" : "دروس", "</span></div></a>");
   };
   function dailyCard() {
     const q = dailyQ();
@@ -13631,7 +13735,7 @@
         case "html":
           return h + "<ul>".concat(s.parts.map((x) => '<li><b class="ltr">'.concat(esc(x.tag), "</b> ").concat(esc(x.t), ": ").concat(md(x.d), "</li>")).join(""), "</ul>");
         default:
-          return "";
+          return typeof e1Sh === "function" && E1 ? e1Sh(s, h) : "";
       }
     };
     $("#view").innerHTML = '<div class="noprint row" style="margin-bottom:14px">'.concat(back("lesson/" + L.id, "رجوع إلى الدرس"), '<span class="sp"></span><button class="btn" onclick="print()">').concat(ui("print", 18), ' طباعة / حفظ PDF</button></div>\n  <article class="sheet"><div class="hd"><span>منصة ').concat(esc(C.title), " – ").concat(esc(C.grade), "</span><span>").concat(esc(p.name || ""), "</span></div><h1>ورقة مراجعة: ").concat(esc(l.t), "</h1><p><b>الفكرة الرئيسة:</b> ").concat(md(l.idea || ""), "</p>\n  ").concat((l.vocab || []).length ? "<p><b>المفردات:</b> ".concat(l.vocab.map(([a, e]) => "".concat(esc(a), ' <span class="ltr">(').concat(esc(e), ")</span>")).join(" — "), "</p>") : "", "\n  ").concat(l.slides.filter((s) => s.s !== "lab").map((s) => typeof a4Sh === "function" ? a4Sh(s, blk) : blk(s)).join(""), "\n  ").concat((l.check || []).length ? '<h3 style="border-top:2px solid #1e3a8a;padding-top:10px;margin-top:18px">أختبر معلوماتي</h3><ol>'.concat(l.check.map((c) => "<li><b>".concat(esc(c.q), "</b><br>").concat(md(c.a), "</li>")).join(""), "</ol>") : "", '\n  <p style="margin-top:20px;font-size:12px;color:#777;text-align:center">').concat(esc(C.role || "إعداد"), ": ").concat(esc(C.author), "</p></article>");
@@ -14542,7 +14646,7 @@
     math: [[/كسر|كسور/, "🍕"], [/النسبة|نسبة|تناسب|مئوي/, "💯"], [/الأس|أسس|قوى|جذر/, "🔢"], [/معادل|متباين|مجهول/, "⚖️"], [/مثلث|زاوي|هندس|مستقيم|مضلع/, "📐"], [/دائرة|محيط/, "⭕"], [/مساحة|حجم|مجسم|مكعب/, "🧊"], [/إحصاء|تمثيل|مدرج|قطاع/, "📊"], [/احتمال|تجربة/, "🎲"], [/مجموعة|مجموعات/, "🧺"], [/إحداث|مستوي|دالة|دوال/, "📈"], [/عدد|أعداد|صحيح|نسبي/, "🔢"]],
     gen: [[/حضارة|العصر|القديم/, "🏛️"], [/حرب|معركة|جيش|ثورة/, "⚔️"], [/الدولة |دولة |خليفة|خلافة|سلطان|الملك /, "👑"], [/خريطة|جغراف|نهر/, "🗺️"], [/الكتاب|قراءة|القراءة|الأدب|الشعر/, "📖"], [/إسلام|نبي|قرآن/, "🕌"], [/اكتشاف|تلسكوب/, "🔭"], [/زمن|الوقت|الساعة/, "⏰"]]
   };
-  const IGS = { comp: ["💻", "🖱️", "🌐", "💾", "🧑‍💻", "📁"], bio: ["🔬", "🧬", "🌿", "🦠", "🫀", "🐾"], chem: ["⚗️", "🧪", "⚛️", "💧", "🔥", "🧫"], phys: ["🚀", "⚡", "💡", "🧲", "🔭", "⚙️"], math: ["📐", "🔢", "📊", "➗", "🧮", "📏"] };
+  const IGS = { comp: ["💻", "🖱️", "🌐", "💾", "🧑‍💻", "📁"], bio: ["🔬", "🧬", "🌿", "🦠", "🫀", "🐾"], chem: ["⚗️", "🧪", "⚛️", "💧", "🔥", "🧫"], phys: ["🚀", "⚡", "💡", "🧲", "🔭", "⚙️"], eng: ["🔤", "📖", "🗣️", "✏️", "🌍", "💬"], math: ["📐", "🔢", "📊", "➗", "🧮", "📏"] };
   const igAll = (t) => {
     t = igTxt(t);
     const o = IGE[SUBJ] ? [SUBJ, "gen"] : Object.keys(IGE), r = [];
@@ -15510,7 +15614,7 @@
       round();
     }
   }
-  const GUARD = () => SUBJ === "soc" ? { t: "حارس الآثار", base: "home", foe: "alert", d: gv("لصوص الآثار يقتربون من المتحف! أجب بصحة لتحمي كنوز الحضارة.", "لصوص الآثار يقتربون من المتحف! أجيبي بصحة لتحمي كنوز الحضارة.") } : SUBJ === "arb" ? { t: "حارس الضاد", base: "quill", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "isl" ? { t: "حارس القيم", base: "book", foe: "alert", d: gv("أخطاء تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "bio" ? { t: "حارس الخلية", base: "cell", foe: "virus", d: gv("الفيروسات تهاجم الخلية! أجب بسرعة وصحة لتطلق الأجسام المضادة وتحميها.", "الفيروسات تهاجم الخلية! أجيبي بسرعة وصحة لتطلقي الأجسام المضادة وتحميها.") } : SUBJ === "math" ? { t: "حارس الأعداد", base: "calc", foe: "bug", d: gv("أخطاء حسابية تهاجم آلتك الحاسبة! أجب بصحة لتصحّحها قبل أن تصل.", "أخطاء حسابية تهاجم آلتك الحاسبة! أجيبي بصحة لتصحّحيها قبل أن تصل.") } : SUBJ === "chem" ? { t: "حارس المختبر", base: "flask", foe: "alert", d: gv("ملوِّثات تقترب من دورقك! أجب بصحة لتعادلها قبل أن تصل.", "ملوِّثات تقترب من دورقك! أجيبي بصحة لتعادليها قبل أن تصل.") } : SUBJ === "phys" ? { t: "حارس الطاقة", base: "atom", foe: "bolt", d: gv("شحنات شاردة تقترب من مفاعلك! أجب بصحة لتعترضها.", "شحنات شاردة تقترب من مفاعلك! أجيبي بصحة لتعترضيها.") } : { t: "حارس الحاسوب", base: "monitor", foe: "bug", d: gv("الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.", "الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.") };
+  const GUARD = () => SUBJ === "eng" ? { t: "حارس الكلمات", base: "book", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "soc" ? { t: "حارس الآثار", base: "home", foe: "alert", d: gv("لصوص الآثار يقتربون من المتحف! أجب بصحة لتحمي كنوز الحضارة.", "لصوص الآثار يقتربون من المتحف! أجيبي بصحة لتحمي كنوز الحضارة.") } : SUBJ === "arb" ? { t: "حارس الضاد", base: "quill", foe: "alert", d: gv("أخطاء اللغة تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء اللغة تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "isl" ? { t: "حارس القيم", base: "book", foe: "alert", d: gv("أخطاء تقترب من كتابك! أجب بصحة لتصدّها قبل أن تصل.", "أخطاء تقترب من كتابك! أجيبي بصحة لتصدّيها قبل أن تصل.") } : SUBJ === "bio" ? { t: "حارس الخلية", base: "cell", foe: "virus", d: gv("الفيروسات تهاجم الخلية! أجب بسرعة وصحة لتطلق الأجسام المضادة وتحميها.", "الفيروسات تهاجم الخلية! أجيبي بسرعة وصحة لتطلقي الأجسام المضادة وتحميها.") } : SUBJ === "math" ? { t: "حارس الأعداد", base: "calc", foe: "bug", d: gv("أخطاء حسابية تهاجم آلتك الحاسبة! أجب بصحة لتصحّحها قبل أن تصل.", "أخطاء حسابية تهاجم آلتك الحاسبة! أجيبي بصحة لتصحّحيها قبل أن تصل.") } : SUBJ === "chem" ? { t: "حارس المختبر", base: "flask", foe: "alert", d: gv("ملوِّثات تقترب من دورقك! أجب بصحة لتعادلها قبل أن تصل.", "ملوِّثات تقترب من دورقك! أجيبي بصحة لتعادليها قبل أن تصل.") } : SUBJ === "phys" ? { t: "حارس الطاقة", base: "atom", foe: "bolt", d: gv("شحنات شاردة تقترب من مفاعلك! أجب بصحة لتعترضها.", "شحنات شاردة تقترب من مفاعلك! أجيبي بصحة لتعترضيها.") } : { t: "حارس الحاسوب", base: "monitor", foe: "bug", d: gv("الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.", "الفيروسات تقترب من حاسوبك! كل إجابة صحيحة تطلق شعاع الجدار الناري وتدمّر أقرب فيروس.") };
   function guardGame(B, _, key, ch) {
     const pool = gPool(ch);
     const G = GUARD();
@@ -15997,28 +16101,216 @@
     LSQ = LSQ || new Set(QB().map((x) => String(x.ls || "").replace("-", "-1-")));
     return LSQ.has(L.id);
   };
-  const cusLs = (c) => c && c.ls && c.pg ? LESSONS.find((L) => L.id === c.ls) : null;
-  const lsTpl = (pg) => {
-    if (!ONEU || !pg || !C.lsT) return null;
-    const L = LESSONS.filter((z) => {
+  const lsTpl = (pg, lss) => {
+    if (!ONEU || !(pg || lss) || !C.lsT) return null;
+    const L = lss ? LESSONS.filter((z) => lss.includes(z.id)) : LESSONS.filter((z) => {
       const r = lsPg(z);
       return r && r[0] <= pg[1] && r[1] >= pg[0];
     });
     const b = [...new Set(L.map((z) => z.l.br))];
-    return b.length === 1 ? C.lsT[b[0]] : null;
+    if (b.length === 1) return C.lsT[b[0]];
+    if (!lss) return null;
+    const T = b.map((x) => C.lsT[x]).filter(Boolean);
+    if (T.length !== b.length) return null;
+    const o = [];
+    for (let i = 0; o.length < Math.max(4, T.length) && i < 6; i++) T.forEach((t) => {
+      if (t[i] && o.length < Math.max(4, T.length)) o.push(t[i]);
+    });
+    return o;
+  };
+  const cusLss = (c) => {
+    if (!c) return null;
+    let a = Array.isArray(c.lss) ? c.lss : c.ls ? [c.ls] : [];
+    const L = LESSONS.filter((z) => a.includes(z.id));
+    if (!L.length) return null;
+    const h = L[0].ch;
+    return L.filter((z) => z.ch === h).map((z) => z.id);
+  };
+  let QLS = null;
+  function qLes(x) {
+    if (/^\d+-\d+-\d+$/.test(x.ls || "")) return x.ls;
+    if (ONEU && /^\d+-\d+$/.test(x.ls || "")) return String(x.ls).replace("-", "-1-");
+    if (!QLS) {
+      QLS = {};
+      const per = CHS.map((ch) => LESSONS.filter((L) => L.ch === ch)), tk = per.map((P2) => P2.map((L) => new Set(exToks(JSON.stringify([L.l.t, L.l.idea, L.l.vocab, L.l.slides, L.l.check]).replace(/[{}"\[\]:,]/g, " ")))));
+      const df = tk.map((ls) => {
+        const m = {};
+        ls.forEach((S2) => S2.forEach((t) => m[t] = (m[t] || 0) + 1));
+        return m;
+      }), nq = (s) => norm(tidy(String(s || ""))).replace(/[^\u0621-\u064Aa-z0-9]/g, "");
+      const own = {};
+      CHS.forEach((ch) => (ch.c.bank || []).forEach((q) => {
+        if (q.ls) own[ch.id + "|" + nq(q.q)] = q.ls;
+      }));
+      QB().forEach((q) => {
+        const ci = q.c - 1, P2 = per[ci];
+        if (!P2 || !P2.length) return;
+        const o = own[CHS[ci].id + "|" + nq(q.q)];
+        if (o && P2[o - 1]) {
+          QLS[q.id] = P2[o - 1].id;
+          return;
+        }
+        let ix = P2.map((_, i) => i);
+        if (q.pg && typeof lsPg === "function") {
+          const f = ix.filter((i) => {
+            const r = lsPg(P2[i]);
+            return r && r[0] <= q.pg && r[1] >= q.pg;
+          });
+          if (f.length) ix = f;
+        }
+        let best = ix[0], bs = -1;
+        if (ix.length > 1) {
+          const T = new Set(exToks([q.q, q.a, (q.o || []).join(" ")].join(" ")));
+          ix.forEach((i) => {
+            let sc = 0;
+            T.forEach((t) => {
+              if (tk[ci][i].has(t)) sc += 1 / (df[ci][t] || 1);
+            });
+            if (sc > bs) {
+              bs = sc;
+              best = i;
+            }
+          });
+        }
+        QLS[q.id] = P2[best].id;
+      });
+    }
+    return QLS[x.id] || "";
+  }
+  const cusLsT = (a) => {
+    const L = LESSONS.filter((z) => a.includes(z.id)), h = L[0].ch, all = LESSONS.filter((z) => z.ch === h);
+    return (L.length === 1 ? "الدرس «".concat(L[0].l.t, "»") : L.length === all.length ? "جميع دروس" : "الدروس: " + L.map((z) => "«".concat(z.l.t, "»")).join("، ")) + (L.length === all.length && L.length > 1 ? " " : " – ") + (ONEU ? UL(h.u) : "الفصل " + ORDM[h.c.no || CHS.indexOf(h) + 1]);
   };
   const exCus = () => {
     const c = LS.get("excus", null);
     if (!c) return null;
-    const pg = pgOK(c.pg) ? c.pg : null;
-    if (pg && cusLs(c)) pg.ls = c.ls;
-    const ch = pg ? pgChs(pg) : c.ch || [];
+    const lss = cusLss(c), pg = !lss && pgOK(c.pg) ? c.pg : null;
+    const ch = lss ? [CHS.indexOf(LESSONS.find((z) => z.id === lss[0]).ch) + 1] : pg ? pgChs(pg) : c.ch || [];
     if (!ch.length) return null;
     const big = c.kind !== "mon";
-    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || kBase(big ? "big" : "mon"), ch: ch.slice().sort((a, b) => a - b), pg, scope: pg ? (cusLs(c) ? "الدرس «".concat(cusLs(c).l.t, "» – ") : "") + "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg) || exTpl(big ? "big" : "mon"), cus: 1 };
+    return { id: "cus", t: "امتحان من اختياري", term: "امتحان مخصص", kind: big ? "mid" : "mon", min: +c.min || kBase(big ? "big" : "mon"), ch: ch.slice().sort((a, b) => a - b), pg, lss, scope: lss ? cusLsT(lss) : pg ? "الكتاب من الصفحة ".concat(pgN(pg[0]), " إلى الصفحة ").concat(pgN(pg[1])) : exScopeTxt(ch), choose: big && !ONEU ? 5 : 0, qs: lsTpl(pg, lss) || exTpl(big ? "big" : "mon"), cus: 1 };
+  };
+  const MCAP = { mc: 4, tf: 4, fill: 4, short: 5, def: 6, why: 6, form: 4, bal: 5, mean: 3 }, mCap = (k) => MCAP[k] || 10;
+  const CMAT = {};
+  function cusMat(e) {
+    const over = (F) => e.eq || F.qs.some((q) => q.some((p) => p.m > mCap(p.k) && !e.qs.some((z) => z.some((o) => o.k === p.k && o.m >= p.m && p.items.length >= o.of))));
+    if (!over(genForm(e, 1))) return e;
+    const ck = [e.kind, e.min, e.fk || "", e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
+    if (CMAT[ck]) return CMAT[ck];
+    const PR = {};
+    e.qs.concat(exTpl("big")).flat().forEach((p) => {
+      if (!p.ks && !p.L && !p.lsq) PR[p.k + "|" + (p.tg || "")] = PR[p.k + "|" + (p.tg || "")] || p;
+    });
+    const cnt = {};
+    QE(e).forEach((x) => {
+      const k = x.k + "|" + (x.tg || "");
+      if ((e.eq ? PR[k] && x.k !== "wr" : PR[k] || !x.tg) && exPoolOK(e, x, x.k, { k: x.k, tg: x.tg })) {
+        (cnt[k] = cnt[k] || /* @__PURE__ */ new Set()).add(x.dg || x.id);
+      }
+    });
+    if (e.eq) Object.keys(cnt).forEach((k) => {
+      const A = [...cnt[k]], v = A.filter((g) => /^v:/.test(g)).length;
+      const z = Math.floor((A.length - v + v * (k === "mc|" ? 0.4 : 0.42)) * (e.sh || 1));
+      if (z < A.length) cnt[k] = { size: z };
+      if (!z) delete cnt[k];
+    });
+    const K = Object.keys(cnt).map((k) => ({ k, n: cnt[k].size, p: PR[k] || { k: k.split("|")[0] } })).sort((a, b) => b.n - a.n);
+    if (!K.length) return e;
+    const T0 = exTotal(e), cap = K.reduce((a, x) => a + x.n * mCap(x.p.k), 0), need0 = e.qs.reduce((a, q) => a + q.reduce((b, p) => b + p.need, 0), 0) / e.qs.length * (e.choose || e.qs.length);
+    const Ts = [T0, ...(e.eq ? [4, 3, 2, 1].map((z) => z * e.eq) : [60, 50, 40, 30, 25, 20, 15, 10, 5]).filter((t) => t < T0 && t <= cap)];
+    for (const T of Ts) {
+      if (T > cap) continue;
+      for (const c of [5, 4, 3, 2, 1]) {
+        if (T % c || c > e.qs.length || e.eq && T / c !== e.eq) continue;
+        const M = T / c, left = {};
+        K.forEach((x) => left[x.k] = x.n);
+        const Q = [];
+        for (let i = 0; i < c; i++) {
+          const A = K.filter((x) => left[x.k] > 0).sort((a, b) => left[b.k] - left[a.k]);
+          let best = null;
+          const w = Math.max(2, need0 / c);
+          const nOf = (x) => {
+            const o = [];
+            const top = Math.min(left[x.k], 7);
+            for (let z = 1; z <= Math.min(6, top); z++) o.push(z);
+            return o;
+          };
+          for (let a = 0; a < A.length; a++) {
+            for (const z of nOf(A[a])) {
+              if (M % z === 0 && M / z <= mCap(A[a].p.k)) {
+                const cost = Math.abs(z - w) + 1.5 + (A.length > 1 ? 1 : 0);
+                if (!best || cost < best.cost) best = { cost, q: [[A[a], z, M / z]] };
+              }
+              for (let b = a + 1; b < A.length; b++) for (const y of nOf(A[b])) for (let m = 1; m <= mCap(A[a].p.k) && m * z < M; m++) {
+                const r = M - m * z;
+                if (r % y === 0 && r / y <= mCap(A[b].p.k)) {
+                  const cost = Math.abs(z + y - w) + 0.15 * Math.abs(m * z - M / 2) + (z < 2) + (y < 2);
+                  if (!best || cost < best.cost) best = { cost, q: [[A[a], z, m], [A[b], y, r / y]] };
+                }
+              }
+            }
+          }
+          if (!best) break;
+          best.q.forEach(([x, z]) => left[x.k] -= Math.min(left[x.k], z + 1));
+          Q.push(best.q.map(([x, z, m]) => __spreadProps(__spreadValues({}, x.p), { alt: void 0, need: z, of: z + 1, m })));
+        }
+        if (Q.length !== c) continue;
+        const f = (x) => __spreadProps(__spreadValues({}, e), { qs: x, choose: 0, note: "أجب عن جميع الأسئلة.", fk: "m" + T + "-" + c });
+        let ok = f(Q);
+        const pr = e.pre || [], G = (e.eq ? [1, 2, 7, 42, 99] : [1, 7, 99]).map((sd) => {
+          if (!pr.length) return genForm(ok, sd);
+          const F = genForm(__spreadProps(__spreadValues({}, ok), { qs: pr.concat(ok.qs), fk: ok.fk + "p" }), sd);
+          return { qs: F.qs.slice(pr.length) };
+        });
+        if (G.some((F) => F.qs.length !== c || F.qs.some((q, i) => q.length !== Q[i].length || q.some((p, j) => p.items.length < Q[i][j].need)))) continue;
+        ok = f(Q.map((q, i) => q.map((p, j) => __spreadProps(__spreadValues({}, p), { of: Math.min(...G.map((F) => F.qs[i][j].items.length)) }))));
+        ok.fk += "z";
+        return CMAT[ck] = ok;
+      }
+    }
+    return CMAT[ck] = e;
+  }
+  const EMAT = {};
+  const cusEng = (e) => {
+    const ok = (x, sd) => {
+      const F = genForm(x, sd);
+      return F.qs.length === x.qs.length && F.qs.every((q, i) => q.length === x.qs[i].length && q.every((p, j) => p.items.length >= p.need && p.m <= mCap(p.k)));
+    };
+    const SD = [1, 2, 3, 7, 42, 99];
+    if (SD.every((s) => ok(e, s))) return e;
+    const ck = [e.kind, e.min, e.fk || "", e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
+    if (EMAT[ck]) return EMAT[ck];
+    let alt = null;
+    const c0 = e.qs.length;
+    for (const kd of e.kind === "mon" ? ["mon", "big"] : ["big"]) for (const rdOn of [1, 0]) for (const sh of [1, 0.75, 0.55, 0.4]) {
+      const rd = exTpl(kd)[0], B = qTot(rd);
+      if (rdOn && !SD.every((s) => ok(__spreadProps(__spreadValues({}, e), { qs: [rd], fk: "rd" + kd }), s))) break;
+      const b = __spreadProps(__spreadValues({}, e), { qs: e.qs.filter((q) => !q.some((p) => p.lsq)).slice(0, c0 - rdOn), fk: (e.fk || "") + "e" + kd + sh + rdOn, eq: B, sh, pre: rdOn ? [rd] : [] }), x = cusMat(b);
+      if (x === b) continue;
+      const r = __spreadProps(__spreadValues({}, x), { qs: (rdOn ? [rd] : []).concat(x.qs), choose: 0, note: void 0, fk: (x.fk || "") + kd + sh + rdOn });
+      if (!SD.every((s) => ok(r, s))) continue;
+      if (r.qs.length > 1) return EMAT[ck] = r;
+      alt = alt || r;
+    }
+    if (!alt) for (const kd of ["mon", "big"]) {
+      const r = __spreadProps(__spreadValues({}, e), { qs: [exTpl(kd)[0]], choose: 0, note: void 0, fk: "only" + kd });
+      if (SD.every((s) => ok(r, s))) {
+        alt = r;
+        break;
+      }
+    }
+    return EMAT[ck] = alt || e;
   };
   const cusFit = (e) => {
-    if (!e || SUBJ === "arb") return e;
+    if (!e || SUBJ === "arb" && !e.lss) return e;
+    if (SUBJ === "eng") {
+      const m = cusEng(e);
+      if (m !== e) return m;
+    }
+    if (SUBJ !== "arb") {
+      const m = cusMat(e);
+      if (m !== e) return m;
+    }
     const Q = genForm(e, 1).qs;
     if (!Q.length || Q.length === e.qs.length && Q.every((q, i) => q.length === e.qs[i].length)) return e;
     const qs = Q.map((q) => q.map((_a) => {
@@ -16084,7 +16376,6 @@
     return QPG[x.id];
   }
   const qIn = (x, pg) => {
-    if (pg.ls && /^\d+-\d+-\d+$/.test(x.ls || "")) return x.ls === pg.ls;
     const r = qPg(x);
     return !r || r[0] <= pg[1] && r[1] >= pg[0];
   };
@@ -16157,7 +16448,7 @@
     const f = e.min / base;
     if (FITK) return __spreadProps(__spreadValues({}, e), { fit: f });
     if (f < 1) return exFit1(e, f, 0);
-    const mk = [e.id, e.min, e.kind, e.ch.join(), e.pg ? e.pg.join("-") + (e.pg.ls || "") : ""].join("|");
+    const mk = [e.id, e.min, e.kind, e.ch.join(), e.lss ? e.lss.join() : e.pg ? e.pg.join("-") : ""].join("|");
     if (FITM[mk]) return FITM[mk];
     const b = __spreadProps(__spreadValues({}, e), { fit: 1, fk: "b" });
     let F = null;
@@ -16208,13 +16499,13 @@
         }
         const pw = q.map((p, j) => ns[j] * (KW_T[p.k] || 2)), W = pw.reduce((a, b) => a + b, 0);
         const mk = (j, left) => {
-          if (j === q.length - 1) return left >= ns[j] && left * 2 % ns[j] === 0 ? [[left]] : [];
+          if (j === q.length - 1) return left >= ns[j] && left % ns[j] === 0 ? [[left]] : [];
           const o = [];
-          for (let v = 1; v < left; v++) if (v >= ns[j] && v * 2 % ns[j] === 0) mk(j + 1, left - v).forEach((t) => o.push([v, ...t]));
+          for (let v = 1; v < left; v++) if (v >= ns[j] && v % ns[j] === 0) mk(j + 1, left - v).forEach((t) => o.push([v, ...t]));
           return o;
         };
         mk(0, M).forEach((ms) => {
-          const cost = Math.abs(W - w) + 0.3 * q.reduce((a, p, j) => a + Math.abs(ns[j] - p.need), 0) + (f < 1 ? 20 : 8) * ms.reduce((a, v, j) => a + Math.abs(v / M - pw[j] / W), 0) + (T === 100 ? 0.8 * ms.filter((v, j) => v % ns[j]).length : 0);
+          const cost = Math.abs(W - w) + 0.3 * q.reduce((a, p, j) => a + Math.abs(ns[j] - p.need), 0) + (f < 1 ? 20 : 8) * ms.reduce((a, v, j) => a + Math.abs(v / M - pw[j] / W), 0) + 3 * ms.reduce((a, v, j) => a + Math.max(0, v / ns[j] - mCap(q[j].k)), 0);
           if (!best || cost < best.cost - 1e-9) best = { cost, ns, ms };
         });
       };
@@ -16366,7 +16657,7 @@
       return !!k && (a === k || arHas(v, k) || exStrip(a) === exStrip(k) || k.includes(a) && a.length >= Math.max(3, k.length * 0.6));
     });
   };
-  const r5 = (x) => Math.round(x * 2) / 2;
+  const r5 = (x) => Math.round(x), rP = (x, m) => Math.min(Math.max(m - 1, 0), Math.round(x));
   const SUBD = "₀₁₂₃₄₅₆₇₈₉";
   const fNz = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AD.indexOf(d)).replace(/[₀-₉]/g, (d) => SUBD.indexOf(d)).replace(/[\s·.]/g, "").replace(/[（]/g, "(").replace(/[）]/g, ")");
   const nucF = (f) => !!window.NUCC && NUCC.is(f), orgF = (f) => !!window.ORGC && (/[-=≡]/.test(f) || nucF(f));
@@ -16426,13 +16717,17 @@
     const h = (x) => exHas(v, x) || /^فعل /.test(exNs(x)) && exHas(v, exNs(x).slice(4)), z = Z.filter(h).length;
     if (z === Z.length) {
       const t = K.filter(h).length, need = Math.max(1, Math.ceil(K.length * 0.6));
-      return t >= need ? m : Math.min(m, r5(t / need * m));
+      return t >= need ? m : rP(t / need * m, m);
     }
     const Y = K.filter((x) => !Z.includes(x));
     return Math.min(m, r5(m * (0.7 * z / Z.length + 0.3 * (Y.length ? Y.filter(h).length / Y.length : z / Z.length))));
   }
   function exGrade(it, v, m) {
     const k = it.k;
+    if (SUBJ === "eng") {
+      const g = e1Grade(it, v, m);
+      if (g != null) return g;
+    }
     if (k === "mc") return v === it.a ? m : 0;
     if (k === "tf") {
       const b = v && typeof v === "object" ? v.b : v;
@@ -16443,12 +16738,12 @@
       const K2 = [...new Set(exToks(it.fix).filter((x) => x.length >= 3))];
       const T = exToks(fx2);
       const hit2 = K2.filter((K1) => T.some((S2) => S2 === K1 || S2.length >= 3 && (S2.includes(K1) || K1.includes(S2)))).length;
-      return hit2 >= Math.max(1, Math.ceil(K2.length * 0.4)) ? m : r5(m * 0.6);
+      return hit2 >= Math.max(1, Math.ceil(K2.length * 0.4)) ? m : m > 1 ? rP(m * 0.6, m) : tidy(fx2) ? 1 : 0;
     }
     if (SUBJ === "arb" && (k === "fill" || k === "short") && String(it.a).includes("،") && (it.q.match(/\.{4,}|…{2,}/g) || []).length > 1) {
       const A = String(it.a).split("،").map((x) => x.trim()).filter(Boolean);
       const h = A.filter((x) => exHas(v, x) || exFill(v, x)).length;
-      return h === A.length ? m : Math.min(m, r5(h / A.length * m));
+      return h === A.length ? m : rP(h / A.length * m, m);
     }
     if (k === "fill" || k === "short") return exFill(v, it.a) ? m : 0;
     if (k === "form") return exForm(v, it.a) ? m : 0;
@@ -16463,9 +16758,9 @@
     }
     const hit = K.filter((x) => exHas(v, x)).length;
     const need = Math.max(1, Math.ceil(K.length * 0.6));
-    return hit >= need ? m : Math.min(m, r5(hit / need * m));
+    return hit >= need ? m : rP(hit / need * m, m);
   }
-  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? ((x) => orgF(x) ? "⟦" + x + "⟧" : x)(String(it.a).split("|")[0]) : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
+  const exKey = (it) => it.k === "num" ? numTxt(it) + (it.sol ? " — الحل: " + it.sol : "") : it.k === "bal" ? balTxt(it, it.a) : it.k === "form" ? ((x) => orgF(x) ? "⟦" + x + "⟧" : x)(String(it.a).split("|")[0]) : it.k === "mc" ? "".concat(LET[it.a], ") ").concat(it.o[it.a]) : it.k === "tf" ? it.a ? "✓ العبارة صحيحة" : "✗ العبارة خاطئة" + (it.fix ? " — التصحيح: " + it.fix : "") : it.k === "fill" || it.k === "short" || SUBJ === "eng" && it.k !== "wr" ? String(it.a).split("|")[0] : it.k === "mth" && SUBJ === "arb" ? "مثال (تُقبل كلّ جملة صحيحة غيره): " + it.a : it.a;
   const exCls = (e) => "u" + (e.kind === "fin" ? 4 : e.kind === "mid" ? 2 : Math.min(4, Math.ceil(e.ch[0] / 2.3)));
   const qTot = (q) => q.reduce((a, p) => a + p.need * p.m, 0);
   const exTotal = (e) => {
@@ -16484,6 +16779,10 @@
   const partTitle = (p) => SUBJ === "arb" ? a4Pt(p, partTitle0(p)) : partTitle0(p);
   const partTitle0 = (p) => {
     if (p.t) return p.t;
+    if (SUBJ === "eng") {
+      const z = e1Pt(p);
+      if (z) return z;
+    }
     const N = "(".concat(NUMW[p.need], ") فقط");
     return p.k === "def" ? "عرّف ".concat(N, " مما يأتي:") : p.k === "why" ? "علّل ".concat(N, " مما يأتي:") : p.k === "fill" ? "املأ الفراغات الآتية بما يناسبها ".concat(N, ":") : p.k === "mc" ? "اختر الإجابة الصحيحة لـ".concat(N, " مما يأتي:") : p.k === "tf" ? "ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة مع تصحيح الخطأ إن وُجد، أجب عن ".concat(N, ":") : p.k === "short" ? "أجب عن ".concat(N, " مما يأتي بإيجاز:") : p.k === "form" && (p.items || []).some((x) => nucF(x.a)) ? p.items.every((x) => nucF(x.a)) ? "اكتب الرمز النووي المطلوب أو المفقود لـ".concat(N, " مما يأتي (عدد الكتلة/العدد الذري ثم الرمز):") : "اكتب الصيغة أو الرمز النووي المطلوب لـ".concat(N, " مما يأتي:") : p.k === "form" ? "اكتب الصيغة الكيميائية لـ".concat(N, " من المركبات الآتية:") : p.k === "bal" ? "زن ".concat(N, " من المعادلات الكيميائية الآتية:") : p.k === "num" ? SUBJ === "math" ? "جد الناتج أو قيمة المجهول لـ".concat(N, " مما يأتي:") : "حُلّ ".concat(N, " من المسائل الآتية (اكتب الناتج عددًا بوحدته المعطاة):") : p.k === "prac" ? "اكتب الخطوات أو الخوارزمية لـ".concat(N, " مما يأتي:") : p.k === "exp" ? "أجب عن ".concat(N, " مما يأتي بشكل وافٍ:") : "أجب عن ".concat(N, " مما يأتي:");
   };
@@ -16512,7 +16811,7 @@
   const FORMS = {};
   function genForm(e, seed, L) {
     L = L || 0;
-    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.pg ? e.pg.join("-") + (e.pg.ls ? "@" + e.pg.ls : "") + ":" : "") + seed + (e.fit ? "t" + e.min + (e.fk || "") : "") + (L ? "~" + MDL[L] : "");
+    const ck = e.id + ":" + e.ch.join(",") + ":" + e.kind + ":" + (e.lss ? "@" + e.lss.join() + ":" : e.pg ? e.pg.join("-") + ":" : "") + seed + (e.fit || e.fk ? "t" + e.min + (e.fk || "") : "") + (L ? "~" + MDL[L] : "");
     if (FORMS[ck]) return FORMS[ck];
     const AV = {};
     for (let j = 0; j < L; j++) genForm(exL(e.e0 || e, j), seed, j).src.forEach((i) => AV[i] = (AV[i] || 0) + 1);
@@ -16526,7 +16825,7 @@
     const pool = (k, pp) => {
       const pk = k + "|" + (pp && pp.tg || "") + "|" + (pp && pp.ks || "") + "|" + (pp && pp.L || "");
       if (pools[pk]) return pools[pk];
-      const S2 = shuf(QB().filter((x) => exPoolOK(e, x, k, pp)), R);
+      const S2 = shuf(QE(e).filter((x) => exPoolOK(e, x, k, pp)), R);
       const cnt = {};
       const tag = S2.map((x) => {
         cnt[x.c] = (cnt[x.c] || 0) + 1;
@@ -16544,7 +16843,18 @@
     const F = { seed, qs: e.qs.map((q) => {
       if (q.some((p) => p.lsq)) {
         const q0 = q.find((p) => p.lsq);
-        const C0 = [...new Set(QB().filter((x) => exPoolOK(e, x, q0.k, __spreadProps(__spreadValues({}, q0), { L: null }))).map((x) => x.ls).filter(Boolean))];
+        const C0 = [...new Set(QE(e).filter((x) => exPoolOK(e, x, q0.k, __spreadProps(__spreadValues({}, q0), { L: null }))).map((x) => x.ls).filter(Boolean))];
+        if (SUBJ === "eng") {
+          const LP = q.filter((p) => p.lsq).map((p) => {
+            const m = {}, p0 = __spreadProps(__spreadValues({}, p), { L: null });
+            QE(e).forEach((x) => {
+              if (x.k === p.k && exPoolOK(e, x, p.k, p0)) m[x.ls] = (m[x.ls] || 0) + 1;
+            });
+            return [m, p.of];
+          });
+          const Z = C0.filter((l) => LP.every(([m, o]) => (m[l] || 0) >= o));
+          if (Z.length) C0.splice(0, C0.length, ...Z);
+        }
         let C1 = shuf(C0.filter((l) => !usedL.has(l)), R);
         if (!C1.length) C1 = shuf(C0, R);
         const L2 = C1[0];
@@ -16560,17 +16870,19 @@
       const items = [];
       for (const x of P0) {
         if (items.length >= p.of) break;
-        if (free(x)) {
+        if (free(x) && !(SUBJ === "eng" && p.tg === "cz" && usedL.has(x.ls))) {
           take(x);
           items.push(x);
         }
       }
       if (items.length < p.of && items.length) {
-        const tot = p.need * p.m, need = Math.min(p.need, Math.max(1, items.length - (items.length > 2 ? 1 : 0)));
-        return __spreadProps(__spreadValues({}, p), { of: items.length, need, m: tot / need, items });
+        const tot = p.need * p.m, N = items.length;
+        let need = 0;
+        for (const x of [N > 2 ? N - 1 : N, N > 2 ? N : N - 1, ...Array.from({ length: N }, (_, i) => N - i)]) if (!need && x > 0 && x <= p.need && tot % x === 0) need = x;
+        return __spreadProps(__spreadValues({}, p), { of: N, need: need || 1, m: tot / (need || 1), items });
       }
       return __spreadProps(__spreadValues({}, p), { items });
-    }).filter((p) => p.items.length)).filter((q) => q.length || !e.cus || SUBJ === "arb") };
+    }).filter((p) => p.items.length)).filter((q) => q.length || !e.cus || SUBJ === "arb" && !e.lss) };
     F.ck = ck;
     F.src = F.qs.flat().flatMap((p) => p.items.map((i) => i.id));
     const sw = (LS.get("exsw", {}) || {})[ck];
@@ -16587,13 +16899,25 @@
     }
     return FORMS[ck] = F;
   }
-  const exPoolOK = (e, x, k, p) => (p && p.ks ? p.ks.includes(x.k) : x.k === k) && (p && p.tg ? x.tg === p.tg : !x.tg) && (!p || !p.L || x.ls === p.L) && e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (!e.pg || qIn(x, e.pg));
+  const exPoolOK = (e, x, k, p) => (p && p.ks ? p.ks.includes(x.k) : x.k === k) && (p && p.tg ? x.tg === p.tg : !x.tg) && (!p || !p.L || x.ls === p.L) && e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (e.lss ? e.lss.includes(qLes(x)) : !e.pg || qIn(x, e.pg)) && oneBl(x) && (SUBJ !== "eng" || x.tg !== "cz" || !e.lss || e.lss.length > 1);
+  const QEM = /* @__PURE__ */ new Map();
+  const QE = (e) => {
+    const k = [e.ch.join(), e.only ? 1 : 0, e.lss ? "l" + e.lss.join() : e.pg ? "p" + e.pg.join() : ""].join("|");
+    let r = QEM.get(k);
+    if (!r) {
+      if (!QEM.size) setTimeout(() => QEM.clear(), 0);
+      r = QB().filter((x) => e.ch.includes(x.c) && (!e.only || x.ex || x.bk) && (e.lss ? e.lss.includes(qLes(x)) : !e.pg || qIn(x, e.pg)) && oneBl(x));
+      QEM.set(k, r);
+    }
+    return r;
+  };
+  const oneBl = (x) => x.k !== "fill" || (String(x.q).match(/\.{4,}|…{2,}/g) || []).length < 2;
   function swapPart(e, F, qi, pi, oth4) {
     const P2 = F.qs[qi][pi];
     const used = new Set(F.qs.flat().flatMap((p) => p.items.map((i) => i.id)));
     const oth = F.qs.flat().filter((p) => p !== P2).flatMap((p) => p.items);
     const uG = new Set(oth.map((i) => i.dg).filter(Boolean)), uV = new Set(oth.flatMap((i) => i.vs || []));
-    const pool = shuf(QB().filter((x) => exPoolOK(e, x, P2.k, P2) && !used.has(x.id) && !(x.dg && uG.has(x.dg)) && !(x.vs && x.vs.some((v) => uV.has(v)))), rng(Date.now() % 1e5 + qi * 31 + pi));
+    const pool = shuf(QE(e).filter((x) => exPoolOK(e, x, P2.k, P2) && !used.has(x.id) && !(x.dg && uG.has(x.dg)) && !(x.vs && x.vs.some((v) => uV.has(v)))), rng(Date.now() % 1e5 + qi * 31 + pi));
     if (!pool.length) return false;
     if (oth4) pool.sort((a, b) => oth4.has(a.id) - oth4.has(b.id));
     const it = [];
@@ -16632,6 +16956,7 @@
     return { items, pSc, qSc, counted, score };
   }
   const qtx = (it, blank) => {
+    if (SUBJ === "eng" && it.k === "mean") return e1Mn(it);
     if (it.k === "bal") return '<span class="ltr eq">'.concat(esc(balTxt(it)), "</span>").concat(it.q ? ' <small class="muted">(' + esc(it.q) + ")</small>" : "");
     if (it.k === "form") return esc(it.q);
     const t = (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + escq(it.q);
@@ -16684,26 +17009,34 @@
     if (!(TS().exCustom === false && LOCKED)) cusWire();
   };
   const exComp = (e, F) => {
-    if (!ONEU || e.cus && e.pg && lsTpl(e.pg)) return "";
+    if (!ONEU || e.cus && (e.pg || e.lss) && lsTpl(e.pg, e.lss)) return "";
     const T = e.ch.flatMap((c) => (CHS[c - 1] || { c: {} }).c.topics || []);
     if (!T.length) return "";
     const S2 = shuf(T, rng(F.seed * 31 + 7)).slice(0, 2);
     return '<section class="ep-sec"><h3>س'.concat(n(F.qs.length + 1), '/ <small>(………… درجة)</small></h3><div class="ep-part"><h4>التعبير: ').concat(S2.length > 1 ? "اكتبي في (واحد) فقط من الموضوعين الآتيين" : "اكتبي في الموضوع الآتي", ":</h4><ol>").concat(S2.map((t) => "<li>".concat(escq(t), "</li>")).join(""), "</ol></div></section>");
   };
+  function cusLsBox(c, all) {
+    const sel = cusLss(c) || [], h = sel.length ? LESSONS.find((z) => z.id === sel[0]).ch : null, have = new Set(QB().filter(oneBl).map(qLes));
+    return '<div class="ex-cus-row ex-les"><b>أو دروس من فصل واحد:</b><select class="tin" id="clc" style="max-width:100%"><option value="">— اختر '.concat(CW1.replace(/ واحدًا| واحدة/g, ""), " لتظهر دروسه —</option>").concat(all.map((ch) => {
+      const X = CHS[ch - 1];
+      return X ? '<option value="'.concat(X.id, '" ').concat(X === h ? "selected" : "", ">").concat(esc((ONEU ? UL(X.u) : "الفصل " + ORDM[X.c.no || ch]) + " – " + X.c.t), "</option>") : "";
+    }).join(""), "</select>\n  ").concat(all.map((ch) => {
+      const X = CHS[ch - 1];
+      if (!X) return "";
+      const ls = LESSONS.filter((L) => L.ch === X && have.has(L.id));
+      return '<div class="ex-lsg" data-lg="'.concat(X.id, '" ').concat(X === h ? "" : "hidden", '><div class="ex-chs">').concat(ls.map((L) => {
+        const r = typeof lsPg === "function" && lsPg(L);
+        return '<label class="chip '.concat(sel.includes(L.id) ? "on" : "", '"><input type="checkbox" data-ls value="').concat(L.id, '" ').concat(sel.includes(L.id) ? "checked" : "", " hidden>").concat(n(L.i + 1), ". ").concat(esc(L.l.t)).concat(r ? "<small>ص ".concat(pgR(r), "</small>") : "", "</label>");
+      }).join(""), '</div><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-lsa="1">كل الدروس</button><button type="button" class="btn ghost sm" data-lsa="0">مسح</button></div></div>');
+    }).join(""), '\n  <small class="muted">اختيار درس واحد أو أكثر يجعل الامتحان من هذه الدروس وحدها.</small></div>');
+  }
   function cusBox() {
     const c = LS.get("excus", { ch: [], kind: "mon", min: kBase("mon") });
     const all = exAllCh();
     return '<section class="card pad ex-cus"><div class="row"><div class="ic">'.concat(ui("settings", 22), '</div><div style="flex:1"><h3 style="margin:0">امتحان من اختيارك</h3><small class="muted">حدّد المادة المقررة بنفسك: اختر ').concat(CWS, ' ونوع الامتحان والزمن، فيُولَّد امتحان بالنمط نفسه من بنك الأسئلة.</small></div></div>\n  <div class="ex-cus-row"><b>المادة المقررة:</b><div class="ex-chs">').concat(all.map((ch) => {
       const x = CHS[ch - 1];
       return '<label class="chip '.concat(c.ch.includes(ch) ? "on" : "", '"><input type="checkbox" value="').concat(ch, '" ').concat(c.ch.includes(ch) ? "checked" : "", " hidden>").concat(esc(ONEU && x ? UL(x.u) : ORDM[x && x.c.no || ch]), "<small>").concat(esc(x ? x.c.t : ""), "</small></label>");
-    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>شهري (المعتاد ").concat(minTxt(kBase("mon")), ')</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>فصلي (المعتاد ").concat(minTxt(kBase("big")), ')</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || kBase(c.kind === "mon" ? "mon" : "big"))).concat(XG4 ? '<small class="muted">'.concat(FITK ? "توزيع الدرجات الرسمي ثابت، فيبقى عدد الأسئلة كما هو، وتُختار للزمن الأقصر الفقرات القصيرة." : "يتغيّر عدد الأسئلة والفقرات بحسب الزمن: امتحان ٣٠ دقيقة أقصر وأسهل من امتحان ".concat(minTxt(kBase("mon") > 45 ? 60 : 45)).concat(NOMK ? "" : "، والدرجة الكلية ثابتة", "."), "</small>") : "", "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>").concat(typeof lsPg === "function" ? '<div class="ex-cus-row"><b>أو درس معيّن:</b><select class="tin" id="cls" style="max-width:100%"><option value="">— اختر درساً —</option>'.concat(all.map((ch) => {
-      const X = CHS[ch - 1];
-      const ls = LESSONS.filter((L) => L.ch === X && lsPg(L) && lsQ(L));
-      return ls.length ? '<optgroup label="'.concat(esc((ONEU && X ? UL(X.u) : ORDM[X && X.c.no || ch]) + " – " + (X ? X.c.t : "")), '">').concat(ls.map((L) => {
-        const r = lsPg(L);
-        return '<option value="'.concat(L.id, '" ').concat(c.ls === L.id ? "selected" : "", ">").concat(esc(L.l.t), " (ص ").concat(pgR(r), ")</option>");
-      }).join(""), "</optgroup>") : "";
-    }).join(""), '</select><small class="muted">يملأ صفحات الدرس تلقائياً، فيكون الامتحان من هذا الدرس وحده.</small></div>') : "") : "", '\n  <div class="row" style="flex-wrap:wrap"><button class="btn c" id="cgo">').concat(ui("play", 16), ' ابدأ الامتحان</button><button class="btn ghost" id="cpp">').concat(ui("print", 16), ' ورقة للطباعة</button><span class="muted" id="cinfo"></span></div></section>');
+    }).join(""), '</div>\n   <div class="row" style="gap:6px"><button class="btn ghost sm" data-sel="all">الكل</button>').concat(UNITS.map((u, i) => '<button class="btn ghost sm" data-sel="u'.concat(i, '">الوحدة ').concat(ORD[u.n], "</button>")).filter(() => !ONEU).join(""), '<button class="btn ghost sm" data-sel="none">مسح</button></div></div>\n  <div class="ex-cus-row"><b>نوع الامتحان:</b><div class="row" style="gap:6px"><label class="chip ').concat(c.kind === "mon" ? "on" : "", '"><input type="radio" name="ck" value="mon" ').concat(c.kind === "mon" ? "checked" : "", " hidden>شهري (المعتاد ").concat(minTxt(kBase("mon")), ')</label><label class="chip ').concat(c.kind !== "mon" ? "on" : "", '"><input type="radio" name="ck" value="big" ').concat(c.kind !== "mon" ? "checked" : "", " hidden>فصلي (المعتاد ").concat(minTxt(kBase("big")), ')</label></div>\n   </div><div class="ex-cus-row"><b>الزمن:</b>').concat(timePick("cmin", c.min || kBase(c.kind === "mon" ? "mon" : "big"))).concat(XG4 ? '<small class="muted">'.concat(FITK ? "توزيع الدرجات الرسمي ثابت، فيبقى عدد الأسئلة كما هو، وتُختار للزمن الأقصر الفقرات القصيرة." : "يتغيّر عدد الأسئلة والفقرات بحسب الزمن: امتحان ٣٠ دقيقة أقصر وأسهل من امتحان ".concat(minTxt(kBase("mon") > 45 ? 60 : 45)).concat(NOMK ? "" : "، والدرجة الكلية ثابتة", "."), "</small>") : "", "</div>\n  ").concat((C.bookPg || []).length ? '<div class="ex-cus-row"><b>أو حسب صفحات الكتاب:</b><span class="row" style="gap:6px;flex-wrap:wrap">'.concat(C.parts ? '<select class="tin" id="pgp" style="width:auto"><option value="0">الجزء الأول</option><option value="1000" '.concat(c.pg && c.pg[0] > 1e3 ? "selected" : "", ">الجزء الثاني</option></select> ") : "", 'من صفحة <input class="tin" type="number" id="pg1" min="1" value="').concat(c.pg && (C.parts ? c.pg[0] % 1e3 : c.pg[0]) || "", '" style="width:80px"> إلى صفحة <input class="tin" type="number" id="pg2" min="1" value="').concat(c.pg && (C.parts ? c.pg[1] % 1e3 : c.pg[1]) || "", '" style="width:80px"><button type="button" class="btn ghost sm" id="pgx">مسح الصفحات</button></span><small class="muted">عند كتابة الصفحات تُختار الأسئلة من الدروس الواقعة ضمنها فقط (بدل ').concat(CWS, ").</small></div>") : "").concat(cusLsBox(c, all), '\n  <div class="row" style="flex-wrap:wrap"><button class="btn c" id="cgo">').concat(ui("play", 16), ' ابدأ الامتحان</button><button class="btn ghost" id="cpp">').concat(ui("print", 16), ' ورقة للطباعة</button><span class="muted" id="cinfo"></span></div></section>');
   }
   const fitTxt = (e) => "".concat(qCnt(e.qs.length)).concat(e.choose ? " يُجاب عن ".concat(n(e.choose)) : "", "، ").concat(n(Math.round(e.qs.reduce((a, q) => a + q.reduce((b, p) => b + p.need, 0), 0) * (e.choose ? e.choose / e.qs.length : 1))), " فقرة مطلوبة في ").concat(minTxt(e.min));
   const fitRec = (e) => {
@@ -16717,30 +17050,22 @@
     const box = $(".ex-cus");
     if (!box) return;
     const st = () => {
-      const ch0 = $$(".ex-chs input:checked", box).map((i) => +i.value);
+      const lss = $$("[data-ls]:checked", box).map((i) => i.value);
+      const ch0 = $$(".ex-chs input:checked:not([data-ls])", box).map((i) => +i.value);
       const kind = ($("input[name=ck]:checked", box) || {}).value || "mon";
       const min = +$("#cmin", box).value || 45;
       const p1 = $("#pg1", box), p2 = $("#pg2", box);
       const po = +(($("#pgp", box) || {}).value || 0);
       let pg = p1 && p2 && +p1.value && +p2.value ? [po + Math.min(+p1.value, +p2.value), po + Math.max(+p1.value, +p2.value)] : null;
-      const sl3 = $("#cls", box);
-      let ls = sl3 && sl3.value || "";
-      if (ls) {
-        const L = LESSONS.find((z) => z.id === ls), r = L && lsPg(L);
-        if (!r || !pg || r[0] !== pg[0] || r[1] !== pg[1]) {
-          ls = "";
-          sl3.value = "";
-        }
-      }
-      LS.set("excus", { ch: ch0, kind, min, pg, ls });
-      if (pg && ls) pg.ls = ls;
-      const ch = pg ? pgChs(pg) : ch0;
+      if (lss.length) pg = null;
+      LS.set("excus", { ch: ch0, kind, min, pg, lss });
+      const ch = lss.length ? [CHS.indexOf(LESSONS.find((z) => z.id === lss[0]).ch) + 1] : pg ? pgChs(pg) : ch0;
       $$(".chip", box).forEach((l) => {
         const i = $("input", l);
         if (i) l.classList.toggle("on", i.checked);
       });
-      const k = QB().filter((x) => ch.includes(x.c) && (!pg || qIn(x, pg))).length;
-      $("#cinfo", box).textContent = ch.length ? "".concat(n(k), " سؤالًا في البنك ضمن المادة المختارة").concat(pg ? " (الصفحات " + pgR(pg) + ")" : "") + (k < 60 ? " — المادة قليلة، فقد تتكرر بعض الأسئلة" : "") : "اختر ".concat(CW1, " في الأقل");
+      const k = QB().filter((x) => ch.includes(x.c) && oneBl(x) && (lss.length ? lss.includes(qLes(x)) : !pg || qIn(x, pg))).length;
+      $("#cinfo", box).textContent = ch.length ? "".concat(n(k), " سؤالًا في البنك ضمن المادة المختارة").concat(lss.length ? " (" + (lss.length === 1 ? "درس واحد" : lss.length === 2 ? "درسان" : n(lss.length) + (lss.length < 11 ? " دروس" : " درسًا")) + ")" : pg ? " (الصفحات " + pgR(pg) + ")" : "") + (k < 60 ? " — المادة قليلة، فقد تتكرر بعض الأسئلة" : "") : "اختر ".concat(CW1, " في الأقل");
       if (XG4 && ch.length && k) {
         const x = exFind("cus"), m = cusRec();
         if (x && x.qs.length) $("#cinfo", box).textContent += " — الامتحان: ".concat(fitTxt(x)) + (m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "");
@@ -16757,10 +17082,37 @@
       }) ? "هذه الصفحات في الكتاب للفرع الأدبي فقط، فلا أسئلة منها" : "لا أسئلة في هذه الصفحات؛ فهي درس تعبير يُكتب ويقوّمه المدرّس" : "اختر ".concat(CW1, " في الأقل"));
       return true;
     };
+    const lsOff = () => {
+      $$("[data-ls]", box).forEach((i) => i.checked = false);
+      const c = $("#clc", box);
+      if (c) c.value = "";
+      $$(".ex-lsg", box).forEach((g) => g.hidden = true);
+    }, pgOff = () => ["#pg1", "#pg2"].forEach((q) => {
+      const i = $(q, box);
+      if (i) i.value = "";
+    });
     $$("input,#pgp", box).forEach((i) => i.onchange = () => {
       S.click();
+      if (i.hasAttribute("data-ls")) {
+        if (i.checked) pgOff();
+      } else if (/^pg/.test(i.id) ? i.value && i.id !== "pgp" : i.type === "checkbox") lsOff();
       st();
     });
+    {
+      const c = $("#clc", box);
+      if (c) c.onchange = () => {
+        $$("[data-ls]", box).forEach((i) => i.checked = false);
+        $$(".ex-lsg", box).forEach((g) => g.hidden = g.dataset.lg !== c.value);
+        S.click();
+        st();
+      };
+      $$("[data-lsa]", box).forEach((b) => b.onclick = () => {
+        S.click();
+        $$("[data-ls]", b.closest(".ex-lsg")).forEach((i) => i.checked = b.dataset.lsa === "1");
+        if (b.dataset.lsa === "1") pgOff();
+        st();
+      });
+    }
     tpWire(box, "cmin", st);
     if (XG4) $$("input[name=ck]", box).forEach((i) => i.onchange = () => {
       S.click();
@@ -16774,22 +17126,6 @@
       $("#pg2", box).value = "";
       st();
     };
-    const sl2 = $("#cls", box);
-    if (sl2) sl2.onchange = () => {
-      const L = LESSONS.find((z) => z.id === sl2.value), r = L && lsPg(L);
-      if (r) {
-        if (C.parts) {
-          $("#pgp", box).value = r[0] > 1e3 ? "1000" : "0";
-        }
-        $("#pg1", box).value = C.parts ? r[0] % 1e3 : r[0];
-        $("#pg2", box).value = C.parts ? r[1] % 1e3 : r[1];
-      } else {
-        $("#pg1", box).value = "";
-        $("#pg2", box).value = "";
-      }
-      S.click();
-      st();
-    };
     $$("[data-sel]", box).forEach((b) => b.onclick = () => {
       const v = b.dataset.sel;
       let set = [];
@@ -16798,7 +17134,8 @@
         const u = UNITS[+v.slice(1)];
         set = CHS.map((c, i) => c.u === u ? i + 1 : 0).filter(Boolean);
       }
-      $$(".ex-chs input", box).forEach((i) => i.checked = set.includes(+i.value));
+      $$(".ex-chs input:not([data-ls])", box).forEach((i) => i.checked = set.includes(+i.value));
+      lsOff();
       S.click();
       st();
     });
@@ -16818,7 +17155,7 @@
     if (!e) return go("exams");
     const att = LS.get("exatt", {}), mx = exAtt(e), used = att[id] || 0;
     const dr = exDraft(e);
-    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(qCnt(e.qs.length)).concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? e.choose === 5 ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : " إن أجبت عن أكثر من المطلوب يُحتسب أفضل ".concat(chW(e.choose), ".") : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "arb" && GEN0 === "f" ? "عرّفي" : "عرّف", " (ثلاثة) فقط»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
+    $("#view").innerHTML = '<div class="'.concat(exCls(e), ' qwrap">').concat(back("exams", "الامتحانات"), '<section class="card pad ex-intro"><div class="row"><div class="ic lg">').concat(ui("quiz", 28), '</div><div><h2 style="font-size:22px">').concat(esc(e.t), " – ").concat(esc(e.term), '</h2><small class="muted">').concat(esc(C.title), " · ").concat(esc(C.grade), '</small></div></div>\n  <div class="ex-facts"><div><small>المادة المشمولة</small><b>').concat(esc(e.scope), "</b></div><div><small>الزمن</small><b>").concat(exMin(e), "</b>").concat(!LOCKED && !e.cus ? '<div class="noprint" style="margin-top:6px">'.concat(timePick("emin", e.min), "</div>") : "", "</div>").concat(NOMK ? "<div><small>النتيجة</small><b>نسبة مئوية للتدريب</b></div>" : "<div><small>الدرجة الكلية</small><b>".concat(n(exTotal(e)), " درجة</b></div>"), "<div><small>الأسئلة</small><b>").concat(qCnt(e.qs.length)).concat(e.choose ? "، يُجاب عن " + n(e.choose) + " فقط" : "", "</b></div></div>\n  ").concat(planBox(e), '\n  <ul class="ex-ins"><li>').concat(exNote(e)).concat(e.choose ? e.choose === 5 ? " إن أجبت عن الستة تُحتسب أفضل خمسة." : " إن أجبت عن أكثر من المطلوب يُحتسب أفضل ".concat(chW(e.choose), ".") : "", "</li>\n  <li>في كل فرع عدد مطلوب، مثل «").concat(SUBJ === "eng" ? "أجب عن (أربعة) فقط" : SUBJ === "arb" && GEN0 === "f" ? "عرّفي (ثلاثة) فقط" : "عرّف (ثلاثة) فقط", "»؛ إن أجبت عن أكثر تُحتسب أفضل إجاباتك.</li><li>في الفراغات اكتب الكلمة المطلوبة فقط، وفي العبارة الخاطئة اكتب التصحيح لتنال الدرجة كاملة.</li><li>الإجابات تُحفظ تلقائيًا، وعند انتهاء الوقت يُسلَّم الامتحان.</li>").concat(SUBJ === "eng" ? "<li>إجابات أسئلة النصّ والكتابة تُصحَّح تقريبيًا بالكلمات المفتاحية، وتُقبل الاختصارات مثل don't وصيغها الكاملة.</li>" : ONEU ? "<li>الإعراب والشرح والتعليل تُصحَّح تقريبيًا بالكلمات المفتاحية، وموضوع التعبير يظهر في الورقة المطبوعة ويقوّمه المدرّس.</li>" : "").concat(mx ? "<li>المحاولات المستعملة: ".concat(n(used), " من ").concat(n(mx), ".</li>") : "", '</ul>\n  <div class="row" style="flex-wrap:wrap"><label class="ex-seed">رقم النموذج <input class="tin" id="sd" type="number" min="1" max="999" placeholder="عشوائي"></label><small class="muted">اتركه فارغًا لنموذج جديد، أو اكتب رقم النموذج الذي أعطاك إياه المدرّس.</small></div>\n  <div class="row" style="flex-wrap:wrap">').concat(dr ? '<button class="btn c lg" id="rs">'.concat(ui("play", 18), " أكمل المحاولة السابقة (النموذج ").concat(n(dr.seed), ")</button>") : "", '<button class="btn ').concat(dr ? "ghost" : "c", ' lg" id="st" ').concat(mx && used >= mx ? "disabled" : "", ">").concat(ui("play", 18), ' ابدأ الامتحان</button><a class="btn ghost lg" href="#/exampaper/').concat(e.id, "/").concat(newSeed(), '">').concat(ui("print", 18), " ورقة للطباعة</a></div>").concat(mx && used >= mx ? '<div class="fb bad">استنفدت عدد المحاولات المسموحة لهذا الامتحان.</div>' : "", "</section></div>");
     const st = $("#st");
     st.onclick = () => {
       if (st.disabled) return;
@@ -16859,10 +17196,11 @@
         const vv = v || {};
         return '<div class="ex-bal ltr" dir="ltr">'.concat(it.sp.map((x, i) => "".concat(i === it.r ? '<b class="ar">→</b>' : i ? "<b>+</b>" : "", '<span><input class="tin ex-co" data-k="').concat(k, '" data-i="').concat(i, '" value="').concat(esc(vv[i] == null ? "" : vv[i]), '" inputmode="numeric" maxlength="2" placeholder="1">').concat(subF(x), "</span>")).join(""), "</div>");
       }
+      if (SUBJ === "eng" && ["fill", "mean", "sp", "ord", "dar"].includes(it.k)) return '<input class="tin ex-in" dir="ltr" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(it.k === "mean" ? "first letter: " + esc(it.h || it.a[0]) : "…", '" autocomplete="off" autocapitalize="off" spellcheck="false">');
       if (it.k === "fill" || it.k === "short") return '<input class="tin ex-in" data-k="'.concat(k, '" value="').concat(esc(v || ""), '" placeholder="').concat(it.k === "fill" ? "اكتب الكلمة المناسبة" : "إجابة قصيرة", '" autocomplete="off">');
       return '<textarea class="tin ex-ta" data-k="'.concat(k, '" rows="').concat(["diff", "list", "prac", "exp", "irb", "txt", "hif"].includes(it.k) ? 4 : 2, '" placeholder="اكتب إجابتك هنا…">').concat(esc(v || ""), "</textarea>");
     };
-    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(dgW(qTot(q)), "</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(dgW(p.need * p.m), "</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
+    V.innerHTML = '<div class="'.concat(exCls(e), ' ex-run"><div class="ex-bar"><b>').concat(esc(e.t), '</b><small class="muted">النموذج ').concat(n(seed), '</small><span class="sp"></span><span class="pill" id="exc"></span><span class="pill ex-pace" id="pace" title="حسب خطة الوقت المقترحة"></span><span class="clock" id="clk">').concat(ui("clock", 16), ' <span></span></span><button class="btn ok sm" id="sub">').concat(ui("flag", 16), ' تسليم</button></div>\n  <div class="fb" style="background:var(--cbg);color:var(--c)">').concat(ui("info", 18), " <span>ملاحظة: ").concat(exNote(e), "</span></div>\n  ").concat(F.qs.map((q, qi) => '<section class="card pad ex-sec"><div class="ex-sh"><h3>السؤال '.concat(QORD[qi + 1], "</h3>").concat(NOMK ? "" : '<span class="pill c">'.concat(dgW(qTot(q)), "</span>")).concat(PL ? '<span class="pill ex-tm" title="الوقت المقترح للإجابة">'.concat(ui("clock", 13), " ").concat(mTxt(PL.q[qi]), "</span>") : "", "</div>\n   ").concat(q.map((p, pi) => '<div class="ex-part"><div class="ex-pt"><b>'.concat(BR[pi], "/</b> ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : '<span class="pill">'.concat(dgW(p.need * p.m), "</span>")).concat(PL ? ' <span class="pill ex-tm">≈ '.concat(mTxt(PL.p[qi][pi]), "</span>") : "", ' <span class="pill ex-pc" id="pc').concat(qi, "-").concat(pi, '"></span></div>').concat(SUBJ === "eng" ? e1Box(p, q) : "", '\n    <ol class="ex-items">').concat(p.items.map((it, ii) => {
       const k = qi + "-" + pi + "-" + ii;
       return '<li><div class="ex-q">'.concat(mxQ(it, p) || (it.k === "def" ? (it.px ? '<b class="ex-px">' + esc(it.px) + "</b> " : "") + "<b>" + esc(it.q) + "</b>" : qtx(it))).concat(qImg(it), "</div>").concat(field(it, k), "</li>");
     }).join(""), "</ol></div>")).join(""), "</section>")).join(""), '\n  <div class="row" style="justify-content:center;margin:20px 0"><button class="btn ok lg" id="sub2">').concat(ui("flag", 18), " تسليم الامتحان</button></div></div>");
@@ -17040,6 +17378,7 @@
       LS.set("ephT", T);
     };
     const body = (it, p) => {
+      if (SUBJ === "eng" && it.k === "mean") return e1Mn(it) + (K ? '<div class="ep-key">'.concat(esc(exKey(it)), "</div>") : "");
       const mx = mxQ(it, p);
       if (mx) return mx + (K ? '<div class="ep-key">'.concat(escq(it.k === "def" ? it.a : exKey(it)).replace(/\n/g, "<br>"), "</div>") : "");
       if (it.k === "mc") return "".concat(escq(it.q)).concat(qImg(it), '<div class="ep-mc">').concat(it.o.map((o, j) => '<span class="'.concat(K && j === it.a ? "ep-ok" : "", '">').concat(LET[j], ") ").concat(escq(o), "</span>")).join(""), "</div>");
@@ -17228,7 +17567,7 @@
       const ids = MS.flatMap((M) => M.F.qs.flat().flatMap((p) => p.items.map((i) => i.id))), rep = ids.length - new Set(ids).size;
       $("#view").innerHTML = '<div class="noprint ep-tools">\n  <div class="row" style="flex-wrap:wrap">'.concat(back("exams", "الامتحانات"), '<span class="sp"></span><span class="pill c">النموذج رقم ').concat(n(seed), '</span><a class="btn ghost" href="#/exampaper/').concat(e.id, "/").concat(newSeed()).concat(K ? "/key" : "", '">').concat(ui("refresh", 18), " نموذج آخر</a>").concat(T ? '<a class="btn ghost" href="#/exampaper/'.concat(e.id, "/").concat(seed).concat(K ? "" : "/key", '">').concat(ui(K ? "doc" : "check", 18), " ").concat(K ? "ورقة الأسئلة" : "الأجوبة النموذجية", "</a>") : "", '<button class="btn" id="prb">').concat(ui("print", 18), " طباعة / حفظ PDF</button></div>\n  ").concat(T ? '<div class="card pad ep-set"><div class="ep-grid">\n   <label>نوع الأسئلة <select class="tin" id="hty">'.concat(TYPES.map((t, i) => '<option value="'.concat(i, '" ').concat(i === ty ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>\n   <label ").concat(term() ? "" : "hidden", ' id="rdw">الدور <select class="tin" id="hrd">').concat(["الدور الأول", "الدور الثاني", "الدور الثالث"].map((x) => "<option ".concat(x === rd ? "selected" : "", ">").concat(x, "</option>")).join(""), '</select></label>\n   <label>السنة الدراسية <input class="tin" id="hyr" value="').concat(esc(yr), '"></label>\n   <label>اسم الأستاذ <input class="tin" id="htc" value="').concat(esc(tch), '"></label>\n   <label>الطباعة <select class="tin" id="hly"><option value="auto" ').concat(lay === "auto" ? "selected" : "", '>تلقائي حسب الطول</option><option value="one" ').concat(lay === "one" ? "selected" : "", '>صفحة A4 واحدة</option><option value="two" ').concat(lay === "two" ? "selected" : "", ">صفحتان (وجه وظهر)</option></select></label>").concat(XG4 ? '<label>النماذج <select class="tin" id="hnm">'.concat(["نموذج واحد", "نموذجان: A ، B", "ثلاثة: A ، B ، C", "أربعة: A ، B ، C ، D"].map((t, i) => '<option value="'.concat(i + 1, '" ').concat(nm === i + 1 ? "selected" : "", ">").concat(t, "</option>")).join(""), "</select></label>") : "", '<label class="ep-chk"><input type="checkbox" id="hstm" ').concat(stm ? "checked" : "", '> الوقت المقترح لكل سؤال</label></div>\n   <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><b>الزمن:</b>').concat(timePick("pmin", e.min)).concat(XG4 ? '<small class="muted">'.concat(fitTxt(e)).concat(((m) => m ? "، والوقت الأنسب لهذا المقدار ".concat(minTxt(m)) : "")(fitRec(e)), "</small>") : "", "</div>").concat(nm > 1 ? '<div class="ep-rep">'.concat(rep ? "النماذج مختلفة في ترتيب الأسئلة والفروع، وتكررت ".concat(n(rep), " من ").concat(n(ids.length), " فقرة لأن أسئلة هذا النوع في المادة المحددة لا تكفي ").concat(n(nm), " نماذج بلا تكرار.") : "النماذج مختلفة تمامًا: لا تتكرر أي فقرة بين نموذج وآخر.", "</div>") : "", '\n   <div class="row" style="margin-top:6px;gap:10px;flex-wrap:wrap"><small class="muted" id="layi"></small><span class="sp"></span><small class="muted">لتبديل سؤال أو فرع معيّن انقر ').concat(ui("refresh", 13), ' بجانبه.</small><button class="btn ghost sm" id="swr">إعادة النموذج الأصلي</button></div></div>') : "", "</div>\n  ").concat(MS.map(({ L, e: e2, F }) => {
         const EPL = exPlan(e2);
-        return '<article class="sheet exam-paper iq">'.concat(L >= 0 ? '<div class="ep-model m'.concat(MDL[L], '">النموذج <b>').concat(MDL[L], "</b></div>") : "", '\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e2), '</b></span><span class="ep-sd">').concat(L >= 0 ? "الرقم" : "النموذج", " (").concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e2))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e2), "</p>").concat(e2.cus && e2.pg ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e2.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(dgW(qTot(q)), ")"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(dgW(p.need * p.m), ")</small>")).concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", '</h4><ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : "", '">').concat(p.items.map((it) => "<li>".concat(body(mcV(it, L), p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e2, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
+        return '<article class="sheet exam-paper iq">'.concat(L >= 0 ? '<div class="ep-model m'.concat(MDL[L], '">النموذج <b>').concat(MDL[L], "</b></div>") : "", '\n  <div class="ep-iqh"><div class="ep-r"><img class="ep-thl" src="').concat(THL, '" alt="ديوان الوقف الشيعي"><span>دائرة التعليم الديني والدراسات الإسلامية</span><span>ثانوية الشهيدة بنت الهدى</span></div>\n   <div class="ep-mid"><img class="ep-logo" src="').concat(SCHLG, '" alt=""><b>').concat(esc(TYPES[ty])).concat(K ? " – الأجوبة النموذجية" : "", "</b><span>السنة الدراسية ").concat(esc(n(yr)), "</span>").concat(term() ? "<span>".concat(esc(rd), "</span>") : "", '</div>\n   <div class="ep-l"><span>المادة: <b>').concat(esc(C.title), "</b></span><span>الصف: <b>").concat(esc(C.grade), "</b></span><span>الزمن: <b>").concat(exMin(e2), '</b></span><span class="ep-sd">').concat(L >= 0 ? "الرقم" : "النموذج", " (").concat(n(seed), ")</span></div></div>\n  ").concat(K ? "" : '<div class="ep-name"><span>اسم الطالب/ة: ..................................................</span><span>الشعبة: ..........</span><span>الدرجة: ........'.concat(NOMK ? "" : " / ".concat(n(exTotal(e2))), "</span></div>"), '\n  <p class="ep-note">ملاحظة: ').concat(exNote(e2), "</p>").concat(e2.cus && (e2.pg || e2.lss) ? '<p class="ep-note ep-scope">المادة المقررة: '.concat(esc(e2.scope), "</p>") : "", "\n  ").concat(F.qs.map((q, qi) => '<section class="ep-sec"><h3>س'.concat(n(qi + 1), "/ <small>").concat(NOMK ? "(………… درجة)" : "(".concat(dgW(qTot(q)), ")"), "</small>").concat(stm && EPL ? '<small class="ep-tm">(الوقت المقترح: '.concat(mTxt(EPL.q[qi]), ")</small>") : "").concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, '" title="تبديل السؤال كاملًا">').concat(ui("refresh", 14), " تبديل السؤال</button>") : "", "</h3>").concat(q.map((p, pi) => '<div class="ep-part"><h4>'.concat(BR[pi], "/ ").concat(esc(partTitle(p)), " ").concat(NOMK ? "" : "<small>(".concat(dgW(p.need * p.m), ")</small>")).concat(T ? '<button class="ep-sw noprint" data-l="'.concat(L, '" data-sw="').concat(qi, "-").concat(pi, '" title="تبديل هذا الفرع">').concat(ui("refresh", 13), " تبديل الفرع</button>") : "", "</h4>").concat(SUBJ === "eng" ? e1Box(p, q) : "", '<ol class="').concat(p.k === "def" && !(SUBJ === "arb" && p.ks) ? "ep-def" : SUBJ === "eng" && (p.tg === "op" || p.k === "sp" || p.k === "mean") ? "e1c2" : "", '">').concat(p.items.map((it) => "<li>".concat(body(mcV(it, L), p), "</li>")).join(""), "</ol></div>")).join(""), "</section>")).join("")).concat(exComp(e2, F), '\n  <div class="ep-foot"><span>').concat(K ? "انتهت الأجوبة" : esc(dua), "</span><span>").concat(esc(tch), "</span></div></article>");
       }).join(""));
       $("#prb").onclick = () => {
         fit();
@@ -17355,7 +17694,7 @@
   }
   function bookA(pg, txt) {
     if (!C.book || !pg) return "";
-    return '<a class="bk-a" href="'.concat(encodeURI(C.book), "#page=").concat(pg[0], '" target="_blank" rel="noopener" title="افتح كتاب المنهج على الصفحة ').concat(pg[0], '">').concat(ui("bookp", 15), " ").concat(txt || "الكتاب", " ص ").concat(n(pg[0])).concat(pg[1] && pg[1] !== pg[0] ? "–" + n(pg[1]) : "", "</a>");
+    return '<a class="bk-a" href="'.concat(encodeURI(C.book), "#page=").concat(pg[0], '" target="_blank" rel="noopener" title="افتح كتاب المنهج على الصفحة ').concat(C.parts ? pg[0] % 1e3 : pg[0], '">').concat(ui("bookp", 15), " ").concat(txt || "الكتاب", " ").concat(C.parts ? pg[0] > 1e3 ? "ج٢ " : "ج١ " : "", "ص ").concat(n(C.parts ? pg[0] % 1e3 : pg[0])).concat(pg[1] && pg[1] !== pg[0] ? "–" + n(C.parts ? pg[1] % 1e3 : pg[1]) : "", "</a>");
   }
   const bookChA = (c, t) => bookA(chPg(c), t);
   const stripQ = (s) => String(s || "").replace(/^\s*س\s*\/\s*/, "").trim();
@@ -18071,7 +18410,7 @@
     const strArr = (arr, path, t) => '<div class="panel labbox"><b>'.concat(t, "</b>").concat(arr.map((s, i) => '<div class="row" style="flex-wrap:nowrap"><input class="tin" data-p="'.concat(path, ".").concat(i, '" value="').concat(esc(s), '"><button class="mini-b del" data-rm="').concat(path, ".").concat(i, '">').concat(ui("minus", 16), "</button></div>")).join(""), '<button class="lnk" data-push="').concat(path, '">').concat(ui("plus", 14), " إضافة</button></div>");
     const slideEd = (s, i) => {
       const p = "slides." + i;
-      let h = '<div class="edq"><div class="hd"><span class="n">'.concat(n(i + 1), '</span><span class="pill c">').concat({ def: "تعريف", list: "قائمة", steps: "خطوات", compare: "مقارنة", fault: "أعطال", qa: "سؤال وجواب", tip: "تلميح", lab: "مختبر", code: "شفرة", shapes: "أشكال", blocks: "لبنات", html: "هيكل HTML", cia: "مثلث", two: "بطاقتان", devices: "أجهزة", quick: "نشاط سريع", place: "جدول المراتب", text: "نصّ المطالعة", mq: "تحدٍّ (اختيار من متعدد)", map: "خريطة مفاهيم" }[s.s] || s.s, "</span></div>");
+      let h = '<div class="edq"><div class="hd"><span class="n">'.concat(n(i + 1), '</span><span class="pill c">').concat({ def: "تعريف", list: "قائمة", steps: "خطوات", compare: "مقارنة", fault: "أعطال", qa: "سؤال وجواب", tip: "تلميح", lab: "مختبر", code: "شفرة", shapes: "أشكال", blocks: "لبنات", html: "هيكل HTML", cia: "مثلث", two: "بطاقتان", devices: "أجهزة", quick: "نشاط سريع", place: "جدول المراتب", text: "نصّ المطالعة", mq: "تحدٍّ (اختيار من متعدد)", map: "خريطة مفاهيم", evoc: "الكلمات الجديدة", etxt: "نصّ الدرس", ecz: "إسقاطات", egr: "قاعدة", eex: "حلول تمارين" }[s.s] || s.s, "</span></div>");
       ["q", "term", "en", "a", "t", "note", "code", "ex"].forEach((k) => {
         if (typeof s[k] === "string") h += fld(s, k, p + "." + k, k === "a" || k === "code");
       });
@@ -18637,7 +18976,8 @@
   }).join(""), '</g>\n<g class="eye"><circle cx="49" cy="').concat(mood === "sad" ? 64 : 61, '" r="7" fill="#fff"/><circle cx="71" cy="').concat(mood === "sad" ? 64 : 61, '" r="7" fill="#fff"/><circle cx="50" cy="').concat(mood === "sad" ? 65 : 62, '" r="3.4" fill="#0f172a"/><circle cx="72" cy="').concat(mood === "sad" ? 65 : 62, '" r="3.4" fill="#0f172a"/></g>\n<circle cx="41" cy="75" r="4" fill="#f9a8d4" opacity=".7"/><circle cx="79" cy="75" r="4" fill="#f9a8d4" opacity=".7"/>\n<path d="').concat(mood === "sad" ? "M52 82q8-5 16 0" : "M51 78q9 8 18 0", '" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<g class="arm"><path d="M96 78q12-2 14-14" stroke="#155e75" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M106 66l8-22 4 2-8 22z" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/><path d="M114 44l3-6 1 7z" fill="#0f172a"/></g>\n<path d="M24 78q-12 2-14 14" stroke="#155e75" stroke-width="5" stroke-linecap="round" fill="none"/>\n<text x="60" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#fef3c7" font-family="sans-serif">π</text>\n<defs><linearGradient id="mtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   const LANTY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="114" rx="28" ry="4" fill="rgba(30,58,138,.2)"/>\n<g class="ant"><path d="M60 3v7" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="4" r="3.4" fill="none" stroke="#c9a227" stroke-width="2.4"/></g>\n<path d="M60 10l-24 16h48z" fill="#1e3a8a" stroke="#c9a227" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="17" r="2.6" fill="#f2c94c"/>\n<rect x="30" y="25" width="60" height="7" rx="3" fill="#c9a227"/>\n<path d="M33 32h54l-3 58H36z" fill="#fff7d6" stroke="#1e3a8a" stroke-width="3.4" stroke-linejoin="round"/><path d="M33 32h54l-3 58H36z" fill="url(#lng)"/>\n<path d="M60 32v58M46 32l-2 58M74 32l2 58" stroke="#1e3a8a" stroke-width="1.2" opacity=".18"/>\n<g class="eye"><ellipse cx="49" cy="').concat(mood === "sad" ? 58 : 55, '" rx="4.6" ry="').concat(mood === "sad" ? 3 : 5.6, '" fill="#13265e"/><circle cx="50.6" cy="53" r="1.6" fill="#fff"/></g>\n<g class="eye"><ellipse cx="71" cy="').concat(mood === "sad" ? 58 : 55, '" rx="4.6" ry="').concat(mood === "sad" ? 3 : 5.6, '" fill="#13265e"/><circle cx="72.6" cy="53" r="1.6" fill="#fff"/></g>\n<circle cx="42" cy="65" r="4" fill="#f9a8d4" opacity=".7"/><circle cx="78" cy="65" r="4" fill="#f9a8d4" opacity=".7"/>\n<path d="').concat(mood === "sad" ? "M53 72q7-5 14 0" : "M52 67q8 8 16 0", '" stroke="#13265e" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<rect x="32" y="89" width="56" height="8" rx="3" fill="#c9a227"/><path d="M40 97h40l-6 9H46z" fill="#1e3a8a"/>\n<g class="arm"><path d="M89 62q12 0 16-12" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M98 46q7-5 14 0v11q-7-5-14 0z" fill="#fff" stroke="#c9a227" stroke-width="1.6"/><path d="M105 46v11" stroke="#c9a227" stroke-width="1.2"/></g>\n<path d="M31 62q-12 2-15 14" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" fill="none"/>\n<defs><radialGradient id="lng" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd54f" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
   const BULBY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="114" rx="26" ry="4" fill="rgba(234,88,12,.2)"/>\n<g class="ant" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M60 2v8M24 14l6 6M96 14l-6 6M12 44h8M100 44h8"/></g>\n<path d="M60 12c-24 0-38 17-38 36 0 14 8 22 14 30 3 4 4 8 4 12h40c0-4 1-8 4-12 6-8 14-16 14-30 0-19-14-36-38-36z" fill="#fde68a" stroke="#d97706" stroke-width="3.4"/>\n<path d="M60 12c-24 0-38 17-38 36 0 14 8 22 14 30 3 4 4 8 4 12h40c0-4 1-8 4-12 6-8 14-16 14-30 0-19-14-36-38-36z" fill="url(#blg)"/>\n<path d="M50 90V74l5-6 5 6 5-6 5 6v16" stroke="#b45309" stroke-width="1.8" fill="none" opacity=".55"/>\n<g class="eye"><ellipse cx="48" cy="').concat(mood === "sad" ? 46 : 43, '" rx="5" ry="').concat(mood === "sad" ? 3 : 6.4, '" fill="#1f2937"/><circle cx="50" cy="40.5" r="1.8" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="').concat(mood === "sad" ? 46 : 43, '" rx="5" ry="').concat(mood === "sad" ? 3 : 6.4, '" fill="#1f2937"/><circle cx="74" cy="40.5" r="1.8" fill="#fff"/></g>\n<circle cx="40" cy="55" r="4" fill="#fb923c" opacity=".55"/><circle cx="80" cy="55" r="4" fill="#fb923c" opacity=".55"/>\n<path d="').concat(mood === "sad" ? "M53 62q7-5 14 0" : "M51 56q9 9 18 0", '" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>\n<rect x="40" y="90" width="40" height="7" rx="2.5" fill="#64748b"/><rect x="42" y="97" width="36" height="6" rx="2.5" fill="#475569"/><path d="M50 103h20l-4 6H54z" fill="#334155"/>\n<g class="arm"><path d="M93 66q12 0 15-12" stroke="#d97706" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M108 40l-6 10h6l-4 10 10-13h-6l4-7z" fill="#f59e0b"/></g>\n<path d="M27 66q-12 2-14 14" stroke="#d97706" stroke-width="5" stroke-linecap="round" fill="none"/>\n<defs><radialGradient id="blg" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fef3c7" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
-  const BITTO = (s = 90, mood = "happy", cls = "") => SUBJ === "soc" ? GLOBY(s, mood, cls) : SUBJ === "isl" ? LANTY(s, mood, cls) : SUBJ === "phys" ? BULBY(s, mood, cls) : SUBJ === "bio" ? CELLY(s, mood, cls) : SUBJ === "chem" ? ATOMY(s, mood, cls) : SUBJ === "math" ? MATHY(s, mood, cls) : '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(59,42,134,.18)"/>\n<g class="ant"><path d="M60 22V8" stroke="#5b3df5" stroke-width="4" stroke-linecap="round"/><path d="M60 3c-4-5-11 0-6 5l6 6 6-6c5-5-2-10-6-5z" fill="#ff4d8d"/></g>\n<rect x="24" y="20" width="72" height="56" rx="24" fill="#7c4dff"/><rect x="24" y="20" width="72" height="56" rx="24" fill="url(#btg)"/>\n<rect x="33" y="31" width="54" height="34" rx="16" fill="#ffffff"/>\n<g class="eye"><ellipse cx="48" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="50" cy="44" r="2" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="74" cy="44" r="2" fill="#fff"/></g>\n').concat(mood === "sad" ? '<path d="M52 60q8-6 16 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M50 56q10 9 20 0" stroke="#2b2350" stroke-width="3" fill="#ff85b3" stroke-linecap="round"/>', '\n<circle cx="38" cy="58" r="4" fill="#ffb3cf"/><circle cx="82" cy="58" r="4" fill="#ffb3cf"/>\n<rect x="38" y="76" width="44" height="28" rx="12" fill="#5b3df5"/><rect x="50" y="83" width="20" height="13" rx="4" fill="#ffd166"/><circle cx="60" cy="89" r="3" fill="#ff4d8d"/>\n<g class="arm"><path d="M84 82q16-4 20-18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="62" r="6" fill="#ffd166"/></g>\n<path d="M36 82q-12 6-14 18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="22" cy="101" r="6" fill="#ffd166"/>\n<defs><linearGradient id="btg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
+  const PARRY = (s = 90, mood = "happy", cls = "") => '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="113" rx="28" ry="4.500" fill="rgba(6,60,64,.2)"/>\n<path d="M78 84q16 10 14 28q-14-4-24-18z" fill="#C62828"/><path d="M82 88q8 8 8 20q-9-4-15-13z" fill="#F2A900"/>\n<g class="ant"><path d="M58 18q-8-14 2-15q0 6 5 8q4-9 11-5q-6 5-6 13z" fill="#F2A900"/></g>\n<path d="M60 14c22 0 32 18 32 42 0 28-12 48-32 48S28 84 28 56c0-24 10-42 32-42z" fill="#00868C"/><path d="M60 58c12 0 19 10 19 22 0 13-8 22-19 22s-19-9-19-22c0-12 7-22 19-22z" fill="#d9f5f2"/>\n<ellipse cx="46" cy="42" rx="13" ry="14" fill="#fff"/><ellipse cx="74" cy="42" rx="13" ry="14" fill="#fff"/>\n<g class="eye"><ellipse cx="48" cy="43" rx="5.500" ry="').concat(mood === "sad" ? 3 : 6.5, '" fill="#14213d"/><circle cx="50" cy="40.500" r="1.900" fill="#fff"/></g><g class="eye"><ellipse cx="72" cy="43" rx="5.500" ry="').concat(mood === "sad" ? 3 : 6.5, '" fill="#14213d"/><circle cx="74" cy="40.500" r="1.900" fill="#fff"/></g>\n<path d="M52 53q8-7 16 0q1 9-8 15q-9-6-8-15z" fill="#F2A900" stroke="#b97f00" stroke-width="1.200"/>').concat(mood === "sad" ? "" : '<path d="M54.500 59q5.500 4 11 0" stroke="#7a4b00" stroke-width="1.800" fill="none" stroke-linecap="round"/>', '\n<g class="arm"><path d="M88 58q16-2 18-18q-14 2-21 9z" fill="#1F3A93"/></g><path d="M31 60q-14 6-13 22q12-2 17-10z" fill="#1F3A93"/>\n<path d="M38 84q11-6 22 1q11-7 22-1v17q-11-6-22 1q-11-7-22-1z" fill="#1F3A93" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M60 85v17" stroke="#fff" stroke-width="2"/><text x="49" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="sans-serif">A</text><text x="71" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#F2A900" font-family="sans-serif">Z</text>\n<path d="M50 104v7M54 104v7M66 104v7M70 104v7" stroke="#F2A900" stroke-width="3" stroke-linecap="round"/></svg>');
+  const BITTO = (s = 90, mood = "happy", cls = "") => SUBJ === "soc" ? GLOBY(s, mood, cls) : SUBJ === "eng" ? PARRY(s, mood, cls) : SUBJ === "isl" ? LANTY(s, mood, cls) : SUBJ === "phys" ? BULBY(s, mood, cls) : SUBJ === "bio" ? CELLY(s, mood, cls) : SUBJ === "chem" ? ATOMY(s, mood, cls) : SUBJ === "math" ? MATHY(s, mood, cls) : '<svg class="bitto '.concat(mood, " ").concat(cls, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(59,42,134,.18)"/>\n<g class="ant"><path d="M60 22V8" stroke="#5b3df5" stroke-width="4" stroke-linecap="round"/><path d="M60 3c-4-5-11 0-6 5l6 6 6-6c5-5-2-10-6-5z" fill="#ff4d8d"/></g>\n<rect x="24" y="20" width="72" height="56" rx="24" fill="#7c4dff"/><rect x="24" y="20" width="72" height="56" rx="24" fill="url(#btg)"/>\n<rect x="33" y="31" width="54" height="34" rx="16" fill="#ffffff"/>\n<g class="eye"><ellipse cx="48" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="50" cy="44" r="2" fill="#fff"/></g>\n<g class="eye"><ellipse cx="72" cy="47" rx="6" ry="').concat(mood === "sad" ? 4 : 7, '" fill="#2b2350"/><circle cx="74" cy="44" r="2" fill="#fff"/></g>\n').concat(mood === "sad" ? '<path d="M52 60q8-6 16 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M50 56q10 9 20 0" stroke="#2b2350" stroke-width="3" fill="#ff85b3" stroke-linecap="round"/>', '\n<circle cx="38" cy="58" r="4" fill="#ffb3cf"/><circle cx="82" cy="58" r="4" fill="#ffb3cf"/>\n<rect x="38" y="76" width="44" height="28" rx="12" fill="#5b3df5"/><rect x="50" y="83" width="20" height="13" rx="4" fill="#ffd166"/><circle cx="60" cy="89" r="3" fill="#ff4d8d"/>\n<g class="arm"><path d="M84 82q16-4 20-18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="62" r="6" fill="#ffd166"/></g>\n<path d="M36 82q-12 6-14 18" stroke="#7c4dff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="22" cy="101" r="6" fill="#ffd166"/>\n<defs><linearGradient id="btg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>');
   const sayBox = (txt, mood = "happy", s = 78) => '<div class="say-b rv">'.concat(BITTO(s, mood), '<div class="bub">').concat(txt, "</div></div>");
   let KIDS = C.theme === "kids";
   function sticker(t) {
@@ -18654,7 +18994,7 @@
     document.documentElement.classList.add("kids");
     const fl = document.createElement("div");
     fl.className = "floaters";
-    fl.innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="left:'.concat(Math.random() * 100, "%;font-size:").concat(18 + Math.random() * 26, "px;animation-duration:").concat(22 + Math.random() * 26, "s;animation-delay:").concat(-Math.random() * 40, "s;color:").concat(["#7c4dff", "#ff4d8d", "#00b4a6", "#ffb703", "#3a86ff"][i % 5], '">').concat((SUBJ === "bio" ? ["✿", "●", "❀", "◆", "✦", "♥", "☘", "◉"] : SUBJ === "chem" ? ["⚛", "●", "⬡", "◆", "✦", "H₂O", "⚗", "O₂"] : SUBJ === "math" ? ["π", "√", "÷", "×", "%", "∞", "½", "∑"] : SUBJ === "isl" ? ["★", "●", "☾", "◆", "✦", "♥", "❀", "✿"] : ["★", "●", "▲", "◆", "✦", "♥", "{ }", "01"])[i % 8], "</i>")).join("");
+    fl.innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="left:'.concat(Math.random() * 100, "%;font-size:").concat(18 + Math.random() * 26, "px;animation-duration:").concat(22 + Math.random() * 26, "s;animation-delay:").concat(-Math.random() * 40, "s;color:").concat(["#7c4dff", "#ff4d8d", "#00b4a6", "#ffb703", "#3a86ff"][i % 5], '">').concat((SUBJ === "bio" ? ["✿", "●", "❀", "◆", "✦", "♥", "☘", "◉"] : SUBJ === "chem" ? ["⚛", "●", "⬡", "◆", "✦", "H₂O", "⚗", "O₂"] : SUBJ === "math" ? ["π", "√", "÷", "×", "%", "∞", "½", "∑"] : SUBJ === "eng" ? ["A", "b", "C", "★", "e", "Hi", "✦", "?"] : SUBJ === "isl" ? ["★", "●", "☾", "◆", "✦", "♥", "❀", "✿"] : ["★", "●", "▲", "◆", "✦", "♥", "{ }", "01"])[i % 8], "</i>")).join("");
     document.body.prepend(fl);
     const TIPS = () => {
       const L = LESSONS[Math.random() * LESSONS.length | 0];
@@ -18662,7 +19002,7 @@
     };
     const hp = document.createElement("div");
     hp.className = "helper";
-    const KN = SUBJ === "soc" ? "رَحّالة" : SUBJ === "isl" ? "مِشكاة" : SUBJ === "phys" ? "وَمضة" : SUBJ === "bio" ? "نُوَيّة" : SUBJ === "chem" ? "ذُرَيْرة" : SUBJ === "math" ? "زاوية" : "بِتّو";
+    const KN = SUBJ === "soc" ? "رَحّالة" : SUBJ === "eng" ? "كِلمة" : SUBJ === "isl" ? "مِشكاة" : SUBJ === "phys" ? "وَمضة" : SUBJ === "bio" ? "نُوَيّة" : SUBJ === "chem" ? "ذُرَيْرة" : SUBJ === "math" ? "زاوية" : "بِتّو";
     hp.title = KN + (SUBJ === "comp" || !SUBJ ? " صديقك" : " صديقتك");
     hp.innerHTML = BITTO(78) + '<span class="hp-name">' + KN + '</span><div class="bub"></div>';
     document.body.appendChild(hp);
@@ -18740,7 +19080,7 @@
       S.pop();
       talk(TIPS(), 7e3);
     };
-    setTimeout(() => window.__chBack || talk(SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
+    setTimeout(() => window.__chBack || talk(SUBJ === "eng" ? "أهلًا! أنا كِلمة، رفيقتك في رحلة اللغة الإنكليزية. Let's learn!" : SUBJ === "soc" ? "أهلًا! أنا رَحّالة، رفيقتك في رحلة عبر الحضارات القديمة 🌍🧭" : SUBJ === "isl" ? "أهلًا! أنا مِشكاة، رفيقتك في رحلة التربية الإسلامية؛ أُضيء لكِ الطريق 📖" : SUBJ === "phys" ? "أهلًا! أنا وَمضة، رفيقتك في عالم الفيزياء ⚡" : SUBJ === "bio" ? "أهلًا! أنا نُوَيّة، صديقتك في رحلة الأحياء 🔬" : SUBJ === "chem" ? "أهلًا! أنا ذُرَيْرة، رفيقتك في مختبر الكيمياء ⚗️" : SUBJ === "math" ? "أهلًا! أنا زاوية، رفيقتك في عالم الرياضيات 📐" : "أهلًا! أنا بِتّو، صديقك في رحلة الحاسوب 🤖", 4e3), 1800);
     let lastR = 0;
     window.__talk = talk;
     const react = (ok) => {
@@ -19277,6 +19617,7 @@
     math: { n: "زاوية", role: "رفيقتك في منصة الرياضيات", svg: (s, m) => MATHY(s, m) }
   };
   FMASC.arb = { n: "ضاد", role: "رفيقتك في منصة اللغة العربية", svg: (s, m) => '<svg class="bitto fm '.concat(m, '" width="').concat(s, '" height="').concat(s, '" viewBox="0 0 120 120" aria-hidden="true">\n<ellipse cx="60" cy="115" rx="24" ry="3.6" fill="rgba(20,26,43,.22)"/>\n<g class="ant"><path d="M60 1c4.4 5.4 6.6 8.3 6.6 11.6a6.6 6.6 0 0 1-13.2 0C53.4 9.3 55.6 6.4 60 1z" fill="#26345a"/><path d="M57 12.4a3 3 0 0 0 2.4 3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/></g>\n<path d="M42 23c12-4 24-4 36 0l3 52c0 8-10 19-21 36-11-17-21-28-21-36z" fill="url(#dqa)" stroke="#8a5a1c" stroke-width="2"/>\n<path d="M41.4 31c12 3 25 3 37.2 0M39.6 66c13 3 28 3 40.8 0" stroke="#a8742a" stroke-width="2.4" fill="none"/>\n<path d="M39.4 72c13 4 28 4 41.2 0c.5 9-10 21-20.6 39-10.600-18-21-30-20.600-39z" fill="#1f2740"/><path d="M60 86v18" stroke="#e6c65c" stroke-width="1.7" stroke-linecap="round"/><circle cx="60" cy="85" r="2.2" fill="#e6c65c"/>\n<g fill="none" stroke="#141a2b" stroke-width="2.200"><circle cx="50" cy="45" r="8" fill="#fffdf5"/><circle cx="70" cy="45" r="8" fill="#fffdf5"/><path d="M58 45h4M42 43l-3-2M78 43l3-2"/></g>\n<g class="eye"><circle cx="50" cy="').concat(m === "sad" ? 47 : 45, '" r="3" fill="#141a2b"/><circle cx="70" cy="').concat(m === "sad" ? 47 : 45, '" r="3" fill="#141a2b"/></g>\n<path d="').concat(m === "sad" ? "M53 61q7-3.500 14 0" : "M53 57.500q7 5.500 14 0", '" stroke="#141a2b" stroke-width="2.200" fill="none" stroke-linecap="round"/>\n<g class="arm"><path d="M80 66q13 0 15-14" stroke="#c98f3c" stroke-width="5.500" stroke-linecap="round" fill="none"/><path d="M89 33l14 3-3 19-14-3z" fill="#fffdf5" stroke="#b8862d" stroke-width="1.600"/><text x="95" y="48.500" text-anchor="middle" font-size="12" font-weight="800" fill="#7b1e3a" font-family="Kufi,Amiri,serif">ض</text></g>\n<path d="M40 66q-13 3-14 17" stroke="#c98f3c" stroke-width="5.500" stroke-linecap="round" fill="none"/>\n<defs><linearGradient id="dqa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a552"/><stop offset=".45" stop-color="#f3d79a"/><stop offset="1" stop-color="#c98f3c"/></linearGradient></defs></svg>') };
+  FMASC.eng = { n: "كِلمة", role: "رفيقتك في منصة اللغة الإنكليزية", svg: (s, m) => PARRY(s, m) };
   const FM_ = FMASC[SUBJ] || FMASC.comp;
   const HADITH = [
     ["طلبُ العلمِ فريضةٌ على كلِّ مسلم.", "رسول الله (صلى الله عليه وآله)", "الكافي"],
@@ -22008,8 +22349,4 @@
   DIA.b5memb = { "t": "تركيب الغشاء البلازمي", "vb": [1e3, 440], "base": '<text x="500" y="30" text-anchor="middle" style="direction:rtl;font-size:15px" class="dl-t">خارج الخلية</text><text x="500" y="430" text-anchor="middle" style="direction:rtl;font-size:15px" class="dl-t">داخل الخلية (السايتوبلازم)</text>', "parts": { "bil": '<circle cx="110" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M107 157v30M113 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="110" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M107 283v-30M113 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="130" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M127 157v30M133 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="130" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M127 283v-30M133 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="150" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M147 157v30M153 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="150" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M147 283v-30M153 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="170" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M167 157v30M173 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="170" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M167 283v-30M173 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="190" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M187 157v30M193 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="190" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M187 283v-30M193 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="210" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M207 157v30M213 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="210" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M207 283v-30M213 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="230" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M227 157v30M233 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="230" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M227 283v-30M233 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="250" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M247 157v30M253 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="250" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M247 283v-30M253 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="270" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M267 157v30M273 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="270" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M267 283v-30M273 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="290" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M287 157v30M293 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="290" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M287 283v-30M293 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="310" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M307 157v30M313 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="310" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M307 283v-30M313 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="330" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M327 157v30M333 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="330" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M327 283v-30M333 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="350" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M347 157v30M353 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="350" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M347 283v-30M353 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="370" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M367 157v30M373 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="370" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M367 283v-30M373 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="390" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M387 157v30M393 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="390" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M387 283v-30M393 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="410" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M407 157v30M413 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="410" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M407 283v-30M413 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="430" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M427 157v30M433 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="430" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M427 283v-30M433 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="450" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M447 157v30M453 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="450" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M447 283v-30M453 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="470" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M467 157v30M473 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="470" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M467 283v-30M473 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="490" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M487 157v30M493 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="490" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M487 283v-30M493 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="510" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M507 157v30M513 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="510" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M507 283v-30M513 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="530" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M527 157v30M533 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="530" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M527 283v-30M533 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="550" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M547 157v30M553 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="550" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M547 283v-30M553 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="570" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M567 157v30M573 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="570" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M567 283v-30M573 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="590" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M587 157v30M593 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="590" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M587 283v-30M593 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="610" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M607 157v30M613 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="610" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M607 283v-30M613 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="630" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M627 157v30M633 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="630" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M627 283v-30M633 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="650" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M647 157v30M653 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="650" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M647 283v-30M653 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="670" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M667 157v30M673 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="670" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M667 283v-30M673 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="690" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M687 157v30M693 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="690" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M687 283v-30M693 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="710" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M707 157v30M713 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="710" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M707 283v-30M713 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="730" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M727 157v30M733 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="730" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M727 283v-30M733 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="750" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M747 157v30M753 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="750" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M747 283v-30M753 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="770" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M767 157v30M773 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="770" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M767 283v-30M773 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="790" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M787 157v30M793 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="790" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M787 283v-30M793 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="810" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M807 157v30M813 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="810" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M807 283v-30M813 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="830" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M827 157v30M833 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="830" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M827 283v-30M833 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="850" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M847 157v30M853 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="850" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M847 283v-30M853 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="870" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M867 157v30M873 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="870" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M867 283v-30M873 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="890" cy="150" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M887 157v30M893 157c3 10-3 20 0 30" stroke="#b45309" stroke-width="1.8" fill="none"/><circle cx="890" cy="290" r="7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.4"/><path d="M887 283v-30M893 283c3 -10-3 -20 0 -30" stroke="#b45309" stroke-width="1.8" fill="none"/><g class="dl"><path d="M130 150L150 40" class="dl-l"/><circle cx="130" cy="150" r="2.6" class="dl-d"/><text x="155" y="45" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">طبقتا الدهون المفسفرة</text></g>', "head": '<g class="dl"><path d="M390 150L420 70" class="dl-l"/><circle cx="390" cy="150" r="2.6" class="dl-d"/><text x="425" y="75" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">طرف محب للماء</text></g>', "tail": '<g class="dl"><path d="M352 205L330 70" class="dl-l"/><circle cx="352" cy="205" r="2.6" class="dl-d"/><text x="325" y="75" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">طرف نافر من الماء</text></g>', "prot": '<path d="M520 120c40-20 90 0 90 40v100c0 40-50 60-90 40s-40-40-40-80 0-80 40-100z" fill="#c7d2fe" stroke="#3730a3" stroke-width="2.2"/><ellipse cx="760" cy="140" rx="40" ry="22" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/><g class="dl"><path d="M600 200L900 200" class="dl-l"/><circle cx="600" cy="200" r="2.6" class="dl-d"/><text x="905" y="205" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">جزيئات بروتينية</text></g>', "chan": '<rect x="250" y="130" width="70" height="180" rx="16" fill="#bbf7d0" stroke="#166534" stroke-width="2.2"/><rect x="273" y="130" width="24" height="180" fill="#f0fdf4"/><circle cx="285" cy="100" r="6" fill="#0ea5e9"/><circle cx="285" cy="190" r="6" fill="#0ea5e9"/><circle cx="285" cy="280" r="6" fill="#0ea5e9"/><path d="M285 80v260" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="4 4"/><g class="dl"><path d="M252 250L215 370" class="dl-l"/><circle cx="252" cy="250" r="2.6" class="dl-d"/><text x="210" y="375" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">قناة ناقلة (بروتين ناقل)</text></g>' }, "steps": [{ "t": "الغشاء البلازمي **رقيق ومرن ونصف ناضح**، لا يُرى بالمجهر الضوئي بل **بالإلكتروني**. يتركّب من **طبقتين رقيقتين** من **الدهون المفسفرة**.", "on": ["bil"] }, { "t": "لكل جزيئة دهون مفسفرة **طرف أليف للماء** يتجه نحو الوسط المائي خارج الخلية وداخلها…", "on": ["head"] }, { "t": "…و**طرف نافر من الماء** يتجه إلى وسط الغشاء.", "on": ["tail"] }, { "t": "**تتخلل الطبقتين جزيئات بروتينية** تسمح أو تتحكم بمرور المواد — وظيفتها **السيطرة على عبور المواد** (سؤال وزاري).", "on": ["prot"] }, { "t": "وبعض البروتينات تكوّن **قنوات ناقلة** تمر منها جزيئات معينة.", "on": ["chan"] }] };
   DIA.b5mito = { "t": "تركيب المايتوكوندريا", "vb": [1e3, 420], "base": "", "parts": { "outer": '<rect x="230" y="110" width="540" height="200" rx="100" fill="url(#dgMit)" stroke="#9a3412" stroke-width="4"/><g class="dl"><path d="M300 120L190 60" class="dl-l"/><circle cx="300" cy="120" r="2.6" class="dl-d"/><text x="185" y="65" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">الغشاء الخارجي</text></g>', "inner": '<rect x="246" y="126" width="508" height="168" rx="84" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/><g class="dl"><path d="M260 200L190 250" class="dl-l"/><circle cx="260" cy="200" r="2.6" class="dl-d"/><text x="185" y="255" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">الغشاء الداخلي</text></g>', "cristae": '<path d="M262 280L300 142L318 280L338 142L356 280L376 142L394 280L414 142L432 280L452 142L470 280L490 142L508 280L528 142L546 280L566 142L584 280L604 142L622 280L642 142L660 280L680 142L698 280L718 142L736 280" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/><path d="M262 280L300 142L318 280L338 142L356 280L376 142L394 280L414 142L432 280L452 142L470 280L490 142L508 280L528 142L546 280L566 142L584 280L604 142L622 280L642 142L660 280L680 142L698 280L718 142L736 280" fill="none" stroke="#fdba74" stroke-width="2" stroke-linejoin="round"/><g class="dl"><path d="M528 150L800 60" class="dl-l"/><circle cx="528" cy="150" r="2.6" class="dl-d"/><text x="805" y="65" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الأعراف (Cristae)</text></g>', "matrix": '<g class="dl"><path d="M470 250L800 360" class="dl-l"/><circle cx="470" cy="250" r="2.6" class="dl-d"/><text x="805" y="365" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الإنزيمات التنفسية (في الداخل)</text></g>' }, "steps": [{ "t": "المايتوكوندريا تراكيب **كروية أو خيطية**، عرضها **0.5–1 مايكروميتر** وطولها قد يصل **10 مايكروميتر**، تحاط بـ**غشاء مزدوج**.", "on": ["outer"] }, { "t": "**الطبقة الداخلية** من الغشاء…", "on": ["inner"] }, { "t": "…تظهر **طيات وانطواءات** تُعرف بـ**الأعراف (Cristae)** وظيفتها **زيادة المساحة السطحية** للغشاء الداخلي.", "on": ["cristae"] }, { "t": "تحوي **الإنزيمات التنفسية**؛ لذا وظيفتها الرئيسة **التنفس الخلوي** وتُسمّى **بيوت الطاقة** لإنتاجها معظم جزيئات **ATP**.", "on": ["matrix"] }] };
   DIA.b5chl = { "t": "تركيب البلاستيدة الخضراء", "vb": [1e3, 420], "base": "", "parts": { "mem": '<ellipse cx="500" cy="210" rx="300" ry="135" fill="url(#dgChl)" stroke="#166534" stroke-width="4"/><ellipse cx="500" cy="210" rx="286" ry="121" fill="#ecfccb" stroke="#15803d" stroke-width="2"/><g class="dl"><path d="M260 140L170 60" class="dl-l"/><circle cx="260" cy="140" r="2.6" class="dl-d"/><text x="165" y="65" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">غشاء خارجي</text></g><g class="dl"><path d="M232 230L170 300" class="dl-l"/><circle cx="232" cy="230" r="2.6" class="dl-d"/><text x="165" y="305" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">غشاء داخلي</text></g>', "stroma": '<g class="dl"><path d="M560 300L840 380" class="dl-l"/><circle cx="560" cy="300" r="2.6" class="dl-d"/><text x="845" y="385" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">السدى (الحشوة)</text></g>', "grana": '<rect x="296" y="165" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="296" y="178" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="296" y="191" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="296" y="204" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="296" y="217" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="296" y="230" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="171" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="184" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="197" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="210" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="223" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="416" y="236" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="165" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="178" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="191" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="204" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="217" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="536" y="230" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="171" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="184" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="197" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="210" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="223" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><rect x="656" y="236" width="68" height="10" rx="5" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/><g class="dl"><path d="M450 180L680 40" class="dl-l"/><circle cx="450" cy="180" r="2.6" class="dl-d"/><text x="685" y="45" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الكرانوم (البذيرة) — الجمع كرانا</text></g>', "thyl": '<path d="M364 205H416M484 210H536M604 205H656" stroke="#166534" stroke-width="3"/><g class="dl"><path d="M450 218L700 110" class="dl-l"/><circle cx="450" cy="218" r="2.6" class="dl-d"/><text x="705" y="115" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">غشاء الثايلاكويد (فيه اليخضور)</text></g>', "starch": '<ellipse cx="420" cy="300" rx="20" ry="12" fill="#fafaf9" stroke="#78716c" stroke-width="1.4"/><g class="dl"><path d="M420 300L170 370" class="dl-l"/><circle cx="420" cy="300" r="2.6" class="dl-d"/><text x="165" y="375" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">حبيبة نشاء</text></g>' }, "steps": [{ "t": "تحاط البلاستيدة الخضراء بـ**غشاء مزدوج** (خارجي وداخلي).", "on": ["mem"] }, { "t": "**السدى (Stroma)**: المادة السائلة الشفافة التي تملأ الفسحة الداخلية، وفيها **الإنزيمات التي تختزل CO₂**.", "on": ["stroma"] }, { "t": "**الكرانا (Grana)** داخل السدى، وتحوي **الكلوروفيل** على أغشيتها لاقتناص الطاقة الشمسية.", "on": ["grana"] }, { "t": "**غشاء الثايلاكويد**: تركيب كيسي **قرصي الشكل** يتكون من الغشاء الداخلي للبلاستيدة، يحوي **اليخضور** وإنزيمات تسهم في البناء الضوئي.", "on": ["thyl"] }, { "t": "ناتج البناء الضوئي قد يُخزّن **حبيبات نشاء**. ✔ تذكّري: الصبغات على **أغشية الكرانا** والإنزيمات المختزلة لـCO₂ في **السدى**.", "on": ["starch"] }] };
-  DIA.b5nuc = { "t": "تركيب النواة", "vb": [1e3, 440], "base": '<rect x="150" y="30" width="700" height="380" rx="40" fill="url(#dgCyt)" opacity=".7"/>', "parts": { "env": '<circle cx="500" cy="220" r="155" fill="none" stroke="#3730a3" stroke-width="2"/><circle cx="500" cy="220" r="150" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="2"/><rect x="649.5" y="217.0" width="6" height="6" fill="#fff" transform="rotate(0 652.5 220.0)"/><rect x="620.4" y="306.6" width="6" height="6" fill="#fff" transform="rotate(36 623.4 309.6)"/><rect x="544.1" y="362.0" width="6" height="6" fill="#fff" transform="rotate(72 547.1 365.0)"/><rect x="449.9" y="362.0" width="6" height="6" fill="#fff" transform="rotate(108 452.9 365.0)"/><rect x="373.6" y="306.6" width="6" height="6" fill="#fff" transform="rotate(144 376.6 309.6)"/><rect x="344.5" y="217.0" width="6" height="6" fill="#fff" transform="rotate(180 347.5 220.0)"/><rect x="373.6" y="127.4" width="6" height="6" fill="#fff" transform="rotate(216 376.6 130.4)"/><rect x="449.9" y="72.0" width="6" height="6" fill="#fff" transform="rotate(252 452.9 75.0)"/><rect x="544.1" y="72.0" width="6" height="6" fill="#fff" transform="rotate(288 547.1 75.0)"/><rect x="620.4" y="127.4" width="6" height="6" fill="#fff" transform="rotate(324 623.4 130.4)"/><g class="dl"><path d="M640 160L790 90" class="dl-l"/><circle cx="640" cy="160" r="2.6" class="dl-d"/><text x="795" y="95" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الغلاف النووي</text></g>', "pore": '<g class="dl"><path d="M500 65L790 35" class="dl-l"/><circle cx="500" cy="65" r="2.6" class="dl-d"/><text x="795" y="40" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">ثقوب الغلاف النووي</text></g>', "np": '<g class="dl"><path d="M400 300L120 360" class="dl-l"/><circle cx="400" cy="300" r="2.6" class="dl-d"/><text x="115" y="365" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">البلازم النووي</text></g>', "chr": '<clipPath id="nclip500_220"><circle cx="500" cy="220" r="147"/></clipPath><path d="M453 294Q454 340 463 333Q442 302 451 293Q492 296 493 295Q508 319 503 320M495 283Q475 287 483 282Q507 279 513 269Q478 257 479 265Q450 268 444 276M519 297Q495 301 498 305Q495 317 499 324Q530 345 533 335Q526 315 531 306M516 219Q480 203 487 213Q497 237 504 236Q523 269 526 271Q538 300 538 300M551 302Q530 332 536 337Q570 347 576 356Q563 380 558 386Q557 405 558 409M473 167Q510 144 507 140Q502 116 501 120Q465 114 465 109Q493 138 498 134M515 144Q538 180 537 173Q496 205 497 195Q530 175 534 168Q571 202 562 211" fill="none" stroke="#4338ca" stroke-width="1.6" opacity=".75" clip-path="url(#nclip500_220)"/><g class="dl"><path d="M560 290L790 340" class="dl-l"/><circle cx="560" cy="290" r="2.6" class="dl-d"/><text x="795" y="345" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الشبكة الكروماتينية</text></g>', "nl": '<circle cx="470" cy="200" r="40" fill="#4f46e5" stroke="#312e81" stroke-width="2"/><g class="dl"><path d="M450 190L120 140" class="dl-l"/><circle cx="450" cy="190" r="2.6" class="dl-d"/><text x="115" y="145" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">النوية</text></g>' }, "steps": [{ "t": "**الغلاف النووي**: غشاء رقيق يحدد النواة ويمتاز بخاصية **النفاذية الاختيارية**…", "on": ["env"] }, { "t": "…ويحوي **ثقوبًا دقيقة** تمر منها بعض جزيئات المواد فينظّم التبادل بين النواة والسايتوبلازم. (لا يوجد في البكتيريا والطحالب الخضر المزرقة)", "on": ["pore"] }, { "t": "**البلازم النووي**: سائل **هلامي عديم اللون** يملأ النواة وتتوزع فيه النوية والشبكة الكروماتينية.", "on": ["np"] }, { "t": "**الشبكة الكروماتينية**: تراكيب خيطية متداخلة غير منتظمة، تتضح أثناء الانقسام مكوّنة **الكروموسومات** الحاملة للجينات.", "on": ["chr"] }, { "t": "**النوية**: تركيب كروي كبير نسبيًا من **البروتين وRNA**، لها دور في تكوين **الرايبوسومات** (نواة البصل فيها **4 نويات**).", "on": ["nl"] }] };
-  DIA.b5mitosis = { "t": "أطوار الانقسام الخيطي", "vb": [1e3, 520], "base": "", "parts": { "inter": '<g><ellipse cx="880" cy="120" rx="78" ry="64" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><circle cx="880" cy="120" r="34" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="2"/><clipPath id="nclip880_120"><circle cx="880" cy="120" r="31"/></clipPath><path d="M869 137Q863 153 872 146Q860 146 869 136Q877 138 878 137Q886 141 881 143M879 134Q868 139 876 134Q877 141 883 131Q874 122 875 130Q873 124 867 133M884 137Q877 135 880 139Q876 137 880 144Q885 156 887 146Q882 148 887 140M884 120Q871 108 877 118Q874 125 881 124Q883 130 886 131Q889 138 889 138M892 139Q882 142 888 147Q891 142 897 151Q898 152 893 158Q892 159 893 163M874 108Q885 106 882 102Q881 94 880 97Q871 100 872 95Q874 104 880 100M883 103Q890 116 888 109Q878 124 879 114Q883 115 888 108Q903 109 894 118" fill="none" stroke="#4338ca" stroke-width="1.6" opacity=".75" clip-path="url(#nclip880_120)"/><circle cx="888" cy="114" r="8" fill="#4f46e5"/><g transform="translate(910 72)"><rect x="-16" y="-6" width="32" height="12" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/><path d="M-11 -6v12" stroke="#64748b" stroke-width="1.4"/><path d="M-5 -6v12" stroke="#64748b" stroke-width="1.4"/><path d="M1 -6v12" stroke="#64748b" stroke-width="1.4"/><path d="M7 -6v12" stroke="#64748b" stroke-width="1.4"/><rect x="10" y="-2" width="12" height="30" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/><path d="M10 4h12" stroke="#64748b" stroke-width="1.4"/><path d="M10 10h12" stroke="#64748b" stroke-width="1.4"/><path d="M10 16h12" stroke="#64748b" stroke-width="1.4"/><path d="M10 22h12" stroke="#64748b" stroke-width="1.4"/></g><text x="880" y="214" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الطور البيني</text></g>', "pro": '<g><ellipse cx="670" cy="120" rx="78" ry="64" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><circle cx="670" cy="120" r="36" fill="none" stroke="#3730a3" stroke-width="1.6" stroke-dasharray="5 5"/><g transform="translate(655 108) rotate(0)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(682 130) rotate(30)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(666 140) rotate(-20)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(688 104) rotate(60)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><circle cx="602" cy="120" r="4" fill="#0f766e"/><circle cx="738" cy="120" r="4" fill="#0f766e"/><text x="670" y="214" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الطور التمهيدي</text></g>', "meta": '<g><ellipse cx="460" cy="120" rx="78" ry="64" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><g stroke="#94a3b8" stroke-width="1" fill="none"><path d="M400 120Q460 90 520 120"/><path d="M400 120Q460 105 520 120"/><path d="M400 120Q460 120 520 120"/><path d="M400 120Q460 135 520 120"/><path d="M400 120Q460 150 520 120"/></g><circle cx="400" cy="120" r="4" fill="#0f766e"/><circle cx="520" cy="120" r="4" fill="#0f766e"/><g transform="translate(460 90) rotate(90)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(460 108) rotate(90)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(460 132) rotate(90)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><g transform="translate(460 150) rotate(90)"><path d="M-6 -12L6 12M6 -12L-6 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle r="2.6" fill="#1e293b"/></g><text x="460" y="214" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الطور الاستوائي</text></g>', "ana": '<g><ellipse cx="250" cy="120" rx="78" ry="64" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><g stroke="#94a3b8" stroke-width="1" fill="none"><path d="M190 120Q250 90 310 120"/><path d="M190 120Q250 105 310 120"/><path d="M190 120Q250 120 310 120"/><path d="M190 120Q250 135 310 120"/><path d="M190 120Q250 150 310 120"/></g><circle cx="190" cy="120" r="4" fill="#0f766e"/><circle cx="310" cy="120" r="4" fill="#0f766e"/><g transform="translate(212 98) rotate(-90)"><path d="M0 -12L0 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><g transform="translate(288 98) rotate(90)"><path d="M0 -12L0 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><g transform="translate(212 120) rotate(-90)"><path d="M0 -12L0 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><g transform="translate(288 120) rotate(90)"><path d="M0 -12L0 12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><g transform="translate(212 142) rotate(-90)"><path d="M0 -12L0 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><g transform="translate(288 142) rotate(90)"><path d="M0 -12L0 12" stroke="#be123c" stroke-width="5" stroke-linecap="round"/><circle cy="-11" r="2.4" fill="#1e293b"/></g><text x="250" y="214" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الطور الانفصالي</text></g>', "telo": '<g><path d="M650 320c30-40 110-40 150 0-30 40-120 40-150 0zM800 320c40-40 120-40 150 0-30 40-110 40-150 0z" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><circle cx="725" cy="320" r="22" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="1.6"/><circle cx="875" cy="320" r="22" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="1.6"/><text x="800" y="390" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الطور النهائي + بدء التخصّر</text></g>', "cyto": '<g><ellipse cx="400" cy="320" rx="62" ry="50" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><ellipse cx="530" cy="320" rx="62" ry="50" fill="url(#dgCyt)" stroke="#334155" stroke-width="2.4"/><circle cx="400" cy="320" r="22" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="1.6"/><circle cx="530" cy="320" r="22" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="1.6"/><text x="465" y="390" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">خليتان بنويتان متماثلتان</text></g>', "plant": '<g><rect x="80" y="270" width="160" height="100" rx="6" fill="url(#dgCyt)" stroke="#65a30d" stroke-width="5"/><path d="M160 274v92" stroke="#65a30d" stroke-width="5" stroke-dasharray="10 5"/><circle cx="120" cy="320" r="16" fill="url(#dgNuc)"/><circle cx="200" cy="320" r="16" fill="url(#dgNuc)"/><text x="160" y="390" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">النبات: الصفيحة الخلوية</text></g>', "times": '<text x="500" y="470" text-anchor="middle" style="direction:rtl;font-size:15px" class="dl-t">في الخلايا البشرية: التمهيدي 30–60 د · الاستوائي 2–6 د · الانفصالي 3–15 د · النهائي 30–60 د</text>' }, "steps": [{ "t": "**الطور البيني**: يسبق الانقسام، النواة كبيرة، تُبنى الأحماض النووية والبروتينات، وأهم ما يميّزه **تضاعف DNA**، ويتضاعف **الجسيم المركزي**.", "on": ["inter"] }, { "t": "**الطور التمهيدي**: تتميز الشبكة الكروماتينية إلى **كروموسومات** كل منها **كروماتيدان شقيقان** مرتبطان بالجزء المركزي؛ يتباعد الجسيمان المركزيان نحو القطبين ويتكون **المغزل** والنجم؛ تختفي **النوية والغشاء النووي** في مرحلة متأخرة.", "on": ["pro"] }, { "t": "**الطور الاستوائي**: تنكمش الكروموسومات وتتغلظ وتصطف عند **خط استواء المغزل**، ويتعلق كل كروموسوم بخيط مغزل بوساطة **الجزء المركزي**.", "on": ["meta"] }, { "t": "**الطور الانفصالي**: تنفصل الكروموسومات البنوية وتتجه إلى **القطبين المتعاكسين** (نظريتان: تقلص خيوط المغزل بوجود ATP، أو انزلاق الكروموسومات عليها).", "on": ["ana"] }, { "t": "**الطور النهائي**: تصل الكروموسومات إلى القطبين وتعود خيوطًا دقيقة (تتكون الشبكة الكروماتينية)، وتتكون **النوية والغشاء النووي**، ويختفي **المغزل**.", "on": ["telo"] }, { "t": "**الانقسام السايتوبلازمي** في الخلية الحيوانية: **تخصّر** في الغشاء قرب خط الاستواء يمتد **من الخارج نحو الداخل**.", "on": ["cyto"] }, { "t": "وفي الخلية النباتية: تتكون **الصفيحة الخلوية** في خط الاستواء وتنمو **من المركز إلى الخارج**، ثم تكوّن كل خلية جدارها.", "on": ["plant"] }, { "t": "المدد الزمنية لأطوار الانقسام في الخلايا البشرية — والخلية العصبية تنقسم نحو 30 دقيقة جنينيًا ونادرًا بعد البلوغ.", "on": ["times"] }] };
-  DIA.b5tonic = { "t": "تأثير المحاليل في الخلايا الحيوانية والنباتية", "vb": [1e3, 500], "base": '<text x="830" y="40" text-anchor="middle" style="direction:rtl;font-size:16px" class="dl-t">متعادل التركيز (Isotonic)</text><text x="500" y="40" text-anchor="middle" style="direction:rtl;font-size:16px" class="dl-t">واطئ التركيز (Hypotonic)</text><text x="170" y="40" text-anchor="middle" style="direction:rtl;font-size:16px" class="dl-t">عالي التركيز (Hypertonic)</text>', "parts": { "iso": '<g><ellipse cx="830" cy="150" rx="44" ry="30" fill="#fecaca" stroke="#b91c1c" stroke-width="2.4"/><ellipse cx="830" cy="150" rx="20" ry="12" fill="#fca5a5"/><text x="830" y="220" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">لا تكسب ولا تفقد الماء</text></g><path d="M750 150L778 150" stroke="#0284c7" stroke-width="3"/><path d="M778 150l-9 -6v12z" fill="#0284c7"/><path d="M910 150L882 150" stroke="#0284c7" stroke-width="3"/><path d="M882 150l9 -6v12z" fill="#0284c7"/><rect x="760" y="270" width="140" height="110" rx="6" fill="#dcfce7" stroke="#65a30d" stroke-width="5"/><rect x="768" y="278" width="124" height="94" rx="4" fill="#bbf7d0" stroke="#334155" stroke-width="1.5"/><text x="830" y="410" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">خلية نباتية طبيعية</text>', "hypo": '<g><ellipse cx="500" cy="150" rx="57.2" ry="39" fill="#fecaca" stroke="#b91c1c" stroke-width="2.4"/><ellipse cx="500" cy="150" rx="26" ry="15.600000000000001" fill="#fca5a5"/><text x="500" y="220" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">تنتفخ وقد تتمزق</text></g><path d="M400 150L436 150" stroke="#0284c7" stroke-width="3"/><path d="M436 150l-9 -6v12z" fill="#0284c7"/><path d="M600 150L564 150" stroke="#0284c7" stroke-width="3"/><path d="M564 150l9 -6v12z" fill="#0284c7"/><rect x="430" y="270" width="140" height="110" rx="6" fill="#dcfce7" stroke="#65a30d" stroke-width="5"/><rect x="434" y="274" width="132" height="102" rx="4" fill="#86efac" stroke="#334155" stroke-width="1.5"/><text x="500" y="410" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">منتفخة (الجدار يمنع تمزقها)</text>', "hyper": '<path d="M213.2 150.0L204.8 156.2L207.4 164.4L195.5 167.0L191.6 174.9L179.3 173.2L170.0 178.8L160.7 173.2L148.4 174.9L144.5 167.0L132.6 164.4L135.2 156.2L126.8 150.0L135.2 143.8L132.6 135.6L144.5 133.0L148.4 125.1L160.7 126.8L170.0 121.2L179.3 126.8L191.6 125.1L195.5 133.0L207.4 135.6L204.8 143.8L213.2 150.0Z" fill="#f87171" stroke="#991b1b" stroke-width="2"/><text x="170" y="220" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">تنكمش</text><path d="M140 150L100 150" stroke="#0284c7" stroke-width="3"/><path d="M100 150l9 -6v12z" fill="#0284c7"/><path d="M200 150L240 150" stroke="#0284c7" stroke-width="3"/><path d="M240 150l-9 -6v12z" fill="#0284c7"/><rect x="100" y="270" width="140" height="110" rx="6" fill="#fef9c3" stroke="#65a30d" stroke-width="5"/><path d="M130 300c20-14 60-14 80 0s14 50-6 56-56 8-70-6-14-36-4-50z" fill="#86efac" stroke="#334155" stroke-width="1.5"/><text x="170" y="410" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">البلزمة: ابتعاد الغشاء عن الجدار</text>', "back": '<text x="500" y="465" text-anchor="middle" style="direction:rtl;font-size:15px" class="dl-t">إضافة الماء إلى الخلية المبلزمة تعيدها إلى حالتها الأولى = إزالة البلزمة (Deplasmolysis)</text>' }, "steps": [{ "t": "**المحلول متعادل التركيز**: تركيز الماء خارج الخلية **مساوٍ** لتركيزه في السايتوبلازم ← الخلية **لا تكسب ولا تفقد** الماء.", "on": ["iso"] }, { "t": "**المحلول واطئ التركيز**: تركيز المواد الذائبة غير النفاذة فيه **منخفض** ← الخلية **تكتسب الماء** ← انتفاخ الخلية الحيوانية و**تمزقها**.", "on": ["hypo"] }, { "t": "**المحلول عالي التركيز**: يتحرك الماء من السايتوبلازم إلى الخارج ← **انكماش** الخلايا؛ والخلية النباتية لا يتغير حجمها كثيرًا لوجود الجدار، بل يبتعد الغشاء عن الجدار = **البلزمة (Plasmolysis)**.", "on": ["hyper"] }, { "t": "وعند إضافة الماء تعود الخلية إلى حالتها الأولى = **إزالة البلزمة**.", "on": ["back"] }] };
-  DIA.b5plt = { "t": "خلايا الأنسجة النباتية المستديمة", "vb": [1e3, 560], "base": "", "parts": { "par": '<rect x="700" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="835" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">النسيج البرنكيمي</text><polygon points="792.5,90.0 767.5,113.2 735.1,103.1 727.5,70.0 752.5,46.8 784.9,56.9" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="768" cy="74" r="5" fill="#a5b4fc"/><polygon points="859.8,91.3 830.8,109.0 801.0,92.7 800.2,58.7 829.2,41.0 859.0,57.3" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="838" cy="69" r="5" fill="#a5b4fc"/><polygon points="926.0,106.9 894.0,118.5 868.0,96.6 874.0,63.1 906.0,51.5 932.0,73.4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="908" cy="79" r="5" fill="#a5b4fc"/><polygon points="766.1,176.6 732.5,181.6 711.4,155.0 723.9,123.4 757.5,118.4 778.6,145.0" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="753" cy="144" r="5" fill="#a5b4fc"/><polygon points="830.4,175.3 796.5,173.5 781.0,143.2 799.6,114.7 833.5,116.5 849.0,146.8" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="823" cy="139" r="5" fill="#a5b4fc"/><polygon points="899.1,187.8 866.2,179.3 857.1,146.5 880.9,122.2 913.8,130.7 922.9,163.5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="898" cy="149" r="5" fill="#a5b4fc"/><polygon points="792.4,238.9 761.8,224.0 759.4,190.1 787.6,171.1 818.2,186.0 820.6,219.9" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="798" cy="199" r="5" fill="#a5b4fc"/><polygon points="855.6,238.7 828.6,218.1 833.0,184.3 864.4,171.3 891.4,191.9 887.0,225.7" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/><circle cx="868" cy="199" r="5" fill="#a5b4fc"/><circle cx="795" cy="113" r="6" fill="#fff" stroke="#94a3b8"/><g class="dl"><path d="M795 113L690 250" class="dl-l"/><circle cx="795" cy="113" r="2.6" class="dl-d"/><text x="685" y="255" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">مسافات بينية</text></g>', "col": '<rect x="380" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="515" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">النسيج الكولنكيمي</text><polygon points="461.6,97.3 430.8,116.0 399.3,98.7 398.4,62.7 429.2,44.0 460.7,61.3" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="461.6" cy="97.3" r="7" fill="#166534" opacity=".55"/><circle cx="399.3" cy="98.7" r="7" fill="#166534" opacity=".55"/><circle cx="429.2" cy="44.0" r="7" fill="#166534" opacity=".55"/><polygon points="525.1,100.8 490.2,109.6 465.1,83.8 474.9,49.2 509.8,40.4 534.9,66.2" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="525.1" cy="100.8" r="7" fill="#166534" opacity=".55"/><circle cx="465.1" cy="83.8" r="7" fill="#166534" opacity=".55"/><circle cx="509.8" cy="40.4" r="7" fill="#166534" opacity=".55"/><polygon points="586.3,117.1 550.4,115.2 534.1,83.1 553.7,52.9 589.6,54.8 605.9,86.9" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="586.3" cy="117.1" r="7" fill="#166534" opacity=".55"/><circle cx="534.1" cy="83.1" r="7" fill="#166534" opacity=".55"/><circle cx="589.6" cy="54.8" r="7" fill="#166534" opacity=".55"/><polygon points="446.1,185.5 412.3,173.0 406.2,137.6 433.9,114.5 467.7,127.0 473.8,162.4" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="446.1" cy="185.5" r="7" fill="#166534" opacity=".55"/><circle cx="406.2" cy="137.6" r="7" fill="#166534" opacity=".55"/><circle cx="467.7" cy="127.0" r="7" fill="#166534" opacity=".55"/><polygon points="505.4,185.7 476.8,163.8 481.4,128.1 514.6,114.3 543.2,136.2 538.6,171.9" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="505.4" cy="185.7" r="7" fill="#166534" opacity=".55"/><circle cx="481.4" cy="128.1" r="7" fill="#166534" opacity=".55"/><circle cx="543.2" cy="136.2" r="7" fill="#166534" opacity=".55"/><polygon points="570.0,187.7 549.2,158.4 564.1,125.7 600.0,122.3 620.8,151.6 605.9,184.3" fill="#f0fdf4" stroke="#166534" stroke-width="3"/><circle cx="570.0" cy="187.7" r="7" fill="#166534" opacity=".55"/><circle cx="564.1" cy="125.7" r="7" fill="#166534" opacity=".55"/><circle cx="620.8" cy="151.6" r="7" fill="#166534" opacity=".55"/><text x="515" y="215" text-anchor="middle" style="direction:rtl;font-size:13px" class="dl-t">تغلظ غير منتظم في الزوايا</text>', "scl": '<rect x="60" y="30" width="270" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="195" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">النسيج السكلرنكيمي</text><path d="M80 60L90 50L100 60V200L90 212L80 200Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M110 60L120 50L130 60V200L120 212L110 200Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M140 60L150 50L160 60V200L150 212L140 200Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M170 60L180 50L190 60V200L180 212L170 200Z" fill="#fde68a" stroke="#92400e" stroke-width="3"/><circle cx="260" cy="90" r="24" fill="#fef3c7" stroke="#78350f" stroke-width="8"/><circle cx="260" cy="90" r="5" fill="#78350f"/><circle cx="285" cy="150" r="24" fill="#fef3c7" stroke="#78350f" stroke-width="8"/><circle cx="285" cy="150" r="5" fill="#78350f"/><circle cx="250" cy="190" r="24" fill="#fef3c7" stroke="#78350f" stroke-width="8"/><circle cx="250" cy="190" r="5" fill="#78350f"/><g class="dl"><path d="M125 150L150 282" class="dl-l"/><circle cx="125" cy="150" r="2.6" class="dl-d"/><text x="145" y="287" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">ألياف طويلة مدببة</text></g><g class="dl"><path d="M250 190L320 282" class="dl-l"/><circle cx="250" cy="190" r="2.6" class="dl-d"/><text x="315" y="287" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">خلايا صخرية</text></g>', "xyl": '<rect x="540" y="300" width="430" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="755" y="520" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الخشب: الأوعية والقصيبات</text><rect x="840" y="320" width="56" height="160" fill="#e0f2fe" stroke="#075985" stroke-width="2.5"/><path d="M840 340h56" stroke="#075985" stroke-width="4"/><path d="M840 370h56" stroke="#075985" stroke-width="4"/><path d="M840 400h56" stroke="#075985" stroke-width="4"/><path d="M840 430h56" stroke="#075985" stroke-width="4"/><path d="M840 460h56" stroke="#075985" stroke-width="4"/><path d="M840 400h56" stroke="#e0f2fe" stroke-width="2"/><g class="dl"><path d="M896 350L950 290" class="dl-l"/><circle cx="896" cy="350" r="2.6" class="dl-d"/><text x="945" y="295" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">وعاء خشبي</text></g><path d="M700 325l18-10 18 10v150l-18 10-18-10z" fill="#e0f2fe" stroke="#075985" stroke-width="2.5"/><circle cx="718" cy="350" r="4" fill="#fff" stroke="#075985"/><circle cx="718" cy="380" r="4" fill="#fff" stroke="#075985"/><circle cx="718" cy="410" r="4" fill="#fff" stroke="#075985"/><circle cx="718" cy="440" r="4" fill="#fff" stroke="#075985"/><g class="dl"><path d="M718 330L640 320" class="dl-l"/><circle cx="718" cy="330" r="2.6" class="dl-d"/><text x="635" y="325" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">قصيبة (نهايات مدببة)</text></g>', "phl": '<rect x="60" y="300" width="430" height="200" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="275" y="520" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">اللحاء</text><rect x="200" y="320" width="64" height="160" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/><path d="M200 400h64" stroke="#a16207" stroke-width="5" stroke-dasharray="6 4"/><rect x="268" y="330" width="24" height="140" rx="8" fill="#fde68a" stroke="#a16207" stroke-width="2"/><circle cx="280" cy="380" r="6" fill="#a5b4fc"/><g class="dl"><path d="M232 350L140 330" class="dl-l"/><circle cx="232" cy="350" r="2.6" class="dl-d"/><text x="135" y="335" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">أنبوب منخلي</text></g><g class="dl"><path d="M232 400L140 420" class="dl-l"/><circle cx="232" cy="400" r="2.6" class="dl-d"/><text x="135" y="425" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">صفيحة منخلية</text></g><g class="dl"><path d="M280 440L370 470" class="dl-l"/><circle cx="280" cy="440" r="2.6" class="dl-d"/><text x="375" y="475" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">خلية مرافقة</text></g>' }, "steps": [{ "t": "**البرنكيمي**: خلايا **حية رقيقة الجدران** كروية أو مضلعة بينها **مسافات بينية** وفي كل منها **فجوة عصارية كبيرة**؛ إن احتوت بلاستيدات خضر تُسمّى **الكلورنكيمية**. وظيفته: **التهوية وخزن الغذاء وتوصيله** (والبناء الضوئي).", "on": ["par"] }, { "t": "**الكولنكيمي**: خلايا **حية متطاولة جدرانها متغلظة بشكل غير منتظم**؛ النسيج الداعم الرئيس في كثير من السيقان والأوراق البالغة، ويندر في **ذوات الفلقة الواحدة**. وظيفته: **الدعم والتقوية**.", "on": ["col"] }, { "t": "**السكلرنكيمي**: خلايا **ميتة** جدرانها مغلظة بـ**الخشبين (اللكنين)**؛ نوعان: **الألياف** (طويلة مدببة النهايات منفردة أو حزم) و**الخلايا الصخرية (الحجرية)** القصيرة كما في بعض الثمار. وظيفته: **الدعم والتقوية**.", "on": ["scl"] }, { "t": "**الخشب**: خلايا مرستيمية مستطيلة تفقد محتوياتها الحية وتصبح **ميتة**؛ عناصره: **الأوعية الخشبية، القصيبات (نهاياتها مدببة)، ألياف الخشب، برنكيما الخشب**. الأوعية والقصيبات **تنقل الماء والمواد المذابة**.", "on": ["xyl"] }, { "t": "**اللحاء**: **الأنابيب المنخلية، الخلايا المرافقة، ألياف اللحاء، برنكيما اللحاء** — تتخصص بنقل **المواد الغذائية المنتجة في الورقة** عدا الألياف (للإسناد).", "on": ["phl"] }] };
-  DIA.b5epi = { "t": "أنواع النسيج الظهاري البسيط", "vb": [1e3, 660], "base": "", "parts": { "sq": '<rect x="700" y="40" width="270" height="190" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="835" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">الحرشفي البسيط</text><path d="M715 150q31-26 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><ellipse cx="746" cy="143" rx="11" ry="4" fill="#7c3aed"/><path d="M777 150q31-26 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><ellipse cx="808" cy="143" rx="11" ry="4" fill="#7c3aed"/><path d="M839 150q31-26 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><ellipse cx="870" cy="143" rx="11" ry="4" fill="#7c3aed"/><path d="M901 150q31-26 62 0z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><ellipse cx="932" cy="143" rx="11" ry="4" fill="#7c3aed"/><path d="M712 152h250" stroke="#7c2d12" stroke-width="4"/><g class="dl"><path d="M800 152L760 205" class="dl-l"/><circle cx="800" cy="152" r="2.6" class="dl-d"/><text x="755" y="210" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">غشاء قاعدي</text></g>', "cu": '<rect x="380" y="40" width="270" height="190" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="515" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">المكعبي البسيط</text><rect x="398" y="96" width="58" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="427" cy="124" r="9" fill="#7c3aed"/><rect x="456" y="96" width="58" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="485" cy="124" r="9" fill="#7c3aed"/><rect x="514" y="96" width="58" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="543" cy="124" r="9" fill="#7c3aed"/><rect x="572" y="96" width="58" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="601" cy="124" r="9" fill="#7c3aed"/><path d="M395 153h240" stroke="#7c2d12" stroke-width="4"/>', "co": '<rect x="60" y="40" width="270" height="190" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="195" y="250" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">العمودي البسيط</text><rect x="80" y="66" width="46" height="88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="103" cy="134" rx="8" ry="11" fill="#7c3aed"/><rect x="126" y="66" width="46" height="88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="149" cy="134" rx="8" ry="11" fill="#7c3aed"/><rect x="172" y="66" width="46" height="88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="195" cy="134" rx="8" ry="11" fill="#7c3aed"/><rect x="218" y="66" width="46" height="88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="241" cy="134" rx="8" ry="11" fill="#7c3aed"/><rect x="264" y="66" width="46" height="88" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="287" cy="134" rx="8" ry="11" fill="#7c3aed"/><path d="M78 155h234" stroke="#7c2d12" stroke-width="4"/><g class="dl"><path d="M103 134L150 192" class="dl-l"/><circle cx="103" cy="134" r="2.6" class="dl-d"/><text x="155" y="197" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">النواة قرب القاعدة</text></g>', "ps": '<rect x="380" y="280" width="270" height="190" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="515" y="490" text-anchor="middle" style="direction:rtl;font-size:14.5px" class="dl-t">العمودي المطبق الكاذب المهدب</text><path d="M400 400V310h40V400z" fill="#dcfce7" stroke="#166534" stroke-width="2"/><ellipse cx="420" cy="345" rx="8" ry="10" fill="#7c3aed"/><path d="M404 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M412 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M420 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M428 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M436 310v-14" stroke="#166534" stroke-width="1.6"/><path d="M446 400V324h40V400z" fill="#dcfce7" stroke="#1665
+  DIA.b5nuc = { "t": "تركيب النواة", "vb": [1e3, 440], "base": '<rect x="150" y="30" width="700" height="380" rx="40" fill="url(#dgCyt)" opacity=".7"/>', "parts": { "env": '<circle cx="500" cy="220" r="155" fill="none" stroke="#3730a3" stroke-width="2"/><circle cx="500" cy="220" r="150" fill="url(#dgNuc)" stroke="#3730a3" stroke-width="2"/><rect x="649.5" y="217.0" width="6" height="6" fill="#fff" transform="rotate(0 652.5 220.0)"/><rect x="620.4" y="306.6" width="6" height="6" fill="#fff" transform="rotate(36 623.4 309.6)"/><rect x="544.1" y="362.0" width="6" height="6" fill="#fff" transform="rotate(72 547.1 365.0)"/><rect x="449.9" y="362.0" width="6" height="6" fill="#fff" transform="rotate(108 452.9 365.0)"/><rect x="373.6" y="306.6" width="6" height="6" fill="#fff" transform="rotate(144 376.6 309.6)"/><rect x="344.5" y="217.0" width="6" height="6" fill="#fff" transform="rotate(180 347.5 220.0)"/><rect x="373.6" y="127.4" width="6" height="6" fill="#fff" transform="rotate(216 376.6 130.4)"/><rect x="449.9" y="72.0" width="6" height="6" fill="#fff" transform="rotate(252 452.9 75.0)"/><rect x="544.1" y="72.0" width="6" height="6" fill="#fff" transform="rotate(288 547.1 75.0)"/><rect x="620.4" y="127.4" width="6" height="6" fill="#fff" transform="rotate(324 623.4 130.4)"/><g class="dl"><path d="M640 160L790 90" class="dl-l"/><circle cx="640" cy="160" r="2.6" class="dl-d"/><text x="795" y="95" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الغلاف النووي</text></g>', "pore": '<g class="dl"><path d="M500 65L790 35" class="dl-l"/><circle cx="500" cy="65" r="2.6" class="dl-d"/><text x="795" y="40" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">ثقوب الغلاف النووي</text></g>', "np": '<g class="dl"><path d="M400 300L120 360" class="dl-l"/><circle cx="400" cy="300" r="2.6" class="dl-d"/><text x="115" y="365" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">البلازم النووي</text></g>', "chr": '<clipPath id="nclip500_220"><circle cx="500" cy="220" r="147"/></clipPath><path d="M453 294Q454 340 463 333Q442 302 451 293Q492 296 493 295Q508 319 503 320M495 283Q475 287 483 282Q507 279 513 269Q478 257 479 265Q450 268 444 276M519 297Q495 301 498 305Q495 317 499 324Q530 345 533 335Q526 315 531 306M516 219Q480 203 487 213Q497 237 504 236Q523 269 526 271Q538 300 538 300M551 302Q530 332 536 337Q570 347 576 356Q563 380 558 386Q557 405 558 409M473 167Q510 144 507 140Q502 116 501 120Q465 114 465 109Q493 138 498 134M515 144Q538 180 537 173Q496 205 497 195Q530 175 534 168Q571 202 562 211" fill="none" stroke="#4338ca" stroke-width="1.6" opacity=".75" clip-path="url(#nclip500_220)"/><g class="dl"><path d="M560 290L790 340" class="dl-l"/><circle cx="560" cy="290" r="2.6" class="dl-d"/><text x="795" y="345" text-anchor="end" style="direction:rtl;font-size:15px" class="dl-t">الشبكة الكروماتينية</text></g>', "nl": '<circle cx="470" cy="200" r="40" fill="#4f46e5" stroke="#312e81" stroke-width="2"/><g class="dl"><path d="M450 190L120 140" class="dl-l"/><circle cx="450" cy="190" r="2.6" class="dl-d"/><text x="115" y="145" text-anchor="start" style="direction:rtl;font-size:15px" class="dl-t">النوية</text></g>' }, "steps": [{ "t": "**الغلاف النووي**: غشاء رقيق يحدد النواة ويمتاز بخاصية **النفاذية الاختيارية**…", "on": ["env"] }, { "t": "…ويحوي **ثقوبًا دقيقة** تمر منها بعض جزيئات المواد فينظّم التبادل بين النواة والسايتوبلازم. (لا
